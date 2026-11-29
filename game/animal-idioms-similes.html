@@ -444,6 +444,21 @@ button, input{ letter-spacing:inherit; word-spacing:inherit; }
 .teacher-body ol, .teacher-body ul{ margin:.5rem 0 .5rem 1.3rem; }
 .teacher-body li{ margin-bottom:.35rem; }
 @media print{ .aw-level{ break-inside:avoid; } .aw-level > summary::before{ content:""; } }
+
+/* ===== See-through Koala Spies watermark over the background video =====
+   The videos stay; the watermark sits on top and fades in from a soft blur.
+   Change the .075 in the picture (fill-opacity) to make it stronger. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-1; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E");
+  animation:wall-blur-in 2.8s ease-out both; }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@media (prefers-reduced-motion: reduce){ .bg-wall{ animation:none; } }
+@media print{ .bg-wall{ display:none; } }
+.intro-music{ margin-top:.9rem; display:flex; flex-direction:column; align-items:center; gap:.2rem; }
+.intro-music button{ appearance:none; font-family:inherit; cursor:pointer; background:#fff; color:var(--accent); border:1.5px solid var(--accent); border-radius:4px; font-weight:800; font-size:.92rem; padding:.45rem 1.1rem; min-height:42px; }
+@media (hover:hover){ .intro-music button:hover{ background:var(--accent); color:#fff; } }
+.intro-music button:focus-visible{ outline:3px solid var(--sun); outline-offset:2px; }
+.intro-music .note{ font-size:.78rem; color:var(--muted); }
 </style>
 </head>
 <body data-level="1">
@@ -451,6 +466,8 @@ button, input{ letter-spacing:inherit; word-spacing:inherit; }
 <!-- Background video: changes with the level (see LEVELS below). -->
 <video class="bg-video" id="bgVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
 <div class="bg-overlay" aria-hidden="true"></div>
+<!-- See-through Koala Spies Sydney watermark over the video (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
 
 <button class="qr-toggle" id="qrToggle" type="button" aria-label="Show a QR code for this page" aria-expanded="false" aria-controls="qrPanel">QR</button>
 <div class="qr-panel" id="qrPanel" role="dialog" aria-label="QR code for this page">
@@ -498,6 +515,10 @@ button, input{ letter-spacing:inherit; word-spacing:inherit; }
             <li>Find all <strong>6 pairs</strong> to win the round. Every new round has new pairs.</li>
           </ol>
           <button type="button" class="play-now" id="playNow">▶ Play now</button>
+          <div class="intro-music">
+            <button type="button" id="introMusicBtn" aria-pressed="true">🎵 Play the song</button>
+            <span class="note" id="introMusicNote">The song plays loud here and softly during the game.</span>
+          </div>
           <div class="intro-links">
             <a href="#learn" id="introLearn">📖 Learn the words first</a>
             <a href="#practise" id="introPractise">✏️ Gap-fill practice</a>
@@ -1707,10 +1728,15 @@ levelBtns.forEach(b => b.addEventListener("click", () => {
      MUSIC_GAME ... volume while playing: soft (0 to 1)
      MUSIC_WIN .... volume after a round is won: pumped up
      MUSIC_WIN_SECONDS ... how long it stays pumped up (120 = 2 minutes)
-   Browsers only allow music after a tap, so it starts with Play now.
+     MUSIC_LOUD ... volume while the instruction tile is open
+   Browsers only allow music after a tap, so it starts with "Play the song"
+   on the instruction tile (loud), or with Play now (soft).
    It pauses when the tab is hidden. */
 const MUSIC_FILE = "runlikealeopard.mp3";
 const MUSIC_GAME = 0.15, MUSIC_WIN = 0.9, MUSIC_WIN_SECONDS = 120;
+const MUSIC_LOUD = 0.85;          /* volume while the instruction tile is open */
+const MUSIC_FADE_SECONDS = 3;     /* how long it takes to fade down when the game starts */
+function musicWanted(){ return intro.hidden ? MUSIC_GAME : MUSIC_LOUD; }
 let music = null, musicGain = null, musicBroken = false, musicStarted = false, swellTimer = null, musicOn = true;
 try{ if(localStorage.getItem("animalGameMusic") === "off") musicOn = false; }catch(e){}
 function musicCtx(){
@@ -1723,16 +1749,18 @@ function makeMusic(){
   if(music || musicBroken) return music;
   music = new Audio(MUSIC_FILE); music.loop = true; music.preload = "auto";
   music.addEventListener("error", () => {
-    musicBroken = true; $("musicBtn").hidden = true;
+    musicBroken = true; $("musicBtn").hidden = true; paintMusic();
     console.warn('Music "' + MUSIC_FILE + '" would not load – is it in the same folder as this page?');
   });
   if(volumeIsIgnored(music)){
     const c = musicCtx();
     if(c && c.createMediaElementSource){
-      try{ musicGain = c.createGain(); musicGain.gain.value = MUSIC_GAME; c.createMediaElementSource(music).connect(musicGain); musicGain.connect(c.destination); }catch(e){ musicGain = null; }
+      try{ musicGain = c.createGain(); musicGain.gain.value = musicWanted(); c.createMediaElementSource(music).connect(musicGain); musicGain.connect(c.destination); }catch(e){ musicGain = null; }
     }
   }
-  if(!musicGain) music.volume = MUSIC_GAME;
+  if(!musicGain) music.volume = musicWanted();
+  music.addEventListener("playing", paintMusic);
+  music.addEventListener("pause", paintMusic);
   return music;
 }
 function musicVolume(v, secs){
@@ -1749,19 +1777,46 @@ function musicVolume(v, secs){
 function playMusic(){
   if(!musicOn || musicBroken || document.hidden) return;
   const mu = makeMusic(); if(!mu || !mu.paused) return;
-  musicStarted = true; const p = mu.play(); if(p && p.catch) p.catch(() => {});
+  musicStarted = true;
+  if(musicGain){ try{ musicGain.gain.value = musicWanted(); }catch(e){} } else { try{ mu.volume = musicWanted(); }catch(e){} }
+  const p = mu.play(); if(p && p.catch) p.catch(() => {});
 }
+function musicPlaying(){ return !!music && !music.paused; }
 function pauseMusic(){ if(music && !music.paused) music.pause(); }
 function swellMusic(){
   if(!music || music.paused) return;
   clearTimeout(swellTimer); musicVolume(MUSIC_WIN, 1.5);
-  swellTimer = setTimeout(() => musicVolume(MUSIC_GAME, 4), MUSIC_WIN_SECONDS * 1000);
+  swellTimer = setTimeout(() => musicVolume(musicWanted(), 4), MUSIC_WIN_SECONDS * 1000);
 }
 function paintMusic(){
   const b = $("musicBtn");
   b.textContent = musicOn ? "🎵 Music on" : "🎵 Music off";
   b.setAttribute("aria-pressed", String(musicOn));
+  const t = $("introMusicBtn"), n = $("introMusicNote");
+  if(t){
+    const waiting = musicOn && !musicBroken && !musicPlaying();
+    t.textContent = waiting ? "🎵 Play the song" : (musicOn ? "🎵 Music on" : "🎵 Music off");
+    t.setAttribute("aria-pressed", String(musicOn));
+    t.hidden = musicBroken;
+    if(n) n.textContent = musicBroken ? "The song could not load." : waiting ? "The song plays loud here and softly during the game." : "Turn the music on or off any time.";
+  }
 }
+/* the tile's own button: the first tap starts the song (loud); after that it turns the music on and off */
+$("introMusicBtn").addEventListener("click", () => {
+  if(musicOn && !musicPlaying()){ ac(); playMusic(); }
+  else {
+    musicOn = !musicOn;
+    try{ localStorage.setItem("animalGameMusic", musicOn ? "on" : "off"); }catch(e){}
+    if(musicOn) playMusic(); else pauseMusic();
+  }
+  paintMusic();
+});
+/* loud while the tile is open, soft while playing */
+if(window.MutationObserver) new MutationObserver(() => {
+  if(!musicPlaying()) return;
+  clearTimeout(swellTimer);
+  musicVolume(musicWanted(), intro.hidden ? MUSIC_FADE_SECONDS : 1.4);
+}).observe(intro, { attributes:true, attributeFilter:["hidden"] });
 $("musicBtn").addEventListener("click", () => {
   musicOn = !musicOn;
   try{ localStorage.setItem("animalGameMusic", musicOn ? "on" : "off"); }catch(e){}
@@ -1775,7 +1830,12 @@ document.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click"
 const m = location.hash.match(/^#level-([1-3])$/);
 setLevel(m ? Number(m[1]) - 1 : 0);
 showIntro();
+/* Always open on the game. Without this, a reload (or coming back to the
+   page) jumps to wherever the student had scrolled, often the lesson, and
+   the instruction tile opens on top of it. */
+try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
 window.scrollTo(0, 0);
+window.addEventListener("load", function(){ window.scrollTo(0, 0); });
 </script>
 
 <script>
