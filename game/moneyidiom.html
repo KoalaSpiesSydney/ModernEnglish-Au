@@ -839,6 +839,17 @@
   @media (hover:hover){ .howto-link:hover{ color:var(--card); text-decoration-thickness:2px; } }
   .howto-link:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
   @media (max-width:600px){ .howto-inner{ padding:1.3rem 1rem 1.1rem; } .howto-start{ width:100%; } }
+
+  /* ===== Dollar numbers on the face-down cards ===== */
+  .card{ position:relative; }
+  .card .note-num{ font-family:Georgia,"Times New Roman",serif; font-size:2rem; font-weight:700; line-height:1; letter-spacing:.5px;
+    color:#e6f2dc; text-shadow:0 1px 0 rgba(0,0,0,.35); }
+  .card .note-c{ position:absolute; font-family:Georgia,"Times New Roman",serif; font-size:.78rem; font-weight:700; line-height:1; color:rgba(230,242,220,.75); }
+  .card .note-c.tl{ top:8px; left:10px; }
+  .card .note-c.br{ bottom:8px; right:10px; }
+  /* a fine inner frame, like the border printed on a note */
+  .card:not(.flipped):not(.matched){ box-shadow:inset 0 0 0 5px #2e6b3f, inset 0 0 0 6px rgba(168,208,141,.55), 0 6px 0 #1a3a24, 0 10px 20px rgba(0,0,0,.25); }
+  @media (max-width:600px){ .card .note-num{ font-size:1.6rem; } .card .note-c{ font-size:.68rem; } }
 </style>
 </head>
 
@@ -1447,7 +1458,15 @@ var MoneySFX = (function(){
   var fromSearch = /(^|\.)(google|bing|yahoo|duckduckgo|baidu|ecosia)\./i.test((function(){
     try{ return new URL(document.referrer).hostname; }catch(e){ return ""; }
   })());
-  if(!fromSearch) open();
+  if(!fromSearch){
+    /* Always open on the game. Without this, a reload (or coming back to the
+       page) jumps to wherever the student had scrolled, often the lesson, and
+       the instruction tile opens on top of it. */
+    try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+    window.scrollTo(0, 0);
+    window.addEventListener("load", function(){ if(dlg.hasAttribute("open")) window.scrollTo(0, 0); });
+    open();
+  }
 })();
 
 /* ===== Gold celebration (matching game) ===== */
@@ -1530,9 +1549,15 @@ function buildCards(roundPairs){
   return shuffle(cards);
 }
 
+/* face-down cards show a dollar number, like the value on a banknote:
+   a big one in the middle and small ones in two corners */
+function dollarFace(card){
+  const n = card.dataset.pos;
+  card.innerHTML = '<span class="note-c tl" aria-hidden="true">$' + n + '</span><span class="note-num" aria-hidden="true">$' + n + '</span><span class="note-c br" aria-hidden="true">$' + n + '</span>';
+}
 function hideCard(card){
   card.classList.remove("flipped");
-  card.textContent = "";
+  dollarFace(card);
   card.setAttribute("aria-label", "Hidden card " + card.dataset.pos);
 }
 
@@ -1553,6 +1578,7 @@ function renderGame(){
     card.dataset.text = data.text;
     card.dataset.pos = idx + 1;
     card.setAttribute("aria-label", "Hidden card " + (idx + 1));
+    dollarFace(card);
 
     card.addEventListener("click", () => {
       if(lock || card.classList.contains("flipped") || card.classList.contains("matched")) return;

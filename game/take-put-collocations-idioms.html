@@ -980,6 +980,80 @@ footer{ background:var(--soft-grey); color:#efe9ee; border-top:2px solid var(--b
 /* cookie banner */
 .consent .yes{ background:var(--soft-grey); border-color:var(--soft-grey); }
 .consent .no{ color:var(--soft-grey); border-color:var(--soft-grey); }
+
+/* ══════════ PASTEL SCHEME ══════════
+   This block comes last, so it wins. Change the colours here:
+     take = pastel sky blue, put = pastel peach, face-down cards = lavender,
+     highlights = baby pink. Text on pastel is a soft dark grey-plum. */
+:root{
+  --p-text:#4a4550;
+  --p-take:#d6ebff; --p-take-2:#9cc8f0; --p-take-ink:#24507d;
+  --p-put:#ffe3cc;  --p-put-2:#f5b98a;  --p-put-ink:#8a4316;
+  --p-lav:#e8def7;  --p-lav-2:#cbb9ea;  --p-lav-ink:#6c5a92;
+  --p-mint:#dcf3e6; --p-mint-ink:#2f7a52;
+  --p-shadow:0 4px 0 rgba(150,135,175,.35), 0 10px 18px -6px rgba(80,60,110,.22);
+}
+/* header, footer, corner buttons */
+header{ background:rgba(255,255,255,.85); color:#6c5a92; border-bottom:2px solid var(--baby-2); text-shadow:none; }
+header span{ color:var(--rose); }
+.qr-toggle, .home-btn{ background:rgba(255,255,255,.92); color:#6c5a92; border-color:var(--p-lav-2); box-shadow:none; }
+@media (hover:hover){ .qr-toggle:hover, .home-btn:hover{ background:var(--p-lav); } }
+footer{ background:var(--p-lav); color:#5d5470; border-top:2px solid var(--baby-2); }
+.foot-links a, .foot-links button{ color:#5d5470; }
+
+/* every tile: soft shadow, gentle shine, no neon */
+.face{ box-shadow:var(--p-shadow); text-shadow:none; }
+
+/* verb tiles: take sky blue, put peach */
+.tile.verbtile .face{ background-color:#fff; }
+.tile.verbtile.v-take .face{ background-color:var(--p-take); color:var(--p-take-ink); border-color:var(--p-take-2); text-shadow:none; box-shadow:var(--p-shadow); }
+.tile.verbtile.v-put  .face{ background-color:var(--p-put);  color:var(--p-put-ink);  border-color:var(--p-put-2);  text-shadow:none; box-shadow:var(--p-shadow); }
+.tile.verbtile.v-take.selected .face{ background-color:var(--p-take-2); color:#163a5e; box-shadow:0 0 0 4px #fff, 0 0 0 7px var(--p-take-2), 0 10px 20px -6px rgba(36,80,125,.35); }
+.tile.verbtile.v-put.selected  .face{ background-color:var(--p-put-2);  color:#5a2a0c; box-shadow:0 0 0 4px #fff, 0 0 0 7px var(--p-put-2),  0 10px 20px -6px rgba(138,67,22,.35); }
+
+/* face-down cards: lavender; turned over: white */
+.tile.wordtile .back{ background-color:var(--p-lav); color:rgba(108,90,146,.55); border-color:var(--p-lav-2); }
+.tile .card-num{ color:rgba(108,90,146,.7); }
+.tile.wordtile .front{ background-color:#fff; color:var(--p-text); border-color:var(--p-lav-2); box-shadow:var(--p-shadow); }
+.tile.wordtile.done.v-take .front{ background-color:var(--p-take); color:var(--p-take-ink); border-color:var(--p-take-2); box-shadow:var(--p-shadow); }
+.tile.wordtile.done.v-put  .front{ background-color:var(--p-put);  color:var(--p-put-ink);  border-color:var(--p-put-2);  box-shadow:var(--p-shadow); }
+.tile.wrong .front, .tile.verbtile.wrong .face{ background-color:#fbd0dc !important; border-color:#f29bb5 !important; color:#7a2442 !important; }
+.tile:focus-visible{ outline-color:var(--rose); }
+
+/* phrases you made, and the winner screen */
+.stage-bottom .made-chip, .made-chip{ background:var(--p-mint); color:var(--p-mint-ink); border-color:#a9dcc0; box-shadow:none; text-shadow:none; }
+.win-verb{ background-image:none; box-shadow:none; }
+.win-verb.take{ background-color:var(--p-take); color:var(--p-take-ink); }
+.win-verb.put{ background-color:var(--p-put); color:var(--p-put-ink); }
+
+/* the instruction tile: baby pink with pastel touches instead of grey */
+.slide{ background:rgba(200,185,220,.35); }
+.slide-inner{ border-color:var(--p-lav-2); box-shadow:0 8px 0 var(--p-lav-2), 0 24px 60px rgba(80,60,110,.2); }
+.slide .level-badge{ background:#fff; color:var(--rose); border:1px solid var(--baby-2); }
+.slide .t-take{ background:var(--p-take); color:var(--p-take-ink); }
+.slide .t-put{ background:var(--p-put); color:var(--p-put-ink); }
+.slide .slide-eg{ background:#fff; color:var(--p-text); border:1px solid var(--baby-2); box-shadow:none; }
+.slide .slide-eg strong{ color:var(--p-text); }
+.slide .slide-eg strong.t-take{ color:var(--p-take-ink); } .slide .slide-eg strong.t-put{ color:var(--p-put-ink); }
+.slide-start{ background:linear-gradient(180deg, #e3f1ff 0%, #c4e0fb 50%, #a9d0f5 100%); color:#24507d;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7), 0 6px 0 #8ab7e3, 0 12px 24px rgba(80,60,110,.18); }
+.slide-start:active{ box-shadow:inset 0 2px 0 rgba(255,255,255,.7), 0 2px 0 #8ab7e3; }
+@media (hover:hover){ .slide-start:hover{ background:linear-gradient(180deg, #eef7ff 0%, #d2e8fd 50%, #b8d9f8 100%); color:#163a5e; } }
+.slide-start:focus-visible{ outline-color:var(--rose); }
+.win-stat b{ color:#6c5a92; }
+.bonus-opt{ background:#fff; color:var(--p-text); border-color:var(--p-lav-2); box-shadow:0 3px 0 rgba(150,135,175,.35); }
+@media (hover:hover){ .bonus-opt:not(:disabled):hover{ background:var(--p-lav); } }
+.bonus-opt.right{ background:var(--p-mint); color:var(--p-mint-ink); border-color:#a9dcc0; }
+.bonus-opt.wrong{ background:#fbd0dc; color:#7a2442; border-color:#f29bb5; }
+.bonus-opt.dim{ opacity:.5; }
+
+/* lesson: word-order chips */
+.chip{ background:linear-gradient(180deg, #f3eefb 0%, #e8def7 100%); color:var(--p-text); border-color:var(--p-lav-2); box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 3px 0 rgba(150,135,175,.35); }
+.lesson .order-built .chip, .order-built .chip{ background:linear-gradient(180deg, #e3f1ff 0%, #c4e0fb 100%); color:#24507d; border-color:var(--p-take-2); }
+
+/* cookie banner */
+.consent .yes{ background:var(--p-lav-2); border-color:var(--p-lav-2); color:#3d3152; }
+.consent .no{ color:#6c5a92; border-color:var(--p-lav-2); }
 </style>
 </head>
 <body data-level="1">
@@ -2448,6 +2522,12 @@ levelBtns.forEach(b => b.addEventListener("click", () => {
 
 const m = location.hash.match(/^#level-([1-3])$/);
 setLevel(m ? Number(m[1]) - 1 : 0);
+/* Always open on the game. Without this, a reload (or coming back to the
+   page) jumps to wherever the student had scrolled, often the lesson, and
+   the instruction tile opens on top of it. */
+try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+window.scrollTo(0, 0);
+window.addEventListener("load", () => { if(!slide.hidden) window.scrollTo(0, 0); });
 openSlide();
 </script>
 
