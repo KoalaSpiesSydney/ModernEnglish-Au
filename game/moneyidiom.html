@@ -25,7 +25,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="renderer" content="webkit" />
 <meta name="format-detection" content="telephone=no" />
-<meta name="theme-color" content="#1c1c1c" />
+<meta name="theme-color" content="#1f3d2a" />
 <meta name="google-adsense-account" content="ca-pub-7047447363586796" />
 
 <title>Money Idioms Game &amp; Dictation | Modern English Australia</title>
@@ -78,13 +78,14 @@
 
 <style>
   :root{
-    --bg:#f5f5f5;
-    --card:#2a2a2a;
-    --ink:#1e1e1e;
-    --muted:#bbbbbb;
-    --accent:#ff7a1a;       /* brand orange – on dark backgrounds and buttons */
-    --accent-ink:#b8470b;   /* darker brand orange – readable text on light backgrounds */
-    --line:#3a3a3a;
+    /* AMERICAN MONEY: dollar-bill green and white. Change the colours here. */
+    --bg:#fffce6;
+    --card:#1f3d2a;         /* deep banknote green – header, footer, tile edges */
+    --ink:#1b261e;
+    --muted:#cfe3c4;
+    --accent:#85bb65;       /* dollar-bill green – on dark backgrounds and buttons */
+    --accent-ink:#2e6b3f;   /* darker green – readable text on light backgrounds */
+    --line:#2f5a3c;
     --success:#1e7a46;
     --error:#c0392b;
   }
@@ -106,17 +107,22 @@
     text-size-adjust:100%;
   }
 
-  /* Background video (added by script after the page loads) */
-  .bg-video{
-    position:fixed;
-    top:0;right:0;bottom:0;left:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    opacity:.5;
-    z-index:-1;
-    pointer-events:none;
-  }
+  /* ===== Background wallpaper =====
+     The Koala Spies Sydney watermark, the same as behind the teacher tools.
+     It fades in from a soft blur when the page opens, with a gentle wash of
+     pale banknote green that drifts slowly underneath. */
+  .bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-1; pointer-events:none; overflow:hidden;
+    background-color:#fffce6; animation:wall-blur-in 2.8s ease-out both; }
+  .bg-wall::before{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; opacity:0;
+    background:linear-gradient(120deg, #e6f2dc, #fffce6, #d8ebcc, #f3f8ee, #cfe6c0, #fffce6, #e6f2dc);
+    background-size:300% 300%;
+    animation:wash-in 3s ease-out .4s forwards, wash-drift 40s ease-in-out infinite alternate; }
+  .bg-wall::after{ content:""; position:absolute; top:0; right:0; bottom:0; left:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E"); }
+  @keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+  @keyframes wash-in{ to{ opacity:.75; } }
+  @keyframes wash-drift{ 0%{ background-position:0% 50%; } 100%{ background-position:100% 50%; } }
+  @media (prefers-reduced-motion: reduce){ .bg-wall{ animation:none; } .bg-wall::before{ animation:none; opacity:.75; } }
 
   /* ===== Header ===== */
   header{
@@ -338,9 +344,9 @@
   .card{
     -webkit-appearance:none;
     appearance:none;
-    background:#518858;
+    background:#2e6b3f;
     color:#fff;
-    border:2px solid var(--accent);
+    border:2px solid #a8d08d;
     border-radius:4px;
     padding:20px;
     text-align:center;
@@ -364,7 +370,7 @@
     overflow-wrap:anywhere;
   }
   .card:focus-visible{ outline:3px solid var(--card); outline-offset:2px; }
-  .card.flipped{ background:var(--accent); color:#1e1e1e; transform:scale(1.03); box-shadow:0 10px 22px rgba(0,0,0,.32), 0 3px 6px rgba(0,0,0,.2); }
+  .card.flipped{ background:#fff; color:var(--card); border-color:var(--accent-ink); transform:scale(1.03); box-shadow:0 10px 22px rgba(0,0,0,.32), 0 3px 6px rgba(0,0,0,.2); }
   .card.matched{ color:#fff; cursor:default; }
 
   #status{
@@ -436,7 +442,7 @@
   .response:focus{
     outline:none;
     border-color:var(--accent);
-    box-shadow:inset 0 2px 5px rgba(0,0,0,.14), 0 0 0 3px rgba(255,122,26,.22);
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.14), 0 0 0 3px rgba(133,187,101,.35);
   }
   .check-btn{
     -webkit-appearance:none;
@@ -459,8 +465,8 @@
 
   .dict-btn{
     display:inline-block;
-    background:var(--accent);
-    color:#1e1e1e;
+    background:var(--accent-ink);
+    color:#fff;
     font-weight:700;
     font-size:1rem;
     font-family:inherit;
@@ -476,7 +482,7 @@
     appearance:none;
   }
   @media (hover:hover){
-    .dict-btn:hover{ background:linear-gradient(90deg,var(--accent),#ff9b3d); transform:translateY(-2px); }
+    .dict-btn:hover{ background:linear-gradient(90deg,#2e6b3f,#4f8f57); transform:translateY(-2px); }
   }
   .dict-btn:active{ transform:translateY(0); }
   .dict-reset{ margin-top:1.5rem; }
@@ -499,7 +505,7 @@
     max-width:960px;
     margin:0 auto;
     padding:1.8rem 1.6rem 1.4rem;
-    background:rgba(255,255,255,.6);
+    background:rgba(255,255,255,.82);
     -webkit-backdrop-filter:blur(3px);
     backdrop-filter:blur(3px);
     border-radius:4px;
@@ -712,7 +718,7 @@
   .money-glow{
     position:absolute;
     top:0;right:0;bottom:0;left:0;
-    background:radial-gradient(circle at 50% 35%, rgba(244,196,48,.35) 0%, rgba(255,122,26,.15) 35%, rgba(255,255,255,0) 70%);
+    background:radial-gradient(circle at 50% 35%, rgba(244,196,48,.3) 0%, rgba(133,187,101,.2) 35%, rgba(255,255,255,0) 70%);
     opacity:0;
   }
   .money-rain.show .money-glow{
@@ -786,11 +792,59 @@
     .gold-flash.show{ opacity:.6; }
     .money-rain.show .m-coin, .money-rain.show .m-note{ -webkit-animation:none; animation:none; display:none; }
   }
+
+  /* ══════════ DOLLAR GREEN AND WHITE ══════════
+     header and footer: deep banknote green; buttons and links: dollar green */
+  header{ background:var(--card); border-bottom:3px solid var(--accent); }
+  header .brand span{ color:#e6f2dc; }
+  .qr-toggle{ border-color:#5d8a68; }
+  .qr-panel{ background:rgba(31,61,42,.97); border-color:var(--line); }
+  .qr-input{ background:#10241a; border-color:#5d8a68; }
+  .qr-make{ background:var(--accent); color:#10241a; }
+  footer{ background:var(--card); color:#cfe3c4; border-top:3px solid var(--accent); }
+  footer nav a{ color:#fff; }
+  .btn-text{ color:var(--card); }
+  .card{ box-shadow:0 6px 0 #1a3a24, 0 10px 20px rgba(0,0,0,.25); }
+  .card.flipped{ box-shadow:0 6px 0 #a8d08d, 0 12px 22px rgba(0,0,0,.25); }
+  .response{ border-color:#b9cdb0; border-top-color:#9db594; }
+
+  /* ══════════ THE INSTRUCTION TILE ══════════
+     White banknote paper with a deep green edge, like a dollar bill. */
+  .howto{ background:#fbfdf8; border:2px solid var(--card); box-shadow:0 8px 0 var(--card), 0 24px 60px rgba(0,0,0,.4); max-width:620px; overflow:auto; }
+  .howto::backdrop{ background:rgba(20,40,26,.55); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+  .howto-shade{ background:rgba(20,40,26,.55); }
+  .howto-inner{ border-top:0; text-align:center; padding:1.7rem 1.6rem 1.4rem;
+    /* a fine inner border, like the frame printed on a banknote */
+    box-shadow:inset 0 0 0 8px #fbfdf8, inset 0 0 0 9.5px #a8d08d; }
+  .howto-badge{ display:inline-block; background:var(--card); color:#e6f2dc; font-size:.7rem; font-weight:900; letter-spacing:2px; padding:3px 10px; border-radius:4px; }
+  .howto h1{ color:var(--card); margin:.45rem 0 .1rem; letter-spacing:1px; font-size:clamp(1.5rem,4.4vw,2rem); }
+  .howto-sub{ color:var(--accent-ink); font-size:.85rem; font-weight:800; letter-spacing:2.5px; margin-bottom:.8rem; }
+  .howto-intro{ margin:0 auto .9rem; max-width:440px; }
+  .howto ol{ text-align:left; max-width:440px; margin:0 auto 1.1rem; line-height:1.6; }
+  .howto ol li::marker{ color:var(--accent-ink); font-weight:800; }
+  .howto a{ color:var(--accent-ink); }
+  .howto-eg{ background:var(--card); color:#fff; border-radius:4px; padding:.8rem 1rem; max-width:460px; margin:0 auto 1.3rem; text-align:left; font-size:.95rem; line-height:1.65; }
+  .howto-eg .eg-idiom{ color:#a8d08d; }
+  .howto-start{ appearance:none; -webkit-appearance:none; border:0; cursor:pointer; font:inherit; font-weight:900; font-size:1.15rem; letter-spacing:1px; color:#fff;
+    padding:.85rem 2.6rem; border-radius:4px; margin-bottom:.9rem;
+    background:linear-gradient(180deg, #4f8f57 0%, #2e6b3f 50%, #1f4d2b 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.3), 0 6px 0 #14301d, 0 12px 24px rgba(0,0,0,.25);
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .howto-start:active{ transform:translateY(4px); box-shadow:inset 0 2px 0 rgba(255,255,255,.3), 0 2px 0 #14301d; }
+  @media (hover:hover){ .howto-start:hover{ background:linear-gradient(180deg, #5fa267 0%, #377a49 50%, #255a33 100%); } }
+  .howto-start:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
+  .howto-links{ display:flex; justify-content:center; flex-wrap:wrap; gap:.2rem 1.3rem; }
+  .howto-link{ appearance:none; -webkit-appearance:none; background:none; border:0; padding:.3rem .1rem; min-height:40px; cursor:pointer; font:inherit; font-size:.92rem; font-weight:700;
+    color:var(--accent-ink); text-decoration:underline; text-underline-offset:4px; display:inline-flex; align-items:center; }
+  @media (hover:hover){ .howto-link:hover{ color:var(--card); text-decoration-thickness:2px; } }
+  .howto-link:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+  @media (max-width:600px){ .howto-inner{ padding:1.3rem 1rem 1.1rem; } .howto-start{ width:100%; } }
 </style>
 </head>
 
 <body>
-  <video class="bg-video" id="bgVideo" muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="none" aria-hidden="true" tabindex="-1"></video>
+  <!-- Background wallpaper: the Koala Spies Sydney watermark (styles: .bg-wall) -->
+  <div class="bg-wall" aria-hidden="true"></div>
 
   <div class="gold-flash" id="goldFlash" aria-hidden="true"></div>
   <div class="money-rain" id="moneyRain" aria-hidden="true"><div class="money-glow"></div></div>
@@ -798,16 +852,25 @@
   <div class="howto-shade" id="howToShade" hidden></div>
   <dialog class="howto" id="howTo" aria-labelledby="howTo-h">
     <div class="howto-inner">
+      <div class="howto-badge">B2 · UPPER INTERMEDIATE</div>
       <h1 id="howTo-h">Money Idioms</h1>
+      <div class="howto-sub">MATCH · LISTEN · DISCUSS</div>
       <p class="howto-intro">Learn 10 English idioms about money, like <em>break the bank</em> and <em>on the house</em>.</p>
       <ol>
         <li><a href="#match">Match</a>: turn over two cards to match each idiom with its meaning.</li>
         <li><a href="#dictation">Listen and write</a>: type each question exactly as you hear it, with contractions and punctuation.</li>
         <li><a href="#discuss">Discuss</a>: ask a partner the questions.</li>
       </ol>
-      <div class="howto-actions">
-        <button type="button" class="dict-btn howto-start" id="howToClose">Let's start ▶</button>
-        <span class="howto-note">🎵 The music starts when you tap.</span>
+      <!-- the example uses an idiom that is NOT in the game, so it doesn't give an answer away -->
+      <div class="howto-eg">
+        <strong class="eg-idiom">Bring home the bacon</strong> + <strong>Earn money for the family</strong> → ✓ match<br>
+        <strong class="eg-idiom">Bring home the bacon</strong> + <strong>Be very cheap</strong> → ✗ no match
+      </div>
+      <button type="button" class="howto-start" id="howToClose">Let's start ▶</button>
+      <div class="howto-links">
+        <button type="button" class="howto-link" id="howToMusic">🎵 Play the song</button>
+        <a class="howto-link" href="#idioms">Learn the idioms first</a>
+        <a class="howto-link" href="#teachers">Teacher notes</a>
       </div>
     </div>
   </dialog>
@@ -1184,9 +1247,10 @@ var MoneySFX = (function(){
     for(var i = 0; i < 4; i++) burst(c, t + i * 0.09, 0.1, 2000 + i * 400, 0.6, 0.12);
   }
 
-  // kaching.mp3 (music by Ayeeya, lyrics by JKL): soft while students play, louder when a round is won.
+  // kaching.mp3 (music by Ayeeya, lyrics by JKL): loud on the instruction tile (INTRO),
+  // fades down to soft while students play (FADE_MS), louder when a round is won.
   // The volume goes through a Web Audio gain node because iPhones ignore audio.volume.
-  var SOFT = 0.15, LOUD = 0.9;
+  var INTRO = 0.85, SOFT = 0.15, LOUD = 0.9, FADE_MS = 3000;
   var musicOn = true;
   try{ if(localStorage.getItem("moneyMusic") === "off") musicOn = false; }catch(e){}
   var music = null, gainNode = null, fadeTimer = null, calmTimer = null, musicOk = true, held = false;
@@ -1244,6 +1308,24 @@ var MoneySFX = (function(){
   // Called on the first tap anywhere on the page (browsers block sound before that)
   function startMusic(){ playMusic(); }
 
+  // The instruction tile is open: play the song loud
+  function introMusic(){
+    if(!musicOn || held || !musicOk) return;
+    clearTimeout(calmTimer);
+    var m = getMusic();
+    if(m.paused){
+      if(gainNode) gainNode.gain.value = INTRO; else { try{ m.volume = INTRO; }catch(e){} }
+      playMusic();
+    } else setLevel(INTRO, 800);
+  }
+  // The tile has closed: fade down for the game
+  function gameMusic(){
+    playMusic();
+    clearTimeout(calmTimer);
+    if(music) setLevel(SOFT, FADE_MS);
+  }
+  function isPlaying(){ return !!(music && !music.paused); }
+
   // Round complete: the music swells, then settles back to soft
   function winSong(){
     if(!musicOn || !musicOk){ jackpot(); return; }
@@ -1276,7 +1358,7 @@ var MoneySFX = (function(){
     if(v) register();
   }
 
-  return { startMusic:startMusic, softMusic:softMusic, winSong:winSong, hold:hold, setMusic:setMusic, musicIsOn:function(){ return musicOn; }, flip:flip, paper:paper, register:register, crumple:crumple, jackpot:jackpot, shuffle:shuffle, setOn:setOn, isOn:function(){ return on; } };
+  return { startMusic:startMusic, introMusic:introMusic, gameMusic:gameMusic, isPlaying:isPlaying, softMusic:softMusic, winSong:winSong, hold:hold, setMusic:setMusic, musicIsOn:function(){ return musicOn; }, flip:flip, paper:paper, register:register, crumple:crumple, jackpot:jackpot, shuffle:shuffle, setOn:setOn, isOn:function(){ return on; } };
 })();
 
 /* ===== Sound effects and music toggles ===== */
@@ -1300,16 +1382,18 @@ var MoneySFX = (function(){
     document.removeEventListener("pointerdown", firstTouch, true);
     document.removeEventListener("keydown", firstTouch, true);
     if(e.target === musicBtn) return; // the music button handles itself
-    MoneySFX.startMusic();
+    var tile = document.getElementById("howTo");
+    if(tile && tile.hasAttribute("open")) MoneySFX.introMusic();   // on the tile: start loud
+    else MoneySFX.startMusic();
   }
   document.addEventListener("pointerdown", firstTouch, true);
   document.addEventListener("keydown", firstTouch, true);
 })();
 
 /* ===== Instructions tile: opens every time the game page opens, and from the Instructions button =====
-   Browsers only allow music after a tap, so "Let's start" is that tap: it
-   closes the tile and starts the music straight away (unless the student
-   has turned the music off). */
+   Browsers only allow music after a tap. "Play the song" (or any tap on the
+   tile) starts the song loud; "Let's start" closes the tile and fades the
+   music down for the game. Opening Instructions again brings it back up. */
 (function(){
   var dlg = document.getElementById("howTo");
   var shade = document.getElementById("howToShade");
@@ -1318,6 +1402,7 @@ var MoneySFX = (function(){
   if(!dlg) return;
 
   function open(){
+    if(MoneySFX.isPlaying()) MoneySFX.introMusic();
     if(typeof dlg.showModal === "function"){
       try{ dlg.showModal(); closeBtn.focus(); return; }catch(e){}
     }
@@ -1328,7 +1413,7 @@ var MoneySFX = (function(){
   }
   function closed(){
     if(shade) shade.hidden = true;
-    MoneySFX.startMusic();
+    MoneySFX.gameMusic();
   }
   function close(){
     if(dlg.classList.contains("fallback")){
@@ -1341,6 +1426,14 @@ var MoneySFX = (function(){
   }
 
   closeBtn.addEventListener("click", close);
+  var songBtn = document.getElementById("howToMusic");
+  if(songBtn) songBtn.addEventListener("click", function(){
+    if(!MoneySFX.musicIsOn()) MoneySFX.setMusic(true);
+    MoneySFX.introMusic();
+    songBtn.textContent = "🎵 Song playing";
+    var mb = document.getElementById("musicBtn");
+    if(mb){ mb.textContent = "🎵 Music on"; mb.setAttribute("aria-pressed", "true"); }
+  });
   dlg.addEventListener("close", closed);                                       // Esc key or close()
   dlg.addEventListener("click", function(e){
     if(e.target === dlg) close();                                // tap outside the tile
@@ -1405,8 +1498,8 @@ const pairs = [
 
 // Darker tones so white text stays readable on matched cards
 const matchColors = [
-  "#1e7a46","#1f5f99","#6c3483","#8a6d00","#a04000",
-  "#0e6655","#922b21","#34495e","#7d3c98","#1b4f72"
+  "#1e6b3c","#0e6655","#4a6b1f","#7a6a1a","#1f5f4a",
+  "#3d5c2e","#2c4f3a","#5b7d2a","#16543f","#356b5a"
 ];
 
 const game = document.getElementById("game");
@@ -1676,22 +1769,6 @@ document.addEventListener("keydown", (e) => {
   if(e.key === "Escape" && qrPanel.classList.contains("open")){ closeQr(); qrToggle.focus(); }
 });
 
-/* ===== Background video: load after the page so it doesn't slow the first view ===== */
-window.addEventListener("load", function(){
-  const v = document.getElementById("bgVideo");
-  if(!v) return;
-  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const saveData = navigator.connection && navigator.connection.saveData;
-  if(calm || saveData){ v.remove(); return; }
-  const s = document.createElement("source");
-  s.src = "money.mp4";
-  s.type = "video/mp4";
-  v.appendChild(s);
-  v.preload = "auto";
-  v.load();
-  const p = v.play();
-  if(p && p.catch) p.catch(() => {});
-});
 </script>
 </body>
 </html>
