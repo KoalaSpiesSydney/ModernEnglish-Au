@@ -13,6 +13,7 @@
 <meta name="description" content="Free plant idioms game: similes like as red as a tomato, then idioms like bark up the wrong tree. Match the cards, then complete the sentences. A2 to C2.">
 
 <link rel="canonical" href="https://modernenglish.au/game/floraidioms.html" />
+<meta name="google-adsense-account" content="ca-pub-7047447363586796" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 
 <!-- Link previews (Facebook, LinkedIn, WhatsApp, X) -->
@@ -888,20 +889,35 @@ button.btn.level-tab[aria-pressed="true"]{ background:var(--accent); color:#fff;
 @media (prefers-reduced-motion: reduce){
   .card, .card:hover, .card.flipped{ transition:none; transform:none !important; }
 }
+
+/* ===== Background wallpaper =====
+   The Koala Spies Sydney watermark, the same as behind the teacher tools and
+   the other games. It fades in from a soft blur when the page opens, with
+   a soft leaf-green and cream wash, in place of the leaf pattern drifting slowly underneath. Drawn here: no image file needed.
+   Change the colours in the linear-gradient, or the .75 in wash-in. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-2; pointer-events:none; overflow:hidden;
+  background-color:#fffce6; animation:wall-blur-in 2.8s ease-out both; }
+.bg-wall::before{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; opacity:0;
+  background:linear-gradient(120deg, #edf3e4, #fffce6, #dcebd0, #f4f1d8, #e3f0d6, #fffce6, #edf3e4);
+  background-size:300% 300%;
+  animation:wash-in 3s ease-out .4s forwards, wash-drift 40s ease-in-out infinite alternate; }
+.bg-wall::after{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E"); }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes wash-in{ to{ opacity:.75; } }
+@keyframes wash-drift{ 0%{ background-position:0% 50%; } 100%{ background-position:100% 50%; } }
+@media (prefers-reduced-motion:reduce){ .bg-wall{ animation:none; } .bg-wall::before{ animation:none; opacity:.75; } }
+@media print{ .bg-wall{ display:none !important; } }
+
+.bg-video, .bg-overlay{ display:none !important; }
+body{ background:#fffce6 !important; }
+.plaque-song{ display:block; margin:.3rem auto 0; }
 </style>
 </head>
 
 <body>
 
-<!-- Background video. x5-/webkit- attributes stop WeChat, QQ and older iPhones
-     opening it full-screen instead of playing it behind the page.
-     Put flora.mp4 in the same folder as this page; if it is missing, the leaf pattern shows. -->
-<video class="bg-video" id="bgVideo" autoplay muted loop playsinline webkit-playsinline
-       x5-playsinline x5-video-player-type="h5-page" preload="auto"
-       disablepictureinpicture aria-hidden="true" tabindex="-1">
-  <source src="flora.mp4" type="video/mp4">
-</video>
-<div class="bg-overlay"></div>
+<!-- Background wallpaper: the Koala Spies Sydney watermark (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
 
 <button class="qr-toggle" id="qrToggle" type="button" aria-label="Show QR">QR</button>
 <div class="qr-panel" id="qrPanel" aria-label="QR code panel">
@@ -1067,6 +1083,7 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
       <button type="button" class="btn" data-start="upper">Upper-intermediate</button>
       <button type="button" class="btn" data-start="advanced">Advanced</button>
     </div>
+    <button type="button" class="text-btn plaque-song" id="plaqueSong">🎵 Play the song</button>
     <button type="button" class="text-btn plaque-close" id="plaqueClose">Close</button>
   </div>
 </div>
@@ -1076,26 +1093,7 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
   <span class="mea-foot-links"><a href="/vocabularygames.html">Vocabulary games</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy policy</a></span>
 </footer>
 
-<!-- Background video: start it, retry on the first tap (iPhones in Low Power
-     Mode, data saver), and hide it if flora.mp4 is missing so the leaves show -->
-<script>
-(function(){
-  var v = document.getElementById("bgVideo");
-  if(!v) return;
-  function hide(){ v.style.display = "none"; }
-  if(v.error) hide();
-  v.addEventListener("error", hide, true);
-  var src = v.querySelector("source");
-  if(src) src.addEventListener("error", hide);
-  setTimeout(function(){ if(v.error || (v.networkState === 3 && v.readyState === 0)) hide(); }, 4000);
-  v.muted = true; v.defaultMuted = true;            // needed for autoplay on iOS
-  function play(){ if(v.style.display === "none") return; var p = v.play(); if(p && p.catch) p.catch(function(){}); }
-  play();
-  ["touchstart","pointerdown","keydown"].forEach(function(evt){
-    document.addEventListener(evt, play, { once:true, passive:true });
-  });
-})();
-</script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
@@ -1205,7 +1203,8 @@ function playBlurp(){ const a = ac(); if(!a) return;
    so it starts then. If flora.mp3 is missing, the game just carries on.
    ══════════════════════════════════════════════════════════════ */
 const MUSIC_FILE   = "flora.mp3";
-const VOL_INTRO    = .55;     /* plaque open */
+const VOL_INTRO    = .85;     /* plaque open: loud */
+const FADE_SECS    = 3;       /* how long it takes to fade down when the game starts */
 const VOL_GAME     = .14;     /* while playing */
 const VOL_WIN      = .6;      /* round won */
 let musicOn = true;
@@ -1252,7 +1251,7 @@ function startMusic(){
 }
 function stopMusic(){ clearInterval(fadeTimer); music.pause(); }
 function musicIntro(){ musicTarget = VOL_INTRO; clearTimeout(winTimer); if(!music.paused) fadeMusic(VOL_INTRO, .8); }
-function musicGame(){ musicTarget = VOL_GAME; clearTimeout(winTimer); if(!music.paused) fadeMusic(VOL_GAME, 1.2); }
+function musicGame(){ musicTarget = VOL_GAME; clearTimeout(winTimer); if(!music.paused) fadeMusic(VOL_GAME, FADE_SECS); }
 function musicWin(){
   /* stays loud until the next round starts (buildRound brings it back down) */
   clearTimeout(winTimer);
@@ -1816,6 +1815,16 @@ plaque.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click",
   closePlaque();
 }));
 document.getElementById("plaqueClose").addEventListener("click", closePlaque);
+/* "Play the song" on the plaque: starts the music loud */
+(function(){
+  const song = document.getElementById("plaqueSong");
+  song.addEventListener("click", () => {
+    if(!musicOn){ musicOn = true; try{ localStorage.setItem("floraMusic", "on"); }catch(e){} const m = document.getElementById("musicBtn"); m.textContent = "🎵 Music on"; m.setAttribute("aria-pressed", "true"); }
+    musicTarget = VOL_INTRO; startMusic();
+    song.textContent = "🎵 Song playing"; song.setAttribute("aria-pressed", "true");
+  });
+  music.addEventListener("error", () => { song.hidden = true; });
+})();
 document.getElementById("howtoLink").addEventListener("click", openPlaque);
 plaque.addEventListener("click", e => { if(e.target === plaque) closePlaque(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape" && !plaque.hidden) closePlaque(); });
@@ -1823,6 +1832,12 @@ document.addEventListener("keydown", e => { if(e.key === "Escape" && !plaque.hid
 let startLevel = "elementary";
 try{ startLevel = new URLSearchParams(location.search).get("level") || "elementary"; }catch(e){}
 setLevel(startLevel, false);
+/* Always open on the game. Without this, a reload (or coming back to the
+   page) jumps to wherever the student had scrolled, often the lesson, and
+   the instruction tile opens on top of it. */
+try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+window.scrollTo(0, 0);
+window.addEventListener("load", function(){ window.scrollTo(0, 0); });
 openPlaque();
 </script>
 

@@ -16,6 +16,7 @@
 <title>Casual vs Academic English: Game, Word List &amp; Lesson (C1–C2)</title>
 <meta name="description" content="Free C1–C2 lesson: match casual and academic English, learn 37 key academic words, then practise with a gap-fill and rewrites. Ideal for IELTS and PTE." />
 <link rel="canonical" href="https://modernenglish.au/game/Casualvsacademic.html" />
+<meta name="google-adsense-account" content="ca-pub-7047447363586796" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Modern English Australia" />
 <meta property="og:locale" content="en_AU" />
@@ -120,16 +121,24 @@ body{
   overflow-x:hidden;
 }
 
-/* Background image behind the game (background.png in the same folder) */
-body::before{
-  content:"";
-  position:fixed;
-  top:0;right:0;bottom:0;left:0;
-  background:url("background.png") center / cover no-repeat;
-  opacity:.25;
-  z-index:-1;
-  pointer-events:none;
-}
+/* ===== Background wallpaper =====
+   The Koala Spies Sydney watermark, the same as behind the teacher tools and
+   the other games. It fades in from a soft blur when the page opens, with
+   a soft cream, grey and pale-orange wash to suit the grey tiles and brand orange drifting slowly underneath. Drawn here: no image file needed.
+   Change the colours in the linear-gradient, or the .75 in wash-in. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-2; pointer-events:none; overflow:hidden;
+  background-color:#fffce6; animation:wall-blur-in 2.8s ease-out both; }
+.bg-wall::before{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; opacity:0;
+  background:linear-gradient(120deg, #fffce6, #ececec, #fbe7d6, #f6f6f6, #e4e4e4, #fbe7d6, #fffce6);
+  background-size:300% 300%;
+  animation:wash-in 3s ease-out .4s forwards, wash-drift 40s ease-in-out infinite alternate; }
+.bg-wall::after{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E"); }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes wash-in{ to{ opacity:.75; } }
+@keyframes wash-drift{ 0%{ background-position:0% 50%; } 100%{ background-position:100% 50%; } }
+@media (prefers-reduced-motion:reduce){ .bg-wall{ animation:none; } .bg-wall::before{ animation:none; opacity:.75; } }
+@media print{ .bg-wall{ display:none !important; } }
+body{ background:#fffce6; }
 
 /* ===== Header ===== */
 header{
@@ -829,6 +838,13 @@ body.rules-open{overflow:hidden}
 /* footer links (About, Contact, Privacy) */
 .mea-foot-links{ display:block; margin-top:.35rem; font-size:.85rem; }
 .mea-foot-links a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+
+/* "Play the song" on the instructions tile */
+.rules-song{ display:block; margin:.7rem auto 0; -webkit-appearance:none; appearance:none; background:none; border:0;
+  font-family:inherit; font-size:.85rem; font-weight:700; letter-spacing:1px; color:#b8470b; text-decoration:underline;
+  text-underline-offset:4px; cursor:pointer; padding:.4rem .6rem; min-height:40px; }
+@media (hover:hover){ .rules-song:hover{ color:#1e1e1e; } }
+.rules-song:focus-visible{ outline:3px solid #2a2a2a; outline-offset:2px; }
 </style>
 
 <!-- QR library (loads after the page; if it's slow or blocked, e.g. in China, the QR panel shows the link as text) -->
@@ -836,6 +852,8 @@ body.rules-open{overflow:hidden}
 </head>
 
 <body>
+  <!-- Background wallpaper: the Koala Spies Sydney watermark (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
   <!-- Game music: casualvsacademic.mp3 in the same folder – soft while playing, louder after a win -->
   <audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline>
     <source src="casualvsacademic.mp3" type="audio/mpeg">
@@ -876,6 +894,7 @@ body.rules-open{overflow:hidden}
         <li>Choose one formal verb over a phrasal verb – <i>increase</i>, not <i>go up</i>.</li>
       </ul>
       <button type="button" class="btn rules-go" id="rulesGo">Let's play</button>
+      <button type="button" class="rules-song" id="rulesSong">🎵 Play the song</button>
     </div>
   </div>
 
@@ -1173,7 +1192,9 @@ var PAIR_COLOURS = ["#e6194b","#3cb44b","#4363d8","#f58231","#911eb4","#00a3a3",
    sound goes through the browser's sound system instead (only works on the website,
    not from a computer folder). Everyone else uses the normal volume control. */
 var Music = (function(){
-  var SOFT = 0.15, LOUD = 0.9;                 // ← change these to taste
+  /* INTRO = on the instructions tile, SOFT = while playing, LOUD = after a win,
+     FADE = seconds to fade down from the tile to the game */
+  var INTRO = 0.85, SOFT = 0.15, LOUD = 0.9, FADE = 3;   // ← change these to taste
   var el = document.getElementById("bgMusic");
   var on = true;
   try{ if(localStorage.getItem("cvaMusic") === "off") on = false; }catch(e){}
@@ -1205,7 +1226,14 @@ var Music = (function(){
       gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), t);
       gain.gain.linearRampToValueAtTime(on ? v : 0.0001, t + (secs || 0.6));
     }else{
-      try{ el.volume = on ? v : 0; }catch(e){}
+      /* a smooth fade, so the music glides down when the game starts */
+      var to = on ? v : 0, from = el.volume, steps = Math.max(1, Math.round((secs || 0.6) * 20)), n = 0;
+      clearInterval(setLevel.timer);
+      setLevel.timer = setInterval(function(){
+        n++;
+        try{ el.volume = Math.max(0, Math.min(1, from + (to - from) * (n / steps))); }catch(e){}
+        if(n >= steps) clearInterval(setLevel.timer);
+      }, 50);
     }
   }
   function start(){
@@ -1217,6 +1245,9 @@ var Music = (function(){
     setLevel(level, 0.8);
   }
   function soft(){ setLevel(SOFT, 1.0); }
+  function intro(){ level = INTRO; start(); }                 /* the tile is open: loud */
+  function game(){ start(); setLevel(SOFT, FADE); }           /* the tile has closed: fade down */
+  function isPlaying(){ return !!(el && !el.paused); }
   function loud(){ start(); setLevel(LOUD, 1.2); }
   function setOn(v){
     on = v;
@@ -1229,7 +1260,7 @@ var Music = (function(){
       if(window.console) console.warn("Music could not be loaded – check casualvsacademic.mp3 sits next to this page.");
     }, true);
   }
-  return { start:start, soft:soft, loud:loud, setOn:setOn, isOn:function(){ return on; } };
+  return { start:start, soft:soft, loud:loud, intro:intro, game:game, isPlaying:isPlaying, setOn:setOn, isOn:function(){ return on; } };
 })();
 
 /* ===== Sound effects: paper and typewriter (made in the browser – no audio files) =====
@@ -1542,6 +1573,7 @@ initGame();
   var open = document.getElementById("rulesBtn");
   var lastFocus = null;
   function show(){
+    if(Music.isPlaying()) Music.intro();     /* reopening Instructions brings the song back up */
     lastFocus = document.activeElement;
     box.hidden = false;
     document.body.classList.add("rules-open");
@@ -1554,7 +1586,7 @@ initGame();
   function hide(){
     box.hidden = true;
     document.body.classList.remove("rules-open");
-    Music.start();                      // a tap is needed before browsers allow music
+    Music.game();                       // fade down for the game (a tap is needed before browsers allow music)
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
   go.addEventListener("click", hide);
@@ -1572,6 +1604,18 @@ initGame();
     if((e.key === "Escape" || e.keyCode === 27) && !box.hidden) hide();
   });
   open.addEventListener("click", show);
+  var song = document.getElementById("rulesSong");
+  song.addEventListener("click", function(){
+    if(!Music.isOn()){ Music.setOn(true); SFX.setOn(true); var sb = document.getElementById("soundBtn"); sb.textContent = "🔊 Sound on"; sb.setAttribute("aria-pressed", "true"); }
+    Music.intro();
+    song.textContent = "🎵 Song playing"; song.setAttribute("aria-pressed", "true");
+  });
+  /* Always open on the game. Without this, a reload (or coming back to the
+     page) jumps to wherever the student had scrolled, often the lesson, and
+     the instruction tile opens on top of it. */
+  try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+  window.scrollTo(0, 0);
+  window.addEventListener("load", function(){ window.scrollTo(0, 0); });
   show();
 })();
 
