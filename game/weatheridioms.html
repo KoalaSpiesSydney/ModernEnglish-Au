@@ -831,6 +831,8 @@ dialog:not([open]){ display:none; }
   box-shadow:0 20px 50px rgba(0,0,0,.35);
   font-family:inherit;
 }
+/* centre the tile (the page-wide margin reset above had pushed it into the top-left corner) */
+.howto:not(.fallback){ margin:auto; }
 .howto::backdrop{ background:rgba(30,10,60,.55); }
 .howto.fallback{
   position:fixed; top:50%; left:50%;
@@ -860,6 +862,20 @@ dialog:not([open]){ display:none; }
 @media (hover:hover){ .howto-start:hover{ background:linear-gradient(90deg,var(--accent),#ff9b3d); } }
 .howto-start:focus-visible{ outline:3px solid #ff9b3d; outline-offset:2px; }
 .howto-note{ font-size:.85rem; opacity:.7; }
+.howto-song{ -webkit-appearance:none; appearance:none; background:#fff; color:var(--accent); border:1.5px solid var(--accent); border-radius:4px;
+  font-family:inherit; font-weight:700; font-size:.95rem; padding:.6rem 1.1rem; cursor:pointer; touch-action:manipulation; }
+@media (hover:hover){ .howto-song:hover{ background:var(--accent); color:#fff; } }
+.howto-song:focus-visible{ outline:3px solid #ff9b3d; outline-offset:2px; }
+
+/* ===== See-through Koala Spies watermark over the background video =====
+   The video stays; the watermark sits on top and fades in from a soft blur.
+   Change the .075 in the picture (fill-opacity) to make it stronger. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-1; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E");
+  animation:wall-blur-in 2.8s ease-out both; }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@media (prefers-reduced-motion: reduce){ .bg-wall{ animation:none; } }
+@media print{ .bg-wall{ display:none; } }
 </style>
 </head>
 
@@ -873,6 +889,8 @@ dialog:not([open]){ display:none; }
   <source src="weather%20idioms.mp4" type="video/mp4">
 </video>
 <div class="bg-video-wash" aria-hidden="true"></div>
+<!-- See-through Koala Spies Sydney watermark over the video (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
 
 <!-- ===== Intro and instructions tile ===== -->
 <div class="howto-shade" id="howToShade" hidden></div>
@@ -887,7 +905,8 @@ dialog:not([open]){ display:none; }
     <p class="howto-learn"><a id="learnLink" href="#weather-symbols">Learn the words first ↓</a></p>
     <div class="howto-actions">
       <button type="button" class="howto-start" id="howToClose">Let's play ▶</button>
-      <span class="howto-note">🎵 The music starts when you tap.</span>
+      <button type="button" class="howto-song" id="introMusicBtn" aria-pressed="true">🎵 Play the song</button>
+      <span class="howto-note" id="introMusicNote">The song plays loud here and softly during the game.</span>
     </div>
   </div>
 </dialog>
@@ -1420,6 +1439,7 @@ const WeatherSFX = (function(){
    The music is weatheridioms.mp3, in the same folder as this page.
      MUSIC_GAME ... volume while playing (0 to 1)
      MUSIC_WIN .... the swell when a round is finished
+     MUSIC_LOUD ... volume while the instructions tile is open
    Browsers only allow music after a tap, so it starts on the first tap or
    key press.
      Sound button ... everything on or off (music and sound effects)
@@ -1428,6 +1448,10 @@ const WeatherSFX = (function(){
 const WeatherMusic = (function(){
   const MUSIC_FILE = "weatheridioms.mp3";
   const MUSIC_GAME = 0.35, MUSIC_WIN = 0.8, MUSIC_WIN_SECONDS = 6;
+  const MUSIC_LOUD = 0.85;          /* while the instructions tile is open */
+  const MUSIC_FADE_SECONDS = 3;     /* how long it takes to fade down when the game starts */
+  function tileOpen(){ const d = document.getElementById("howTo"); return !!d && (d.open || d.hasAttribute("open")); }
+  function wanted(){ return tileOpen() ? MUSIC_LOUD : MUSIC_GAME; }
   let ctx = null, music = null, gain = null, broken = false, started = false, swell = null, fadeTimer = null;
   let on = true;
   try{ if(localStorage.getItem("weatherMusic") === "off") on = false; }catch(e){}
@@ -1452,13 +1476,15 @@ const WeatherMusic = (function(){
         try{
           ctx = new AC();
           gain = ctx.createGain();
-          gain.gain.value = MUSIC_GAME;
+          gain.gain.value = wanted();
           ctx.createMediaElementSource(music).connect(gain);
           gain.connect(ctx.destination);
         }catch(e){ gain = null; }
       }
     }
-    if(!gain) music.volume = MUSIC_GAME;
+    if(!gain) music.volume = wanted();
+    music.addEventListener("playing", paintTile);
+    music.addEventListener("pause", paintTile);
     return music;
   }
   function volume(v, secs){
@@ -1485,6 +1511,7 @@ const WeatherMusic = (function(){
     const m = make();
     if(!m || !m.paused) return;
     if(ctx && ctx.state === "suspended" && ctx.resume) ctx.resume();
+    if(gain){ try{ gain.gain.cancelScheduledValues(0); gain.gain.value = wanted(); }catch(e){} } else { try{ m.volume = wanted(); }catch(e){} }
     const p = m.play();
     started = true;
     if(p && p.catch) p.catch(() => {});
@@ -1492,7 +1519,9 @@ const WeatherMusic = (function(){
   function pause(){ if(music && !music.paused) music.pause(); }
 
   /* first tap or key anywhere starts the music */
-  function firstGesture(){
+  function firstGesture(e){
+    /* the music buttons handle their own tap */
+    if(e && e.target && e.target.closest && e.target.closest("#introMusicBtn, #musicBtn")) return;
     ["pointerdown", "touchend", "keydown"].forEach(ev => document.removeEventListener(ev, firstGesture, true));
     play();
   }
@@ -1516,9 +1545,22 @@ const WeatherMusic = (function(){
       if(!allowed() || !music) return;
       clearTimeout(swell);
       volume(MUSIC_WIN, 0.5);
-      swell = setTimeout(() => volume(MUSIC_GAME, 2), MUSIC_WIN_SECONDS * 1000);
-    }
+      swell = setTimeout(() => volume(wanted(), 2), MUSIC_WIN_SECONDS * 1000);
+    },
+    playing: () => !!music && !music.paused,
+    /* loud while the tile is open, a slow fade down when the game starts */
+    toTile(){ if(music && !music.paused){ clearTimeout(swell); volume(MUSIC_LOUD, 1.4); } paintTile(); },
+    toGame(){ if(music && !music.paused){ clearTimeout(swell); volume(MUSIC_GAME, MUSIC_FADE_SECONDS); } paintTile(); },
+    broken: () => broken
   };
+  function paintTile(){
+    const t = document.getElementById("introMusicBtn"), n = document.getElementById("introMusicNote");
+    if(!t) return;
+    const isOn = on && WeatherSFX.isOn(), live = !!music && !music.paused;
+    t.textContent = broken ? "🎵 Song unavailable" : (isOn && !live) ? "🎵 Play the song" : (isOn ? "🎵 Music on" : "🎵 Music off");
+    t.setAttribute("aria-pressed", isOn ? "true" : "false");
+    if(n) n.textContent = broken ? "The song could not load." : (isOn && !live) ? "The song plays loud here and softly during the game." : "Turn the music on or off any time.";
+  }
 })();
 
 (function(){
@@ -1537,6 +1579,14 @@ const WeatherMusic = (function(){
     }
   }
   btn.addEventListener("click", () => { WeatherSFX.setOn(!WeatherSFX.isOn()); WeatherMusic.sync(); paint(); });
+  /* the tile's own button: the first tap starts the song (loud); after that it turns the music on and off */
+  const tbtn = document.getElementById("introMusicBtn");
+  if(tbtn) tbtn.addEventListener("click", () => {
+    const live = WeatherSFX.isOn() && WeatherMusic.isOn() && WeatherMusic.playing();
+    if(!WeatherSFX.isOn()) WeatherSFX.setOn(true);
+    WeatherMusic.set(!live);
+    paint(); WeatherMusic.toTile();
+  });
   /* Turning the music on also turns the sound back on if it was muted */
   if(mbtn) mbtn.addEventListener("click", () => {
     const playing = WeatherSFX.isOn() && WeatherMusic.isOn();
@@ -1562,6 +1612,7 @@ const WeatherMusic = (function(){
   if(!dlg || !closeBtn) return;
 
   function open(){
+    setTimeout(function(){ WeatherMusic.toTile(); }, 0);
     if(typeof dlg.showModal === "function"){
       try{ dlg.showModal(); closeBtn.focus(); return; }catch(e){}
     }
@@ -1573,6 +1624,7 @@ const WeatherMusic = (function(){
   function closed(){
     if(shade) shade.hidden = true;
     WeatherMusic.sync();   // start the music (unless the player turned it off)
+    WeatherMusic.toGame(); // and fade it down for the game
   }
   function close(){
     if(dlg.classList.contains("fallback")){
@@ -1597,6 +1649,12 @@ const WeatherMusic = (function(){
     try{ return new URL(document.referrer).hostname; }catch(e){ return ""; }
   })());
   if(!fromSearch) open();
+  /* Always open on the game. Without this, a reload (or coming back to the
+     page) jumps to wherever the student had scrolled, often the lesson, and
+     the instruction tile opens on top of it. */
+  try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+  window.scrollTo(0, 0);
+  window.addEventListener("load", function(){ window.scrollTo(0, 0); });
 })();
 </script>
 

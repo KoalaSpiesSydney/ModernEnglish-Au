@@ -13,6 +13,7 @@
 <meta name="description" content="Free transport idioms game for English learners: match phrases like fasten your seatbelt and miss the boat, then complete the sentences. A2 to C2.">
 
 <link rel="canonical" href="https://modernenglish.au/game/transportidioms.html" />
+<meta name="google-adsense-account" content="ca-pub-7047447363586796" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 
 <!-- Link previews (Facebook, LinkedIn, WhatsApp, X) -->
@@ -987,6 +988,18 @@ header .neon-brand{ display:inline-block; font-weight:900; }
 footer .foot-links{ display:block; margin-top:.35rem; font-size:.85rem; }
 footer .foot-links a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
 @media (hover:hover){ footer .foot-links a:hover{ color:#fff; } }
+.plaque-song{ margin:.2rem 0 .3rem; }
+.plaque-song .song-note{ display:block; font-size:.8rem; color:var(--muted); }
+
+/* ===== See-through Koala Spies watermark over the background video =====
+   The video stays; the watermark sits on top and fades in from a soft blur.
+   Change the .075 in the picture (fill-opacity) to make it stronger. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-1; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E");
+  animation:wall-blur-in 2.8s ease-out both; }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@media (prefers-reduced-motion: reduce){ .bg-wall{ animation:none; } }
+@media print{ .bg-wall{ display:none; } }
 </style>
 </head>
 
@@ -1001,6 +1014,8 @@ footer .foot-links a{ color:inherit; text-decoration:underline; text-underline-o
   <source src="transportationbg.mp4" type="video/mp4">
 </video>
 <div class="bg-overlay"></div>
+<!-- See-through Koala Spies Sydney watermark over the video (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
 
 <button class="qr-toggle" id="qrToggle" type="button" aria-label="Show QR">QR</button>
 <div class="qr-panel" id="qrPanel" aria-label="QR code panel">
@@ -1173,6 +1188,10 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
       <button type="button" class="btn" data-start="intermediate">Intermediate</button>
       <button type="button" class="btn" data-start="upper">Upper-intermediate</button>
       <button type="button" class="btn" data-start="advanced">Advanced</button>
+    </div>
+    <div class="plaque-song">
+      <button type="button" class="text-btn" id="songBtn" aria-pressed="true">🎵 Play the song</button>
+      <span class="song-note" id="songNote">The song plays loud here and softly during the game.</span>
     </div>
     <button type="button" class="text-btn plaque-close" id="plaqueClose">Close</button>
   </div>
@@ -1527,7 +1546,8 @@ if("speechSynthesis" in window){ try{ speechSynthesis.getVoices(); speechSynthes
    the page (or "Music" under the game) mutes it; the video keeps playing.
    If the video is missing, the music buttons are hidden.
    ══════════════════════════════════════════════════════════════ */
-const VOL_INTRO    = .6;      /* "How to play" box open */
+const VOL_INTRO    = .85;     /* "How to play" box open: loud */
+const MUSIC_FADE_SECONDS = 3; /* how long it takes to fade down when the game starts */
 const VOL_GAME     = .22;     /* while playing */
 const VOL_WIN      = .65;     /* round won */
 let musicOn = true;
@@ -1539,7 +1559,7 @@ const music = { get paused(){ return !musicLive; } };
 
 function hideMusicControls(){
   musicOK = false; musicLive = false;
-  ["musicBtn", "musicDot", "musicBar"].forEach(id => { const el = document.getElementById(id); if(el) el.hidden = true; });
+  ["musicBtn", "musicDot", "musicBar", "songBtn", "songNote"].forEach(id => { const el = document.getElementById(id); if(el) el.hidden = true; });
 }
 if(vid){
   const srcEl = vid.querySelector("source");
@@ -1573,7 +1593,7 @@ function fadeMusic(target, secs, then){
 }
 /* if a browser refuses sound (no tap yet), keep the video going silently and try again on the next tap */
 function musicRefused(){
-  musicLive = false;
+  musicLive = false; showMusic();
   try{ vid.muted = true; const p = vid.play(); if(p && p.catch) p.catch(() => {}); }catch(e){}
   ["pointerdown","keydown","touchstart"].forEach(evt => document.addEventListener(evt, startMusic, { once:true, passive:true }));
 }
@@ -1586,17 +1606,18 @@ function startMusic(){
     vid.muted = false;
     const p = vid.play();
     musicLive = true;
-    if(p && p.then) p.then(() => fadeMusic(musicTarget, 1.5)).catch(musicRefused);
+    if(p && p.then) p.then(() => { fadeMusic(musicTarget, 1.5); showMusic(); }).catch(musicRefused);
     else fadeMusic(musicTarget, 1.5);
   }catch(e){ musicRefused(); }
+  showMusic();
 }
 /* music off: fade out, then mute — the video carries on playing */
 function stopMusic(){
   const keep = musicTarget;
-  fadeMusic(0, .4, () => { try{ vid.muted = true; }catch(e){} musicLive = false; musicTarget = keep; });
+  fadeMusic(0, .4, () => { try{ vid.muted = true; }catch(e){} musicLive = false; musicTarget = keep; showMusic(); });
 }
 function musicIntro(){ musicTarget = VOL_INTRO; clearTimeout(winTimer); if(musicLive) fadeMusic(VOL_INTRO, .8); }
-function musicGame(){ musicTarget = VOL_GAME; clearTimeout(winTimer); if(musicLive) fadeMusic(VOL_GAME, 1.2); }
+function musicGame(){ musicTarget = VOL_GAME; clearTimeout(winTimer); if(musicLive) fadeMusic(VOL_GAME, MUSIC_FADE_SECONDS); }
 function musicWin(){
   musicTarget = VOL_WIN; if(musicLive) fadeMusic(VOL_WIN, .6); else startMusic();
   clearTimeout(winTimer);
@@ -1615,6 +1636,13 @@ function showMusic(){
   const m = document.getElementById("musicBtn"), m2 = document.getElementById("musicBtn2");
   if(m){ m.textContent = musicOn ? "🎵 Music on" : "🎵 Music off"; m.setAttribute("aria-pressed", String(musicOn)); }
   if(m2){ m2.textContent = musicOn ? "🔇 Turn the music off" : "🎵 Turn the music on"; m2.setAttribute("aria-pressed", String(musicOn)); }
+  const s = document.getElementById("songBtn"), n = document.getElementById("songNote");
+  if(s){
+    const waiting = musicOn && !musicLive;
+    s.textContent = waiting ? "🎵 Play the song" : (musicOn ? "🎵 Music on" : "🎵 Music off");
+    s.setAttribute("aria-pressed", String(musicOn));
+    if(n) n.textContent = waiting ? "The song plays loud here and softly during the game." : "Turn the music on or off any time.";
+  }
 }
 function toggleMusic(){
   musicOn = !musicOn;
@@ -1633,6 +1661,19 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   showMusic();
   ["musicBtn", "musicBtn2"].forEach(id => { const el = document.getElementById(id); if(el) el.addEventListener("click", toggleMusic); });
+  /* the welcome box's own button: the first tap starts the song (loud); after that it turns the music on and off.
+     The page's first-tap starter runs just before the click, so remember whether music was already playing. */
+  const sb = document.getElementById("songBtn");
+  if(sb){
+    let wasLive = false;
+    ["pointerdown", "keydown", "touchstart"].forEach(ev => sb.addEventListener(ev, () => { wasLive = musicLive; }, { passive:true }));
+    sb.addEventListener("click", () => {
+      if(!musicOn) toggleMusic();
+      else if(!wasLive){ musicTarget = VOL_INTRO; startMusic(); }
+      else toggleMusic();
+      wasLive = musicLive;
+    });
+  }
   if(!musicOK) hideMusicControls();
 
   /* bicycle bell on every button and link-button (cards and Submit have their own sounds) */
@@ -2263,6 +2304,12 @@ let startLevel = "elementary";
 try{ startLevel = new URLSearchParams(location.search).get("level") || "elementary"; }catch(e){}
 setLevel(startLevel, false);
 openPlaque();
+/* Always open on the game. Without this, a reload (or coming back to the
+   page) jumps to wherever the student had scrolled, often the lesson, and
+   the instruction tile opens on top of it. */
+try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+window.scrollTo(0, 0);
+window.addEventListener("load", function(){ window.scrollTo(0, 0); });
 </script>
 
 
