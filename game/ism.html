@@ -27,6 +27,7 @@
 <meta property="og:site_name" content="Modern English Australia" />
 <meta property="og:url" content="https://modernenglish.au/game/ism.html" />
 <link rel="canonical" href="https://modernenglish.au/game/ism.html" />
+<meta name="google-adsense-account" content="ca-pub-7047447363586796" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,8 +93,11 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="preload" href="people.mp4" as="video">
+<!-- Playfair Display, loaded without blocking the page: Google Fonts is blocked in
+     mainland China, and a normal stylesheet link would leave the screen blank
+     until it times out. If it can't load, Georgia is used. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap"></noscript>
 <link rel="preload" href="ISM.mp3?v=2" as="audio">
 
 <!-- Google tag (gtag.js) – same Analytics property as your other games -->
@@ -1109,16 +1113,42 @@
 /* footer links (About, Contact, Privacy) */
 .mea-foot-links{ display:block; margin-top:.35rem; font-size:.85rem; }
 .mea-foot-links a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+
+/* ===== Background wallpaper =====
+   The Koala Spies Sydney watermark, the same as behind the teacher tools and
+   the other games. It fades in from a soft blur when the page opens, with
+   a soft ivory, blush and old-gold wash to suit the old-movie look drifting slowly underneath. Drawn here: no image file needed.
+   Change the colours in the linear-gradient, or the .8 in wash-in. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-2; pointer-events:none; overflow:hidden;
+  background-color:#fffce6; animation:wall-blur-in 2.8s ease-out both; }
+.bg-wall::before{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; opacity:0;
+  background:linear-gradient(120deg, #fbf4e8, #f3dde0, #f7eedf, #efe0b8, #f7eedf, #f0d3d8, #fbf4e8);
+  background-size:300% 300%;
+  animation:wash-in 3s ease-out .4s forwards, wash-drift 40s ease-in-out infinite alternate; }
+.bg-wall::after{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E"); }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes wash-in{ to{ opacity:.8; } }
+@keyframes wash-drift{ 0%{ background-position:0% 50%; } 100%{ background-position:100% 50%; } }
+@media (prefers-reduced-motion:reduce){ .bg-wall{ animation:none; } .bg-wall::before{ animation:none; opacity:.8; } }
+@media print{ .bg-wall{ display:none !important; } }
+
+  /* the old video layers are not used any more */
+  .bg-love, .bg-video{ display:none !important; }
+  body{ background:#fffce6; }
+  /* "Play the song" on the rules tile */
+  .rules-song{
+    display:block; margin:.8rem auto 0; -webkit-appearance:none; appearance:none;
+    background:none; border:0; font-family:inherit; font-size:.9rem; font-weight:700;
+    color:var(--wine); text-decoration:underline; text-underline-offset:4px; cursor:pointer; padding:.4rem .6rem; min-height:40px;
+  }
+  @media (hover:hover){ .rules-song:hover{ color:var(--burgundy); } }
+  .rules-song:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
 </style>
 </head>
 
 <body>
-  <div class="bg-love" aria-hidden="true"></div>
-  <!-- Background video (always silent): put people.mp3 (or people.mp4) in the same folder as this page -->
-  <video class="bg-video" id="bgVideo" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="auto" aria-hidden="true" tabindex="-1">
-    <source src="people.mp4" type="video/mp4">
-    <source src="people.mp4" type="video/mp4">
-  </video>
+  <!-- Background wallpaper: the Koala Spies Sydney watermark (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
   <!-- Game music: ISM.mp3 in the same folder – soft while playing, louder after a win.
        "?v=2" makes browsers fetch the new file instead of an old saved copy. If you replace ISM.mp3 again, change it to ?v=3. -->
   <audio id="bgMusic" src="ISM.mp3?v=2" loop preload="auto"></audio>
@@ -1149,6 +1179,7 @@
       </div>
       <p class="rules-tip">Choose Part 1, 2 or 3, or <b>Mix it up</b> for a bit of every level. Flip a word card to see what it's worth.</p>
       <button type="button" class="rules-go" id="rulesGo">Let's play</button>
+      <button type="button" class="rules-song" id="rulesSong">🎵 Play the song</button>
     </div>
   </div>
 
@@ -1490,7 +1521,9 @@ var SFX = (function(){
   /* ── Music: ISM.mp3 (the background video always stays silent) ──────
      Soft while playing, louder when the round is won. The volume goes through
      the browser's sound system, because iPhones ignore a video's own volume. */
-  var SOFT = 0.15, LOUD = 0.9;                       // ← change these to taste
+  /* INTRO = on the rules tile, SOFT = while playing, LOUD = after a win,
+     FADE = seconds to fade down from the tile to the game */
+  var INTRO = 0.85, SOFT = 0.15, LOUD = 0.9, FADE = 3;   // ← change these to taste
   var vid = document.getElementById("bgMusic");
   var musicGain = null, wired = false, level = SOFT;
   /* Only iPhones/iPads need the Web Audio route (they ignore .volume), and it only
@@ -1520,7 +1553,14 @@ var SFX = (function(){
       musicGain.gain.setValueAtTime(Math.max(musicGain.gain.value, 0.0001), t);
       musicGain.gain.linearRampToValueAtTime(on ? v : 0.0001, t + (secs || 0.6));
     }else{
-      try{ vid.volume = on ? v : 0; }catch(e){}
+      /* a smooth fade, so the music glides down when the game starts */
+      var to = on ? v : 0, from = vid.volume, steps = Math.max(1, Math.round((secs || 0.6) * 20)), n = 0;
+      clearInterval(setLevel.timer);
+      setLevel.timer = setInterval(function(){
+        n++;
+        try{ vid.volume = Math.max(0, Math.min(1, from + (to - from) * (n / steps))); }catch(e){}
+        if(n >= steps) clearInterval(setLevel.timer);
+      }, 50);
     }
   }
   if(vid){
@@ -1535,6 +1575,11 @@ var SFX = (function(){
     var p = vid.play(); if(p && p.catch) p.catch(function(){});
     setLevel(level, 0.8);
   }
+  /* the rules tile is open: the song plays loud */
+  function introMusic(){ if(!vid) return; level = INTRO; startMusic(); }
+  /* the tile has closed: fade down for the game */
+  function gameMusic(){ if(!vid) return; startMusic(); setLevel(SOFT, FADE); }
+  function isPlaying(){ return !!(vid && !vid.paused && !vid.muted); }
   function loudMusic(){ if(!vid) return; startMusic(); setLevel(LOUD, 1.2); }
   function softMusic(){ if(!vid) return; setLevel(SOFT, 1.0); }
   function muteMusic(){
@@ -1558,6 +1603,7 @@ var SFX = (function(){
 
   return { flip:flip, match:match, miss:miss, win:win, shuffle:shuffle,
            startMusic:startMusic, loudMusic:loudMusic, softMusic:softMusic,
+           introMusic:introMusic, gameMusic:gameMusic, isPlaying:isPlaying,
            setOn:setOn, isOn:function(){ return on; } };
 })();
 
@@ -1958,6 +2004,7 @@ function openPreteach(){
   if(!box || !go) return;
   let lastFocus = null;
   function show(){
+    if(SFX.isPlaying()) SFX.introMusic();      /* reopening Rules brings the song back up */
     lastFocus = document.activeElement;
     box.hidden = false;
     document.body.classList.add("rules-open");
@@ -1966,7 +2013,7 @@ function openPreteach(){
   function hide(){
     box.hidden = true;
     document.body.classList.remove("rules-open");
-    SFX.startMusic();
+    SFX.gameMusic();                           /* fade down for the game */
     SFX.shuffle();
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -1982,17 +2029,24 @@ function openPreteach(){
   box.addEventListener("click", e => { if(e.target === box) hide(); });
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !box.hidden) hide(); });
   if(open) open.addEventListener("click", show);
+  const song = document.getElementById("rulesSong");
+  if(song) song.addEventListener("click", function(){
+    if(!SFX.isOn()){ SFX.setOn(true); const sb = document.getElementById("soundBtn"); if(sb){ sb.textContent = "🔊 Sound on"; sb.setAttribute("aria-pressed", "true"); } }
+    SFX.introMusic();
+    song.textContent = "🎵 Song playing";
+    song.setAttribute("aria-pressed", "true");
+  });
+  /* Always open on the game. Without this, a reload (or coming back to the
+     page) jumps to wherever the student had scrolled, often the lesson, and
+     the instruction tile opens on top of it. */
+  try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+  window.scrollTo(0, 0);
+  window.addEventListener("load", function(){ window.scrollTo(0, 0); });
   show();
 })();
 
 renderGame();
 
-/* Background video: quietly retry silent autoplay (some phones and WeChat block it) */
-(function(){
-  const v = document.getElementById("bgVideo");
-  if(!v) return;
-  setTimeout(() => { if(v.paused){ const p = v.play(); if(p && p.catch) p.catch(() => {}); } }, 900);
-})();
 
 /* ===== QR generator ===== */
 const qrToggle = document.getElementById("qrToggle");
@@ -2061,14 +2115,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* Background video: quietly retry autoplay (some phones and WeChat block it) */
-(function(){
-  const v = document.getElementById("bgVideo");
-  if(!v) return;
-  setTimeout(() => {
-    if(v.paused){ const p = v.play(); if(p && p.catch) p.catch(() => {}); }
-  }, 900);
-})();
 </script>
 </body>
 </html>

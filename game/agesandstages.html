@@ -567,22 +567,45 @@ footer{
 @media (prefers-reduced-motion: reduce){
   .card, button.reset{ transition:none; }
 }
+
+/* ===== Background wallpaper =====
+   The Koala Spies Sydney watermark, the same as behind the teacher tools and
+   the other games. It fades in from a soft blur when the page opens, with
+   the same pastel rainbow as Take &amp; Put drifting slowly underneath. Drawn here: no image file needed.
+   Change the colours in the linear-gradient, or the .6 in wash-in. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-2; pointer-events:none; overflow:hidden;
+  background-color:#fffce6; animation:wall-blur-in 2.8s ease-out both; }
+.bg-wall::before{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; opacity:0;
+  background:linear-gradient(120deg, #ffd6e0, #ffe5cc, #fff6c7, #d9f5d6, #d4ecff, #e3dbff, #f6d9f2, #ffd6e0);
+  background-size:300% 300%;
+  animation:wash-in 3s ease-out .4s forwards, wash-drift 40s ease-in-out infinite alternate; }
+.bg-wall::after{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E"); }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes wash-in{ to{ opacity:.6; } }
+@keyframes wash-drift{ 0%{ background-position:0% 50%; } 100%{ background-position:100% 50%; } }
+@media (prefers-reduced-motion:reduce){ .bg-wall{ animation:none; } .bg-wall::before{ animation:none; opacity:.6; } }
+@media print{ .bg-wall{ display:none !important; } }
+
+body{ background:#fffce6; }
+.lesson-card, .emoji-list li{ background:rgba(255,255,255,.92); }
+/* the How to play tile */
+.how-tile{ border:2px solid #e8dff5; box-shadow:0 8px 0 #e8dff5, 0 18px 44px rgba(90,46,87,.28); }
+.how-badge{ display:inline-block; background:#fbd3dc; color:var(--plum); font-size:.72rem; font-weight:800; letter-spacing:.14em; padding:3px 10px; border-radius:4px; margin-bottom:10px; }
+.how-actions{ display:flex; align-items:center; flex-wrap:wrap; gap:.4rem 1rem; }
+.how-song{ -webkit-appearance:none; appearance:none; background:none; border:0; font:inherit; font-weight:700; font-size:.95rem;
+  color:var(--plum); text-decoration:underline; text-underline-offset:4px; cursor:pointer; padding:.5rem .2rem; min-height:44px; display:inline-flex; align-items:center; }
+.how-song:focus-visible{ outline:3px solid var(--accent-2); outline-offset:2px; }
 </style>
 </head>
 
 <body>
 
-<!-- Background video: agesandstages.mp4 in the same folder as this page.
-     x5-/webkit- attributes stop WeChat, QQ and older iPhones opening it
-     full-screen instead of playing it behind the page. -->
-<video class="bg-video" id="bgVideo" autoplay muted loop playsinline webkit-playsinline
-       x5-playsinline x5-video-player-type="h5-page" preload="auto" aria-hidden="true" tabindex="-1">
-  <source src="agesandstages.mp4" type="video/mp4">
-</video>
-<div class="bg-scrim" aria-hidden="true"></div>
+<!-- Background wallpaper: the Koala Spies Sydney watermark (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
 
 <div class="how-scrim" id="howScrim" role="dialog" aria-modal="true" aria-labelledby="howTitle">
   <div class="how-tile">
+    <div class="how-badge">AGES &amp; STAGES OF LIFE · A1–B2</div>
     <h2 id="howTitle">How to play</h2>
     <ol>
       <li>Turn over two cards to find a matching pair. If they match, they stay face up.</li>
@@ -594,7 +617,11 @@ footer{
       <strong>Level 1</strong> · Basic words: match emojis with words (A1–A2)<br>
       <strong>Level 2</strong> · Similar words: match words that mean nearly the same (B1)<br>
       <strong>Level 3</strong> · Idioms: match idioms with their meanings (B2)</p>
-    <button type="button" class="how-start" id="howStart">Start playing</button>
+    <div class="how-actions">
+      <button type="button" class="how-start" id="howStart">Start playing</button>
+      <button type="button" class="how-song" id="howSong">🎵 Play the song</button>
+      <a class="how-song" href="#basic-words" id="howWords">Learn the words first</a>
+    </div>
   </div>
 </div>
 
@@ -820,14 +847,17 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
 /* ===== Music =====
    The music is BabyFace.mp3, in the same folder as this page (the name is
    case-sensitive on the web server).
+     MUSIC_INTRO .. volume on the "How to play" tile (0 to 1)
      MUSIC_GAME ... volume while playing (0 to 1)
+     MUSIC_FADE ... seconds to fade down when the game starts
      MUSIC_WIN .... the swell when a round is finished
-   Browsers only allow music after a tap, so it starts on the first tap or
-   key press (usually "Start playing"). The Music button under the board
+   Browsers only allow music after a tap. "Play the song" on the tile (or
+   any first tap while the tile is open) starts it loud; "Start playing"
+   fades it down for the game. "How to play" brings it back up. The Music button under the board
    turns it on or off, and the choice is remembered on this device. */
 var AgesMusic = (function(){
   var MUSIC_FILE = "BabyFace.mp3";
-  var MUSIC_GAME = 0.35, MUSIC_WIN = 0.8, MUSIC_WIN_SECONDS = 6;
+  var MUSIC_INTRO = 0.85, MUSIC_GAME = 0.35, MUSIC_FADE = 3, MUSIC_WIN = 0.8, MUSIC_WIN_SECONDS = 6;
   var ctx = null, music = null, gain = null, broken = false, started = false, swell = null, fadeTimer = null;
   var on = true;
   try { if (localStorage.getItem("agesStagesMusic") === "off") on = false; } catch (e) {}
@@ -889,10 +919,25 @@ var AgesMusic = (function(){
   }
   function pause(){ if (music && !music.paused) music.pause(); }
 
-  /* first tap or key anywhere starts the music */
+  function setNow(v){
+    if (gain && ctx){ gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.value = v; }
+    else if (music){ clearInterval(fadeTimer); try { music.volume = v; } catch (e) {} }
+  }
+  function tileOpen(){ var t = document.getElementById("howScrim"); return !!(t && !t.hidden); }
+  /* the tile is open: play loud */
+  function intro(){
+    if (!on || broken) return;
+    var m = make(); if (!m) return;
+    clearTimeout(swell);
+    if (m.paused){ setNow(MUSIC_INTRO); play(); } else volume(MUSIC_INTRO, 0.8);
+  }
+  /* the tile has closed: fade down for the game */
+  function game(){ play(); clearTimeout(swell); if (music) volume(MUSIC_GAME, MUSIC_FADE); }
+
+  /* first tap or key anywhere starts the music: loud if the tile is open */
   function firstGesture(){
     ["pointerdown", "touchend", "keydown"].forEach(function(ev){ document.removeEventListener(ev, firstGesture, true); });
-    play();
+    if (tileOpen()) intro(); else play();
   }
   ["pointerdown", "touchend", "keydown"].forEach(function(ev){ document.addEventListener(ev, firstGesture, true); });
   /* quiet when the tab or app is in the background */
@@ -902,6 +947,8 @@ var AgesMusic = (function(){
   });
 
   return {
+    intro: intro, game: game,
+    playing: function(){ return !!(music && !music.paused); },
     isOn: function(){ return on; },
     set: function(v){
       on = !!v;
@@ -1129,35 +1176,6 @@ Array.prototype.forEach.call(document.querySelectorAll(".level-btn"), function(b
 document.getElementById("resetBtn").addEventListener("click", startGame);
 startGame();
 
-/* ===== Background video =====
-   Plays muted on a loop. If the browser blocks autoplay (iPhones in Low
-   Power Mode, some Android browsers), it starts on the first tap, click or
-   key press – usually "Start playing". People with "reduce motion" turned
-   on see a still picture. */
-(function(){
-  var v = document.getElementById("bgVideo");
-  if (!v || !v.play) return;
-  v.muted = true;
-  function missing(){ if (window.console) console.warn("Background video would not load – is agesandstages.mp4 in the same folder as this page?"); }
-  v.addEventListener("error", missing, true);
-  if (v.networkState === 3) missing();   // it had already failed before this script ran
-
-  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (still){ v.removeAttribute("autoplay"); v.pause(); return; }
-
-  function go(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-  go();
-  var EVENTS = ["pointerdown", "touchstart", "click", "keydown"];
-  function tap(){
-    EVENTS.forEach(function(ev){ document.removeEventListener(ev, tap, true); });
-    if (v.paused) go();
-  }
-  EVENTS.forEach(function(ev){ document.addEventListener(ev, tap, true); });
-  document.addEventListener("visibilitychange", function(){
-    if (document.hidden) v.pause(); else go();
-  });
-})();
-
 /* ===== Introduction tile: shown when the page opens, and from "How to play" ===== */
 (function(){
   var scrim = document.getElementById("howScrim");
@@ -1165,6 +1183,7 @@ startGame();
   var open  = document.getElementById("howOpen");
   var last  = null;
   function show(){
+    if (AgesMusic.playing()) AgesMusic.intro();      /* reopening the tile brings the song back up */
     last = document.activeElement;
     scrim.hidden = false;
     scrim.querySelector(".how-tile").scrollTop = 0;
@@ -1172,10 +1191,24 @@ startGame();
   }
   function hide(){
     scrim.hidden = true;
+    AgesMusic.game();                                /* fade down for the game */
     if (last && last.focus) last.focus({ preventScroll:true });
   }
   start.addEventListener("click", function(){ hide(); track("game_start", { game: "ages_and_stages" }); });
   open.addEventListener("click", show);
+  var song = document.getElementById("howSong");
+  song.addEventListener("click", function(){
+    if (!AgesMusic.isOn()){ AgesMusic.set(true); var mt = document.getElementById("musicToggle"); mt.setAttribute("aria-pressed", "true"); mt.textContent = "🎵 Music on"; }
+    AgesMusic.intro();
+    song.textContent = "🎵 Song playing"; song.setAttribute("aria-pressed", "true");
+  });
+  document.getElementById("howWords").addEventListener("click", function(){ scrim.hidden = true; AgesMusic.game(); });
+  /* Always open on the game. Without this, a reload (or coming back to the
+     page) jumps to wherever the student had scrolled, often the lesson, and
+     the instruction tile opens on top of it. */
+  try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+  window.scrollTo(0, 0);
+  window.addEventListener("load", function(){ window.scrollTo(0, 0); });
   scrim.addEventListener("click", function(e){ if (e.target === scrim) hide(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !scrim.hidden) hide(); });
   if (!scrim.hidden) start.focus({ preventScroll:true });

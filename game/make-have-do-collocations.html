@@ -1140,20 +1140,33 @@ button.btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   .filter-btn{ min-height:40px; }
   button.btn, button.btn.ghost{ min-height:34px; }
 }
+
+/* ===== Background wallpaper =====
+   The Koala Spies Sydney watermark, the same as behind the teacher tools and
+   the other games. It fades in from a soft blur when the page opens, with
+   a soft wash of the three verb colours (blue, green and clay) in pastel drifting slowly underneath. Drawn here: no image file needed.
+   Change the colours in the linear-gradient, or the .75 in wash-in. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-2; pointer-events:none; overflow:hidden;
+  background-color:#fffce6; animation:wall-blur-in 2.8s ease-out both; }
+.bg-wall::before{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; opacity:0;
+  background:linear-gradient(120deg, #fffce6, #dce8f5, #e6f0e4, #fff6c7, #f6e3d8, #dce8f5, #fffce6);
+  background-size:300% 300%;
+  animation:wash-in 3s ease-out .4s forwards, wash-drift 40s ease-in-out infinite alternate; }
+.bg-wall::after{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E"); }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes wash-in{ to{ opacity:.75; } }
+@keyframes wash-drift{ 0%{ background-position:0% 50%; } 100%{ background-position:100% 50%; } }
+@media (prefers-reduced-motion:reduce){ .bg-wall{ animation:none; } .bg-wall::before{ animation:none; opacity:.75; } }
+@media print{ .bg-wall{ display:none !important; } }
+
+body{ background:#fffce6; }
+.bg-gif, .bg-video, .bg-overlay{ display:none !important; }
 </style>
 </head>
 <body>
 
-<div class="bg-gif"></div>
-<!-- BACKGROUND VIDEO (silent): put havemakedobg.mp4 in the same folder as this page. -->
-<video class="bg-video" id="bgVideo" autoplay muted loop playsinline webkit-playsinline
-       x5-playsinline x5-video-player-type="h5-page"
-       preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1">
-  <source src="havemakedobg.mp4" type="video/mp4">
-  <!-- Optional: add a WebM alongside the MP4 for older Android browsers
-       <source src="bg.webm" type="video/webm"> -->
-</video>
-<div class="bg-overlay"></div>
+<!-- Background wallpaper: the Koala Spies Sydney watermark (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
 <!-- GAME MUSIC: put makin-whoopee.mp3 in the same folder as this page.
      Medium on the instructions, soft while playing, loud on the winner screen.
      Volumes are in MUSIC SETTINGS in the script below. -->
@@ -1388,48 +1401,17 @@ button.btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 })();
 </script>
 
-<!-- Background video: hide the element if havemakedobg.mp4 is missing so the plain background shows through -->
+<!-- Game music -->
 <script>
 (function(){
-  const v = document.getElementById("bgVideo");
-  if(!v) return;
-  // Fall back to the plain background underneath only if the video really failed: an error, or
-  // still "no source" with nothing loaded after 1.5 s. (Browsers report "no source"
-  // for a moment while they are still choosing the file, so an instant check would
-  // hide a perfectly good video.)
-  function hideIfBroken(){
-    if(v.error || (v.networkState === 3 && v.readyState === 0)) v.style.display = "none";
-  }
-  setTimeout(hideIfBroken, 1500);
-  v.addEventListener("error", hideIfBroken, true);
-  const src = v.querySelector("source");
-  if(src) src.addEventListener("error", hideIfBroken);
-
-  // muted must be set as a property, not just the attribute, or iOS and
-  // some Android browsers refuse to autoplay.
-  v.muted = true;
-  v.defaultMuted = true;
-
-  // Autoplay can still be refused (iOS Low Power Mode, data saver, strict
-  // settings). Retry on any first user gesture — the opening slide's
-  // "Start playing" button also calls this, which is the reliable one.
-  window.playBgVideo = function(){
-    if(v.style.display === "none") return;
-    const p = v.play();
-    if(p && p.catch) p.catch(()=>{});
-  };
-  window.playBgVideo();
-  ["touchstart","pointerdown","keydown"].forEach(evt=>{
-    document.addEventListener(evt, window.playBgVideo, {once:true, passive:true});
-  });
-
   /* ══════════════════════════════════════════════════════════════════
      MUSIC SETTINGS — makin-whoopee.mp3, volumes from 0 to 1
      intro:  the instructions slide (at the start, and "How to play")
      game:   while you are playing the board
      win:    the winner screen
      ══════════════════════════════════════════════════════════════════ */
-  const MUSIC = { intro:0.6, game:0.3, win:0.95 };
+  const MUSIC = { intro:0.85, game:0.3, win:0.95 };
+  const FADE_STEP = 0.02;   /* how fast it glides down from the tile to the game: 0.02 ≈ 3 seconds */
 
   const a = document.getElementById("bgMusic");   /* the music player (the video itself stays silent) */
   let musicOn = true, unlocked = false, gain = null, actx = null, useGraph = false;
@@ -1468,7 +1450,7 @@ button.btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
     if(!unlocked) return;
     if(actx && actx.state === "suspended") actx.resume().catch(()=>{});
     if(a.paused && musicOn){ const p = a.play(); if(p && p.catch) p.catch(()=>{}); }
-    const t = target(), now = getVol(), step = t === 0 ? 1 : (t > now && t === MUSIC.win) ? 0.07 : 0.03;   /* Sound off cuts at once */
+    const t = target(), now = getVol(), step = t === 0 ? 1 : (t > now && t === MUSIC.win) ? 0.07 : FADE_STEP;   /* Sound off cuts at once */
     setVol(Math.abs(t - now) <= step ? t : now + Math.sign(t - now) * step);
   }, 100);
   ["touchstart","pointerdown","keydown"].forEach(evt=>{
@@ -2034,7 +2016,6 @@ slideStart.addEventListener("click", ()=>{
   closeSlide();
   if(typeof gtag === "function") gtag("event", "game_start", { game: "have_make_do" });
   // A real tap — the only reliable moment to start media on iOS.
-  if(typeof window.playBgVideo === "function") window.playBgVideo();
   playTheme();
 });
 howToBtn.addEventListener("click", openSlide);
@@ -2050,6 +2031,13 @@ if(slideWords) slideWords.addEventListener("click", ()=>{ closeSlide(); });
 
 buildRound(true);
 say("Tap have, make or do – then turn over a card.");
+/* Always open on the game. Without this, a reload (or coming back to the
+   page) jumps to wherever the student had scrolled, often the lesson, and
+   the instruction tile opens on top of it. */
+try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+window.scrollTo(0, 0);
+window.addEventListener("load", function(){ window.scrollTo(0, 0); });
+openSlide();
 })();
 </script>
 
