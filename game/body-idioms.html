@@ -282,7 +282,6 @@
 
   /* ===== Ad units ===== */
   .ad-slot{ max-width:760px; margin:3rem auto; text-align:center; }
-  .ad-label{ margin:0 0 .3rem; max-width:none; font-size:11px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:#999; }
   /* Hide the whole slot when AdSense has no ad to show */
   .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){ display:none; }
   @media print{ .ad-slot, .back-link, .qr-wrap{ display:none; } }
@@ -586,12 +585,35 @@
   @media (prefers-reduced-motion: reduce){
     .card, .qr-toggle, .level-btn{ transition:none; }
   }
+
+  /* ===== See-through Koala Spies watermark over the background video =====
+     The video stays; the watermark sits on top of it and fades in from a soft
+     blur. Change the .075 in the picture (fill-opacity) to make it stronger. */
+  .bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-1; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E");
+    animation:wall-blur-in 2.8s ease-out both; }
+  @keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+  @media (prefers-reduced-motion: reduce){ .bg-wall{ animation:none; } }
+  @media print{ .bg-wall{ display:none; } }
+
+  /* ===== How to play tile, in line with the other games ===== */
+  .howto{ border:2px solid var(--accent); box-shadow:0 8px 0 var(--accent), 0 18px 40px rgba(0,0,0,.3); border-radius:4px; }
+  .howto-badge{ display:block; width:max-content; margin:0 auto .5rem; background:var(--accent); color:#fff; font-size:.72rem; font-weight:800; letter-spacing:.14em; padding:3px 10px; border-radius:4px; }
+  .howto .lead{ text-align:center; font-weight:600; margin:0 0 .6rem; }
+  .howto .go{ border-radius:4px; padding:.8rem 2.4rem; font-size:1.05rem; box-shadow:0 5px 0 #000, 0 10px 20px rgba(0,0,0,.2); }
+  .howto .go:active{ transform:translateY(3px); box-shadow:0 2px 0 #000; }
+  .howto-links{ display:flex; justify-content:center; flex-wrap:wrap; gap:.2rem 1.3rem; margin-top:.6rem; }
+  .howto-song{ appearance:none; background:none; border:0; font:inherit; font-weight:700; font-size:.95rem; color:var(--ink);
+    text-decoration:underline; text-underline-offset:4px; cursor:pointer; padding:.4rem .2rem; min-height:40px; display:inline-flex; align-items:center; }
+  .howto-song:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
 </style>
 </head>
 
 <body>
+  <!-- Background: the video (bg.mp4) with a see-through Koala Spies Sydney watermark over it (styles: .bg-wall) -->
   <video class="bg-video" id="bgVideo" muted loop playsinline webkit-playsinline
          x5-playsinline x5-video-player-type="h5-page" preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="bg-wall" aria-hidden="true"></div>
 
   <!-- ===== Header ===== -->
   <header>
@@ -656,7 +678,6 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
   <!-- ===== Game Section ===== -->
   <main>
     <h1>Body Idioms Matching Game</h1>
-    <p>32 English idioms about the body, outside and in. Choose a tab, then flip two cards to match each idiom with its meaning.</p>
 
     <div class="levels set-tabs" role="group" aria-label="Choose a set">
       <button type="button" class="level-btn set-btn" data-set="outside-B2" aria-pressed="true">Body · B2<small>Upper-intermediate</small></button>
@@ -690,7 +711,6 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
 
     <!-- Ad: Games – after game – kept well away from the cards and gap-fill boxes -->
     <div class="ad-slot">
-      <p class="ad-label">Advertisement</p>
       <ins class="adsbygoogle"
            style="display:block"
            data-ad-client="ca-pub-7047447363586796"
@@ -796,7 +816,6 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
 
     <!-- Ad: Games – between sections – kept well away from the cards and gap-fill boxes -->
     <div class="ad-slot">
-      <p class="ad-label">Advertisement</p>
       <ins class="adsbygoogle"
            style="display:block"
            data-ad-client="ca-pub-7047447363586796"
@@ -1003,7 +1022,6 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
 
     <!-- Ad: Games – end of content – kept well away from the cards and gap-fill boxes -->
     <div class="ad-slot">
-      <p class="ad-label">Advertisement</p>
       <ins class="adsbygoogle"
            style="display:block"
            data-ad-client="ca-pub-7047447363586796"
@@ -1015,11 +1033,13 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
 
   </main>
 
-  <!-- ===== How-to-play tile (opens on the first visit; never for visitors arriving from a search engine) ===== -->
+  <!-- ===== How-to-play tile (opens every time the page opens, like the other games) ===== -->
   <div class="howto-back" id="howto" role="dialog" aria-modal="true" aria-labelledby="howtoTitle" hidden>
     <div class="howto">
+      <div class="howto-badge">BODY IDIOMS · B2–C1</div>
       <h2 id="howtoTitle">How to play</h2>
-      <p class="sub">Match each body idiom with its meaning. First choose a tab at the top: <strong>Body</strong> (hands, eyes, shoulders) or <strong>Inside the body</strong> (stomach, brain, bones), each at B2 or C1.</p>
+      <p class="lead">32 English idioms about the body, outside and in. Choose a tab, then flip two cards to match each idiom with its meaning.</p>
+      <p class="sub">The tabs: <strong>Body</strong> (hands, eyes, shoulders) or <strong>Inside the body</strong> (stomach, brain, bones), each at B2 or C1.</p>
 
       <h3>1 player &middot; solitaire</h3>
       <p>Turn over two cards. If they match, they stay face up. If not, they turn back. Match all 8 pairs in as few turns as you can &ndash; the turn counter keeps track.</p>
@@ -1038,6 +1058,10 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
       <p>Below the game there are four gap-fill activities, one for each tab, and a full list of all 32 idioms with examples.</p>
 
       <button type="button" class="go" id="howtoGo">Let&rsquo;s play</button>
+      <div class="howto-links">
+        <button type="button" class="howto-song" id="howtoSong">🎵 Play the song</button>
+        <a class="howto-song" href="#idioms" id="howtoList">Learn the idioms first</a>
+      </div>
     </div>
   </div>
 
@@ -1281,13 +1305,23 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
     musicBtn.setAttribute("aria-label", on ? "Pause music" : "Play music");
     musicBtn.querySelector(".ico").innerHTML = on ? "&#10074;&#10074;" : "&#9654;";
   }
+  /* The song is loud while the How to play tile is open (MUSIC_INTRO) and fades
+     down over MUSIC_FADE seconds to the slider's volume when the game starts. */
+  const MUSIC_INTRO = 0.85, MUSIC_FADE = 3;
+  let fadeTimer = null;
+  function fadeMusic(to, secs){
+    clearInterval(fadeTimer);
+    const from = music.volume, steps = Math.max(1, Math.round(secs * 20)); let i = 0;
+    fadeTimer = setInterval(() => { i++; try{ music.volume = Math.max(0, Math.min(1, from + (to - from) * (i / steps))); }catch(e){} if (i >= steps) clearInterval(fadeTimer); }, 50);
+  }
+  function gameVolume(){ return parseFloat(musicVol.value); }
   let userPaused = false;   // true once someone presses pause, so we never restart it on them
   function autoStartMusic(){ if (!userPaused && music.paused) playMusic(); }
   function playMusic(){ music.play().then(showMusic).catch(() => { musicLbl.textContent = "Music (body.mp3 not found)"; showMusic(); }); }
   musicBtn.addEventListener("click", () => { if (music.paused) { userPaused = false; playMusic(); } else { userPaused = true; music.pause(); showMusic(); } });
   music.addEventListener("pause", showMusic);
   music.addEventListener("play", showMusic);
-  musicVol.addEventListener("input", () => { music.volume = parseFloat(musicVol.value); });
+  musicVol.addEventListener("input", () => { clearInterval(fadeTimer); music.volume = parseFloat(musicVol.value); });
 
   let sfxOn = true, actx = null;
   sfxBtn.addEventListener("click", () => {
@@ -1319,27 +1353,42 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
     } catch (e) { /* sound not available - the game still works */ }
   }
 
-  /* ===== How-to-play tile: first visit only, and never for visitors arriving from a search engine ===== */
+  /* ===== How-to-play tile: opens every time the page opens, and from "How to play" ===== */
   const howto = document.getElementById("howto");
   const howtoGo = document.getElementById("howtoGo");
   const howtoOpen = document.getElementById("howtoOpen");
-  const HOWTO_KEY = "bodyIdiomsHowto";
-  function rememberHowto(){ try { localStorage.setItem(HOWTO_KEY, "seen"); } catch (e) {} }
-  function closeHowto(){ howto.hidden = true; rememberHowto(); howtoOpen.focus({ preventScroll:true }); }
-  function openHowto(){ howto.hidden = false; howto.querySelector(".howto").scrollTop = 0; howtoGo.focus({ preventScroll:true }); }
-  howtoGo.addEventListener("click", () => { closeHowto(); autoStartMusic(); track("game_start", { game: "body_idioms", set: topic, level: level }); });
+  const howtoSong = document.getElementById("howtoSong");
+  function closeHowto(){
+    howto.hidden = true;
+    if (!music.paused) fadeMusic(gameVolume(), MUSIC_FADE);        /* fade down for the game */
+    howtoOpen.focus({ preventScroll:true });
+  }
+  function openHowto(){
+    if (!music.paused) fadeMusic(MUSIC_INTRO, 1);                    /* reopening brings the song back up */
+    howto.hidden = false; howto.querySelector(".howto").scrollTop = 0; howtoGo.focus({ preventScroll:true });
+  }
+  howtoGo.addEventListener("click", () => {
+    if (!userPaused && music.paused){ music.volume = MUSIC_INTRO; playMusic(); }
+    closeHowto();
+    track("game_start", { game: "body_idioms", set: topic, level: level });
+  });
+  howtoSong.addEventListener("click", () => {
+    userPaused = false;
+    clearInterval(fadeTimer); music.volume = MUSIC_INTRO;
+    if (music.paused) playMusic();
+    howtoSong.textContent = "🎵 Song playing"; howtoSong.setAttribute("aria-pressed", "true");
+  });
+  document.getElementById("howtoList").addEventListener("click", () => closeHowto());
   howtoOpen.addEventListener("click", openHowto);
   howto.addEventListener("click", (e) => { if (e.target === howto) closeHowto(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !howto.hidden) closeHowto(); });
-
-  (function(){
-    let host = "";
-    try { host = new URL(document.referrer).hostname; } catch (e) {}
-    const fromSearch = /(^|\.)(google|bing|yahoo|duckduckgo|baidu|ecosia)\./i.test(host);
-    let seen = false;
-    try { seen = localStorage.getItem(HOWTO_KEY) === "seen"; } catch (e) {}
-    if (!seen && !fromSearch) openHowto();
-  })();
+  /* Always open on the game. Without this, a reload (or coming back to the
+     page) jumps to wherever the student had scrolled, often the lesson, and
+     the instruction tile opens on top of it. */
+  try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+  window.scrollTo(0, 0);
+  window.addEventListener("load", function(){ window.scrollTo(0, 0); });
+  openHowto();
 
   /* ===== Follow-up gap-fills ===== */
   function normGap(t){ return (t || "").trim().toLowerCase().replace(/[‘’`]/g, "'").replace(/[.,!?]+$/, ""); }
