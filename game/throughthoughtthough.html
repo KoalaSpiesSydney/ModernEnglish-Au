@@ -27,6 +27,7 @@
 <meta name="twitter:description" content="Free B1–B2 game: match gap-fill sentences to thought, though, through, thorough and throughout, then practise the spelling and the many sounds of -ough." />
 <meta name="twitter:image" content="https://modernenglish.au/og-image.jpg" />
 <link rel="canonical" href="https://modernenglish.au/game/throughthoughtthough.html" />
+<meta name="google-adsense-account" content="ca-pub-7047447363586796" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -693,6 +694,25 @@
 /* footer links (About, Contact, Privacy) */
 .mea-foot-links{ display:block; margin-top:.35rem; font-size:.85rem; }
 .mea-foot-links a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+
+/* ===== Background wallpaper =====
+   The Koala Spies Sydney watermark, the same as behind the teacher tools and
+   the other games. It fades in from a soft blur when the page opens, with
+   a warm amber and sepia wash to suit the old-film look drifting slowly underneath. Drawn here: no image file needed.
+   Change the colours in the linear-gradient, or the .85 in wash-in. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-2; pointer-events:none; overflow:hidden;
+  background-color:#fffce6; animation:wall-blur-in 2.8s ease-out both; }
+.bg-wall::before{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; opacity:0;
+  background:linear-gradient(120deg, #f3e2c2, #fbf3e2, #e6d9bd, #f6e3b4, #fbf3e2, #ead2b0, #f3e2c2);
+  background-size:300% 300%;
+  animation:wash-in 3s ease-out .4s forwards, wash-drift 40s ease-in-out infinite alternate; }
+.bg-wall::after{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E"); }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes wash-in{ to{ opacity:.85; } }
+@keyframes wash-drift{ 0%{ background-position:0% 50%; } 100%{ background-position:100% 50%; } }
+@media (prefers-reduced-motion:reduce){ .bg-wall{ animation:none; } .bg-wall::before{ animation:none; opacity:.85; } }
+@media print{ .bg-wall{ display:none !important; } }
+  body{ background:#fffce6; }
 </style>
 <!-- Consent Mode v2: ad and analytics cookies start "denied" for visitors in the EEA, UK and Switzerland
      until they accept in Google's consent message (AdSense › Privacy & messaging). -->
@@ -717,19 +737,10 @@
 </head>
 
 <body>
-<!-- ══════════════════════════════════════════════════════════════════════
-     ▶▶▶  BACKGROUND VIDEO — YOUR FILE GOES HERE  ◀◀◀
-     Put the video file in the SAME FOLDER as this page.
-     FILE NAME: thbg.mp4   ← change the name on the line below if different
-     (A video file should end in .mp4 — .mp3 is an audio extension. The
-      second line below is a safety net in case yours really is named .mp3.)
-     To remove the video completely, delete this whole <video> block.
-     Brightness of the film: see ".bg-video { opacity }" in the CSS above.
-     Sound: the short script just under this block plays the first 15 seconds.
-     ══════════════════════════════════════════════════════════════════════ -->
-<video class="bg-video" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="auto" aria-hidden="true" tabindex="-1">
-  <source src="thbg.mp4" type="video/mp4">
-</video>
+<!-- Background wallpaper: the Koala Spies Sydney watermark (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
+<!-- (The background film thbg.mp4 is no longer used. The "Film" code further down
+     finds no video and simply does nothing; the projector sound still plays.) -->
 
 <script>
 /* ══════════════════════════════════════════════════════════════════════
@@ -909,10 +920,11 @@ var FilmSFX = (function(){
    music after the first tap or key, so it starts then.
    ══════════════════════════════════════════════════════════════════════ */
 var MUSIC_FILE  = "thbg.mp3";
-var MUSIC_LOUD  = 0.7;    // ← How to Play card open
+var MUSIC_LOUD  = 0.85;   // ← How to Play card open
 var MUSIC_SOFT  = 0.18;   // ← while playing
 var MUSIC_WIN   = 0.9;    // ← after a win
 var MUSIC_WIN_SECONDS = 8;
+var MUSIC_FADE  = 3;      // ← seconds to fade down when the game starts
 
 var FilmMusic = (function(){
   var el = null, ctx = null, gain = null, on = true, mode = "card", level = 0, fade = null, winTimer = null, broken = false;
@@ -957,7 +969,7 @@ var FilmMusic = (function(){
       else fadeTo(wanted(), 1);
     } else fadeTo(wanted(), .6);
   }
-  function setMode(m){ clearTimeout(winTimer); mode = m; if(el && !el.paused) fadeTo(wanted(), m === "win" ? .5 : 1.2); }
+  function setMode(m){ clearTimeout(winTimer); mode = m; if(el && !el.paused) fadeTo(wanted(), m === "win" ? .5 : m === "game" ? MUSIC_FADE : 1.2); }
   function win(){
     setMode("win");
     winTimer = setTimeout(function(){
@@ -1130,6 +1142,12 @@ function initHelp(){
     if (e.key === 'Escape' && overlay.classList.contains('open')) close();
   });
 
+  /* Always open on the game. Without this, a reload (or coming back to the
+     page) jumps to wherever the student had scrolled, often the lesson, and
+     the instruction tile opens on top of it. */
+  try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+  window.scrollTo(0, 0);
+  window.addEventListener("load", function(){ window.scrollTo(0, 0); });
   open();   // the pop-up greets every visitor
 }
 
