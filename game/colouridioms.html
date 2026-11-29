@@ -737,9 +737,38 @@
   @media (prefers-reduced-motion: reduce){
     .card, a.btn, .qr-toggle, .level-btn, .next-btn{ transition:none; }
   }
+
+/* ===== Background wallpaper =====
+   The Koala Spies Sydney watermark, the same as behind the teacher tools and
+   the other games. It fades in from a soft blur when the page opens, with
+   the same pastel rainbow as the header drifting slowly underneath. Drawn here: no image file needed.
+   Change the colours in the linear-gradient, or the .6 in wash-in. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-2; pointer-events:none; overflow:hidden;
+  background-color:#fffce6; animation:wall-blur-in 2.8s ease-out both; }
+.bg-wall::before{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; opacity:0;
+  background:linear-gradient(120deg, #ffd1dc, #ffe3c2, #fff6b8, #d6f0c2, #bfe6f5, #ccd3f7, #e6ccf5, #ffd1dc);
+  background-size:300% 300%;
+  animation:wash-in 3s ease-out .4s forwards, wash-drift 40s ease-in-out infinite alternate; }
+.bg-wall::after{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E"); }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes wash-in{ to{ opacity:.6; } }
+@keyframes wash-drift{ 0%{ background-position:0% 50%; } 100%{ background-position:100% 50%; } }
+@media (prefers-reduced-motion:reduce){ .bg-wall{ animation:none; } .bg-wall::before{ animation:none; opacity:.6; } }
+@media print{ .bg-wall{ display:none !important; } }
+
+body{ background:#fffce6; }
+.ci-card, .art-group{ background:rgba(255,255,255,.92); }
+/* the How to play tile */
+.how-tile{ border-color:#ccd3f7; box-shadow:0 8px 0 #ccd3f7, 0 18px 44px rgba(14,40,97,.28); }
+.how-actions{ display:flex; align-items:center; flex-wrap:wrap; gap:.4rem 1.1rem; }
+.how-song{ background:none; border:0; font-family:inherit; font-size:.95rem; font-weight:700; color:var(--accent);
+  text-decoration:underline; text-underline-offset:4px; cursor:pointer; padding:.5rem .2rem; min-height:44px; }
+.how-song:focus-visible{ outline:3px solid var(--accent-2); outline-offset:2px; }
 </style>
 </head>
 <body>
+<!-- Background wallpaper: the Koala Spies Sydney watermark (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
 
 <div class="how-scrim" id="howScrim" role="dialog" aria-modal="true" aria-labelledby="howTitle">
   <div class="how-tile">
@@ -758,7 +787,10 @@
 
     <p style="margin:0 0 20px; font-size:.95rem; opacity:.85;">Start at Level 1. Each level uses harder idioms. New to colour idioms? <a href="#colour-meanings" id="howLesson">Learn what the colours mean</a> first. Level 4 is for artists: match a shade like <em>crimson</em> with its basic colour, <em>red</em>.</p>
 
-    <button type="button" class="how-start" id="howStart">Start playing</button>
+    <div class="how-actions">
+      <button type="button" class="how-start" id="howStart">Start playing</button>
+      <button type="button" class="how-song" id="howSong">🎵 Play the song</button>
+    </div>
   </div>
 </div>
 
@@ -1103,16 +1135,19 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
      The music is colouridioms.mp3, in the same folder as this page.
 
      MUSIC SETTINGS (volume from 0 to 1)
+       MUSIC_INTRO .. on the How to play tile (loud)
        MUSIC_GAME ... while playing
+       MUSIC_FADE ... seconds to fade down when the game starts
        MUSIC_WIN .... the swell when a level is finished
        MUSIC_WIN_SECONDS ... how long the swell lasts
-     Browsers only allow music after a tap, so it starts on the first tap or
-     key press (usually "Start playing").
+     Browsers only allow music after a tap. "Play the song" on the tile (or
+     any first tap while the tile is open) starts it loud; "Start playing"
+     fades it down for the game. "How to play" brings it back up.
        Sound button (top right) ... everything on or off
        Music button (under the board) ... just the music
      Both choices are remembered on this device. */
   var MUSIC_FILE = "colouridioms.mp3";
-  var MUSIC_GAME = 0.35, MUSIC_WIN = 0.8, MUSIC_WIN_SECONDS = 6;
+  var MUSIC_INTRO = 0.85, MUSIC_GAME = 0.35, MUSIC_FADE = 3, MUSIC_WIN = 0.8, MUSIC_WIN_SECONDS = 6;
 
   var ctx = null, enabled = true;
   var music = null, musicGain = null, musicBroken = false, musicStarted = false, swellTimer = null;
@@ -1206,10 +1241,25 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
   }
   function pauseMusic(){ if (music && !music.paused) music.pause(); }
 
-  /* first tap or key anywhere starts the music */
+  function setNow(v){
+    if (musicGain && ctx){ musicGain.gain.cancelScheduledValues(ctx.currentTime); musicGain.gain.value = v; }
+    else if (music){ clearInterval(musicVolume.timer); try { music.volume = v; } catch (e) {} }
+  }
+  function tileOpen(){ var t = document.getElementById("howScrim"); return !!(t && !t.hidden); }
+  /* the tile is open: play loud */
+  function introMusic(){
+    if (!enabled || !musicOn || musicBroken) return;
+    var m = makeMusic(); if (!m) return;
+    clearTimeout(swellTimer);
+    if (m.paused){ setNow(MUSIC_INTRO); playMusic(); } else musicVolume(MUSIC_INTRO, 0.8);
+  }
+  /* the tile has closed: fade down for the game */
+  function gameMusic(){ playMusic(); clearTimeout(swellTimer); if (music) musicVolume(MUSIC_GAME, MUSIC_FADE); }
+
+  /* first tap or key anywhere starts the music: loud if the tile is open */
   function firstGesture(){
     ["pointerdown", "touchend", "keydown"].forEach(function(ev){ document.removeEventListener(ev, firstGesture, true); });
-    playMusic();
+    if (tileOpen()) introMusic(); else playMusic();
   }
   ["pointerdown", "touchend", "keydown"].forEach(function(ev){ document.addEventListener(ev, firstGesture, true); });
   /* quiet when the tab or app is in the background */
@@ -1219,6 +1269,8 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
   });
 
   var Sound = {
+    intro: introMusic, game: gameMusic,
+    playing: function(){ return !!(music && !music.paused); },
     get enabled(){ return enabled; },
     get music(){ return musicOn; },
     /* the Music button: music only. Turning music on also turns the sound
@@ -1624,6 +1676,7 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
     var open  = document.getElementById("howOpen");
     var last  = null;
     function show(){
+      if (ColourSound.playing()) ColourSound.intro();   /* reopening the tile brings the song back up */
       last = document.activeElement;
       scrim.hidden = false;
       scrim.querySelector(".how-tile").scrollTop = 0;
@@ -1631,11 +1684,22 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
     }
     function hide(){
       scrim.hidden = true;
+      ColourSound.game();                               /* fade down for the game */
       if (last && last.focus) last.focus({ preventScroll:true });
     }
     start.addEventListener("click", function(){ hide(); showBoard(); track("game_start", { game: "colour_idioms" }); });
     var lessonLink = document.getElementById("howLesson");
-    if (lessonLink) lessonLink.addEventListener("click", function(){ scrim.hidden = true; });
+    if (lessonLink) lessonLink.addEventListener("click", function(){ scrim.hidden = true; ColourSound.game(); });
+    var song = document.getElementById("howSong");
+    song.addEventListener("click", function(){
+      if (!(ColourSound.enabled && ColourSound.music)){
+        ColourSound.setMusic(true);
+        var mt = document.getElementById("musicToggle"); mt.setAttribute("aria-pressed", "true"); mt.textContent = "🎵 Music on";
+        var st = document.getElementById("sndToggle"); st.setAttribute("aria-pressed", "true");
+      }
+      ColourSound.intro();
+      song.textContent = "🎵 Song playing"; song.setAttribute("aria-pressed", "true");
+    });
     open.addEventListener("click", show);
     scrim.addEventListener("click", function(e){ if (e.target === scrim) hide(); });
     document.addEventListener("keydown", function(e){
@@ -1644,6 +1708,12 @@ nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
     /* the tile is visible on load, so put the keyboard on Start straight away
        (without scrolling, so it opens at the top on short screens) */
     if (!scrim.hidden) start.focus({ preventScroll:true });
+    /* Always open on the game. Without this, a reload (or coming back to the
+       page) jumps to wherever the student had scrolled, often the lesson, and
+       the instruction tile opens on top of it. */
+    try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+    window.scrollTo(0, 0);
+    window.addEventListener("load", function(){ window.scrollTo(0, 0); });
   })();
 
   /* ===== QR generator logic ===== */
