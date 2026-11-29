@@ -433,6 +433,9 @@
     }
 
     /* ── About page ── */
+    .about-top { display: block; }
+    .about-photo { max-width: 760px; margin: 28px 0 8px; }
+    .about-photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; border: 6px solid #fff; box-shadow: 0 14px 30px rgba(15,23,42,.16); }
     .about-body { max-width: 760px; margin-top: 10px; }
     .about-body h2 { margin: 42px 0 12px; }
     .about-body p { margin: 0 0 16px; }
@@ -443,8 +446,7 @@
     .about-note { font-size: 0.95rem; color: var(--muted); }
     .work-links { margin: 6px 0 0; padding-left: 1.2rem; }
     .work-links li { margin: 8px 0; line-height: 1.6; }
-    .pull-quote { position: relative; margin: 30px 0 34px; padding: 40px 0 8px 0; }
-    .pull-quote::before { content: "\201C"; position: absolute; left: -4px; top: -4px; font-family: var(--serif); font-size: 5rem; line-height: 1; color: var(--accent); opacity: .22; }
+    .pull-quote { position: relative; margin: 30px 0 34px; padding: 22px 0; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
     .pull-quote p { margin: 0; font-family: var(--serif); font-weight: 650; font-size: clamp(1.3rem, 1.05rem + 1vw, 1.75rem); line-height: 1.4; color: var(--accent); letter-spacing: -.005em; }
     .schools-list p { margin: 0 0 18px; }
     .schools-list .cta-link { font-weight: 700; display: inline; }
@@ -453,6 +455,27 @@
       .cred-list li { flex-direction: column; gap: 2px; }
       .cred-list .cred-where { text-align: left; }
     }
+
+/* ===== Background wallpaper =====
+   The Koala Spies Sydney watermark, the same as behind the teacher tools and
+   the other games. It fades in from a soft blur when the page opens, with
+   a soft cream and pale-blue wash to suit the page drifting slowly underneath. Drawn here: no image file needed.
+   Change the colours in the linear-gradient, or the .75 in wash-in. */
+.bg-wall{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:-2; pointer-events:none; overflow:hidden;
+  background-color:#fffce6; animation:wall-blur-in 2.8s ease-out both; }
+.bg-wall::before{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; opacity:0;
+  background:linear-gradient(120deg, #fffce6, #e6effb, #fff6d9, #eaf2fb, #f7f1e1, #e4ecf8, #fffce6);
+  background-size:300% 300%;
+  animation:wash-in 3s ease-out .4s forwards, wash-drift 40s ease-in-out infinite alternate; }
+.bg-wall::after{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E"); }
+@keyframes wall-blur-in{ 0%{ opacity:0; filter:blur(18px); transform:scale(1.06); } 100%{ opacity:1; filter:blur(0); transform:scale(1); } }
+@keyframes wash-in{ to{ opacity:.75; } }
+@keyframes wash-drift{ 0%{ background-position:0% 50%; } 100%{ background-position:100% 50%; } }
+@media (prefers-reduced-motion:reduce){ .bg-wall{ animation:none; } .bg-wall::before{ animation:none; opacity:.75; } }
+@media print{ .bg-wall{ display:none !important; } }
+
+    body { background: transparent; animation: none; }
+    html { background: #fffce6; }
   </style>
 <script type="application/ld+json">
 {
@@ -549,6 +572,9 @@
 </head>
 <body>
 
+<!-- Background wallpaper: the Koala Spies Sydney watermark (styles: .bg-wall) -->
+<div class="bg-wall" aria-hidden="true"></div>
+
 <header>
   <div class="wrap">
     <div class="header-inner">
@@ -570,6 +596,7 @@
         <span aria-current="page">About</span>
       </nav>
 
+      <div class="about-top">
       <div class="one-col">
         <p class="eyebrow">Modern English Australia</p>
 
@@ -579,22 +606,26 @@
 
         <p class="role-line">English Teacher &#183; Former IELTS Examiner &#183; Learning Designer &#183; Sydney</p>
 
-        <p class="intro-text">Hi, I&#8217;m Justine Leigh Kelly. I run Modern English Australia from Sydney, under my small studio Koala Spies Sydney. Every game, test and lesson on this site is designed and checked by a qualified, experienced English teacher. For now that is me, drawing on years in English classrooms and IELTS exam rooms; as the site grows, I&#8217;ll be bringing in other qualified, experienced teachers based in English-speaking countries. Everything here is free to use, with no account needed.</p>
+        <p class="intro-text">Hi, I&#8217;m Justine Leigh Kelly. I run Modern English Australia from Sydney, under my small studio Koala Spies Sydney. Every game, test and lesson on this site is designed and checked by a qualified, experienced English teacher. For now, that is me, drawing on years in English classrooms and IELTS exam rooms; as the site grows, I&#8217;ll be bringing in other qualified, experienced teachers based in English-speaking countries. Everything here is free to use, with no account needed.</p>
+      </div>
+      <figure class="about-photo">
+        <img src="justine-kelly.jpg" width="1500" height="1000" alt="Justine Leigh Kelly on a boat on the water, wearing a white shirt">
+      </figure>
       </div>
 
       <div class="about-body">
 
         <h2>Why I built this site</h2>
-        <p class="intro-text">I got tired of outdated classroom materials and the poor quality of so many free resources online: games with mistakes in the English, tests that didn’t match the real exam, and pages buried under pop-ups.</p>
-        <p class="intro-text">It took more time to find something suitable than to code my own games, especially now that I had some AI tools. (I design on paper, code and create, but AI tools create the prototypes.)</p>
-        <p class="intro-text">Meanwhile, the ed-tech industry is emerging full of developers trying to replace teachers&#8217; agency with AI tools. It shouldn&#8217;t be the teachers being replaced by AI created by developers; it should be the teachers developing. I&#8217;m extremely happy to do workshops and teach teachers this.</p>
-        <blockquote class="pull-quote"><p>Teachers, let&#8217;s make a movement: we train the AI, the AI doesn&#8217;t train us. We will not be replaced; we will be more efficient.</p></blockquote>
-        <p class="intro-text">Teachers don&#8217;t need to be giving away intellectual property, sharing their work on clouds and paying subscriptions for the privilege.</p>
-        <p class="intro-text">All my apps can be played in the browser and the teacher tools can be downloaded and saved on the teacher&#8217;s device.</p>
+        <p class="intro-text">I got tired of outdated classroom materials and the poor quality of so many free resources online: games with mistakes in the English, tests that didn&#8217;t match the real exam, and pages buried under pop-ups.</p>
+        <p class="intro-text">It took more time to find something suitable than to code my own games, especially once I had some AI tools. (I design on paper, code and create; AI tools build the prototypes.)</p>
+        <p class="intro-text">Meanwhile, the ed-tech industry is filling up with developers trying to replace teachers&#8217; agency with AI tools. It shouldn&#8217;t be the teachers being replaced by AI created by developers; it should be the teachers developing. I&#8217;m always happy to run workshops that teach teachers how.</p>
+        <blockquote class="pull-quote"><p>&#8220;Teachers, let&#8217;s make a movement: we train the AI; the AI doesn&#8217;t train us. We will not be replaced; we will be more efficient.&#8221;</p></blockquote>
+        <p class="intro-text">Teachers shouldn&#8217;t have to give away their intellectual property, share their work on other people&#8217;s clouds and pay subscriptions for the privilege.</p>
+        <p class="intro-text">All my apps can be played in the browser, and the teacher tools can be downloaded and saved on the teacher&#8217;s device.</p>
         <p class="intro-text">This saves time, money and the environment.</p>
-        <p class="intro-text">And all of this could work for a school too, freeing up administration and teacher time, so expert teachers can do what they do best &#8211; create engaging lessons (not sort through websites).</p>
+        <p class="intro-text">And all of this could work for a school too, freeing up administration and teacher time, so expert teachers can do what they do best: create engaging lessons, not sort through websites.</p>
         <p class="intro-text">I can create bespoke teacher administration documents, curriculum, lessons or just activities that can be plugged into your existing Moodle.</p>
-        <p class="intro-text">To stay across what is changing in English testing and educational technology, I have been to every relevant industry seminar I could, from Duolingo to Pearson. I write about what I learn on the <a href="blog.html">blog</a>.</p>
+        <p class="intro-text">To stay across what is changing in English testing and educational technology, I have been to every relevant industry seminar I can, from Duolingo to Pearson. I write about what I learn on the <a href="blog.html">blog</a>.</p>
 
         <h2>From journalism to learning design</h2>
         <p class="intro-text">Before teaching, I spent several years living and travelling through Latin America and Asia as a freelance journalist, writing for publications including Virgin&#8217;s inflight magazine, Private Air Magazine and Australian Traveller. You can read some of that work in my <a href="https://justinerkelly64d9.myportfolio.com/work">writing portfolio</a>. That is where I first learned to work in the back end of websites, and it is why clear writing matters so much to me.</p>
@@ -620,6 +651,7 @@
         <div class="schools-list">
           <p class="intro-text"><a class="cta-link" href="teachertools/custom-tools.html">Custom tools for your school</a><br>Any of these tools built around your own courses, levels and branding.</p>
           <p class="intro-text"><a class="cta-link" href="teachertools/workshops.html">Workshop: build your own classroom tools with AI</a><br>No coding needed. For teachers and staff training days.</p>
+          <p class="intro-text"><a class="cta-link" href="https://justineleighkelly.com.au/">Bespoke designs</a><br>Courses, e-learning, curriculum and classroom tools designed for your organisation.</p>
         </div>
         <h2>See more of my work</h2>
         <ul class="work-links intro-text">
@@ -629,6 +661,9 @@
           <li><a href="https://justinerkelly64d9.myportfolio.com/work">Writing portfolio</a>: travel and lifestyle journalism from Latin America and Asia.</li>
           <li><a href="https://koalaspies.myportfolio.com/">Koala Spies</a>: my art and creative projects, also on <a href="https://www.instagram.com/koalaspies_by_justine">Instagram</a>.</li>
         </ul>
+
+        <h2>Private lessons</h2>
+        <p class="intro-text"><a class="cta-link" href="ielts-pte-tutor-sydney.html">IELTS &amp; PTE tutoring, pronunciation and writing coaching</a><br>One-to-one lessons in Sydney (Eastern Suburbs, CBD and Inner West) or online.</p>
       </div>
 
       <div class="contact-card" style="margin-top:34px">
