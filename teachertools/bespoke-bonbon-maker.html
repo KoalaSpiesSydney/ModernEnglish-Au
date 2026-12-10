@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<!-- Christmas Bonbon Maker © Koala Spies Sydney. All rights reserved. -->
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Koala Spies Sydney">
+<meta name="copyright" content="© Koala Spies Sydney. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Printable Christmas Bonbons | Wraps, Crowns, Jokes and Talk Cards</title>
+<meta name="description" content="Make your own Christmas bonbons (Christmas crackers). Print the wraps in your choice of colours and patterns, with name labels, paper crowns, joke slips with English notes and talk cards. Steps and folding words for English learners included. Free for teachers and students. No sign-up.">
+<link rel="canonical" href="https://modernenglish.au/teachertools/bespoke-bonbon-maker.html">
+<meta property="og:title" content="Free Christmas Bonbon Maker">
+<meta property="og:description" content="Printable bonbon wraps in your colours and patterns, with name labels, paper crowns, jokes that explain the word play, talk cards and steps for English learners.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://modernenglish.au/teachertools/bespoke-bonbon-maker.html">
+<meta name="google-adsense-account" content="ca-pub-7047447363586796">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Teacher Tools app: install it, and use it offline -->
+<link rel="manifest" href="/teachertools/manifest.webmanifest">
+<meta name="theme-color" content="#1c1c1c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teacher Tools">
+<script src="/teachertools/pwa.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Source+Serif+4:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Christmas Bonbon Maker","url":"https://modernenglish.au/teachertools/bespoke-bonbon-maker.html","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"description":"Printable Christmas bonbon (Christmas cracker) wraps in your choice of colours and patterns, with name labels, paper crowns, joke slips with English notes, talk cards and steps for English learners.","publisher":{"@type":"Organization","name":"Modern English Australia","url":"https://modernenglish.au/"}}
+</script>
+<style>
+/* =====================================================================
+   CHRISTMAS BONBON MAKER
+   One file, no server. Every page is drawn on a <canvas>, so the
+   preview, the PDF, the PNGs and the print-out are always identical.
+   Nothing the teacher types leaves the browser.
+   ===================================================================== */
+:root{
+  --bench:#fffce6;      /* the site's cream page colour */
+  --panel:#ffffff;
+  --ink:#0f172a;
+  --soft:#475569;
+  --line:#dcd9c6;
+  --header:#1c1c1c;     /* header and footer, as on modernenglish.au */
+  --tag:#fde047;        /* the yellow of the site's tagline, on dark only */
+  --deep:#0e2861;       /* Modern English navy: primary buttons, headings */
+  --foil:#0e7c66;       /* Modern English teal, used sparingly */
+  --focus:#3968ea;
+  --warn:#b3261e;
+  --good:#1f7a4d;
+  --amber:#b45309; --amberbg:#fff7ed; --amberline:#f3d3a8;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:106.25%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22230%22%3E%3Ctext x=%22180%22 y=%22122%22 text-anchor=%22middle%22 transform=%22rotate(-24 180 115)%22 font-family=%22Georgia,'Times New Roman',serif%22 font-size=%2223%22 letter-spacing=%221%22 fill=%22%230f172a%22 fill-opacity=%22.075%22%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E")}
+body{margin:0;background-color:var(--bench);color:var(--ink);font-family:"Source Sans 3",system-ui,"Segoe UI",Arial,sans-serif;line-height:1.5;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{background:var(--header);color:#f8fafc}
+.top p.eyebrow{margin:0 0 .3rem;color:var(--tag);font-weight:700;font-size:.74rem;letter-spacing:.32em;text-transform:uppercase}
+.titleblock{flex:1 1 16rem;min-width:0}
+.top-in{max-width:1400px;margin:0 auto;padding:1.1rem 1.25rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap}
+.top h1{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:800;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15}
+.top p{margin:0;color:#cbd5e1;font-size:.95rem;max-width:54ch}
+.toolsback{display:block;width:max-content;margin:.35rem 0 0;color:#f8fafc;text-decoration:none;letter-spacing:.12em;font-weight:700}
+.toolsback:hover{color:var(--tag);text-decoration:underline}
+.subblock{display:grid;gap:.5rem;justify-items:start;max-width:54ch}
+.appinstall{border:0;border-radius:4px;background:#ff7a1a;color:#1c1c1c;font-weight:800;font-size:.88rem;padding:.45rem .9rem;min-height:38px;cursor:pointer}
+.appinstall:hover{background:#ff9b3d}
+
+.bench{max-width:1400px;margin:0 auto;padding:1.25rem;display:grid;grid-template-columns:minmax(320px,500px) minmax(0,1fr);gap:1.5rem;align-items:start}
+.controls{display:grid;gap:.75rem;min-width:0}
+details.group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+details.group>summary{cursor:pointer;list-style:none;padding:.8rem 1rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+details.group>summary::-webkit-details-marker{display:none}
+details.group>summary::after{content:"";width:.55rem;height:.55rem;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .15s ease;flex:none;margin-right:.2rem}
+details.group[open]>summary::after{transform:rotate(-135deg)}
+.group-body{padding:0 1rem 1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+label.f{display:grid;gap:.25rem;font-size:.9rem;color:var(--soft)}
+label.f>span{font-weight:700;color:var(--ink)}
+input[type=text],input[type=number],input[type=search],select{width:100%;padding:.55rem .65rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:1rem;min-height:44px}
+.hint{margin:0;font-size:.85rem;color:var(--soft)}
+.hint.warn{color:var(--warn);font-weight:700}
+.lab{margin:0 0 .3rem;font-size:.9rem;font-weight:700;color:var(--ink)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg label{position:relative;text-align:center;padding:.45rem .3rem;cursor:pointer;font-size:.92rem;min-height:44px;display:flex;align-items:center;justify-content:center;line-height:1.2}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--deep);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:-3px}
+.check{display:flex;gap:.55rem;align-items:center;font-size:.95rem;min-height:38px}
+.check input{width:1.15rem;height:1.15rem;accent-color:var(--deep);flex:none}
+.swatches{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.sw{width:40px;height:40px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--deep)}
+.btn{border:1.5px solid var(--deep);background:#fff;color:var(--deep);border-radius:8px;padding:.55rem 1rem;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{background:#eef2fb}
+.btn.main{background:var(--deep);color:#fff}
+.btn.main:hover{background:#0a1d47}
+.btn.quiet{border-color:var(--line);color:var(--soft);font-weight:400}
+.btn.small{min-height:36px;padding:.25rem .65rem;font-size:.9rem}
+.btn[disabled]{opacity:.55;cursor:progress}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr));gap:.4rem}
+.theme{display:flex;align-items:center;gap:.45rem;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:.3rem .5rem;cursor:pointer;text-align:left;font-size:.88rem;line-height:1.2;min-height:44px}
+.theme[aria-pressed=true]{border-color:var(--deep);background:#eef2fb;font-weight:700;box-shadow:inset 0 0 0 1px var(--deep)}
+
+/* preview */
+.stage{position:sticky;top:1rem;display:grid;gap:.7rem;min-width:0;max-height:calc(100vh - 2rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.outs{display:flex;gap:.35rem;flex-wrap:wrap}
+.outs button{border:1.5px solid var(--line);background:#fff;border-radius:6px;padding:.35rem .9rem;font-weight:700;cursor:pointer;min-height:40px}
+.outs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.paper{background:#ebe7cf;border-radius:var(--radius);padding:clamp(.6rem,2vw,1.2rem);display:flex;justify-content:center}
+#preview{display:block;max-width:100%;max-height:74vh;width:auto;height:auto;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.25),0 14px 34px -10px rgba(15,23,42,.45)}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.pager{display:flex;align-items:center;gap:.5rem;font-size:.95rem}
+#status{margin:0;font-size:.9rem;color:var(--soft);min-height:1.4em}
+.fineprint{margin:0;font-size:.9rem;color:var(--soft)}
+.fineprint a,.terms a,.notes a{color:var(--deep);font-weight:700}
+
+/* reading matter */
+.notes{max-width:1400px;margin:1rem auto 0;padding:0 1.25rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem 2.5rem}
+.notes h2{font-family:"Source Serif 4",Georgia,serif;font-size:1.25rem;margin:0 0 .5rem;border-bottom:2px solid var(--foil);padding-bottom:.3rem;display:inline-block}
+.notes p,.notes li{max-width:62ch}
+.notes ol,.notes ul{margin:0;padding-left:1.2rem}
+.notes li{margin-bottom:.35rem}
+.notes dt{font-weight:700;margin-top:.6rem}
+.notes dd{margin:0}
+.terms{max-width:1400px;margin:0 auto;padding:0 1.25rem 2rem}
+.terms-in{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.4rem 1.4rem}
+.terms h2{font-family:"Source Serif 4",Georgia,serif;font-size:1.25rem;margin:0 0 .3rem}
+.terms h3{font-size:1rem;margin:1.1rem 0 .3rem}
+.terms p,.terms li{max-width:75ch;margin:0 0 .4rem}
+.terms ul{margin:0;padding-left:1.2rem}
+.terms .updated{color:var(--soft);font-size:.9rem}
+footer{background:var(--header);color:#cbd5e1;text-align:center;padding:1.3rem 1rem;font-size:.9rem}
+footer a{color:#fff}
+#printArea{display:none}
+@media (max-width:980px){
+  .bench{grid-template-columns:minmax(0,1fr);padding:1rem}
+  .stage{position:static;order:-1;max-height:none;overflow:visible}
+  #preview{max-height:62vh}
+}
+/* ---------- open layout: no card backings, no horizontal lines, raised buttons ---------- */
+details.group,.terms-in{background:none;border:0!important;border-radius:0;box-shadow:none}
+details.group{margin-bottom:.35rem}
+details.group>summary{padding-left:0;padding-right:0}
+.group-body,.terms-in{padding-left:0;padding-right:0}
+.notes h2{border-bottom:0;padding-bottom:0}
+.btn{box-shadow:0 1px 2px rgba(15,23,42,.2),0 6px 14px -4px rgba(15,23,42,.38);transition:box-shadow .15s ease,transform .15s ease,background-color .15s ease}
+.btn:not([disabled]):hover{box-shadow:0 2px 4px rgba(15,23,42,.22),0 12px 24px -8px rgba(15,23,42,.48);transform:translateY(-1px)}
+.btn:not([disabled]):active{box-shadow:0 1px 2px rgba(15,23,42,.28);transform:translateY(0)}
+.btn[disabled]{box-shadow:none;transform:none}
+.sw{box-shadow:0 0 0 1.5px var(--line),0 6px 14px -4px rgba(15,23,42,.42)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--deep),0 6px 14px -4px rgba(15,23,42,.42)}
+
+/* ---------- typing fields: white, with a firm bottom edge that says "write here" ---------- */
+input[type=text],input[type=number],input[type=url],input[type=search],textarea,select{background:#fff;border:1px solid #d5d3c2;border-bottom:2px solid #94a3b8;border-radius:6px 6px 3px 3px;box-shadow:inset 0 1px 2px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.1),0 5px 14px -5px rgba(15,23,42,.28);transition:border-color .15s ease,box-shadow .15s ease}
+input[type=text]:hover,input[type=number]:hover,input[type=url]:hover,input[type=search]:hover,textarea:hover,select:hover{border-bottom-color:var(--deep)}
+input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,input[type=search]:focus,textarea:focus,select:focus{outline:none;border-color:var(--deep);box-shadow:inset 0 1px 2px rgba(15,23,42,.05),0 5px 14px -5px rgba(15,23,42,.28),0 0 0 3px rgba(57,104,234,.22)}
+input::placeholder,textarea::placeholder{color:#94a3b8;opacity:1}
+select{appearance:none;-webkit-appearance:none;padding-right:2.2rem;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23475569' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right .8rem center}
+select[disabled]{opacity:.6;cursor:not-allowed}
+.theme,.outs button{box-shadow:0 1px 2px rgba(15,23,42,.15),0 4px 10px -4px rgba(15,23,42,.3)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  body{background:#fff none;padding:0}
+  #printArea{display:block}
+  #printArea img{display:block;width:100vw;height:100vh;object-fit:contain;page-break-after:always;break-after:page}
+  #printArea img:last-child{page-break-after:auto;break-after:auto}
+}
+/* For schools: one quiet line at the end of the notes. Never shown in print. */
+.school-cta{grid-column:1/-1;margin:.5rem 0 0;padding-top:1rem;border-top:1px solid var(--line);font-size:.95rem;color:var(--soft)}
+.school-cta a{color:var(--deep);font-weight:700}
+@media print{.school-cta{display:none!important}}
+textarea{width:100%;padding:.55rem .65rem;font-size:1rem;line-height:1.4;resize:vertical;min-height:4.6rem}
+label.f small{font-weight:400;color:var(--soft)}
+.seg.big3 label{min-height:64px}
+.seg.big3 span{display:grid;gap:.1rem}
+.seg.big3 small{font-size:.74rem;opacity:.85;font-weight:400}
+.viewtools{display:flex;align-items:center;gap:.5rem .8rem;flex-wrap:wrap}
+.zoombox{display:inline-flex;align-items:center;gap:.35rem}
+#zoomText{min-width:3.2em;text-align:center;font-size:.9rem;font-weight:700}
+.paper.zoomed{display:block;overflow:auto;max-height:78vh}
+.paper.zoomed #preview{max-width:none;max-height:none;height:auto}
+.swpick{position:relative;overflow:hidden;display:inline-block;background:conic-gradient(#e53935,#fdd835,#43a047,#1e88e5,#8e24aa,#e53935)}
+.swpick input{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);opacity:0;cursor:pointer;border:0;padding:0}
+.swpick[aria-pressed=true]{box-shadow:0 0 0 3px var(--deep),0 6px 14px -4px rgba(15,23,42,.42)}
+#outsHint{margin:0;font-size:.9rem;color:var(--soft)}
+#outsHint:empty{display:none}
+.supportbox{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;padding:.7rem .9rem;border-radius:8px;background:#fff6e5}
+.supportbox p{margin:0;font-size:.92rem;color:var(--soft);flex:1 1 16rem}
+.supportbox .thanks{display:block;margin-top:.25rem;font-style:italic;color:var(--ink)}
+.btn.support{display:inline-flex;align-items:center;gap:.4rem;border-color:#ff7a1a;background:#ff7a1a;color:#1c1c1c;text-decoration:none;font-weight:800}
+.btn.support:hover{background:#ff9b3d}
+.btn.support span{color:#b3261e;font-size:1.1em;line-height:1}
+@media print{.supportbox{display:none!important}}
+#sets .theme{gap:.5rem}
+</style>
+<!-- Consent Mode v2: ad and analytics cookies start "denied" for visitors in the EEA, UK and Switzerland
+     until they accept in Google's consent message (AdSense > Privacy & messaging). -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+    wait_for_update: 500
+  });
+  gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+</script>
+<!-- Google AdSense. With Auto ads switched on in AdSense, Google places the ads on this page by itself. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7047447363586796"
+     crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js): the same visitor statistics as the rest of the site -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HCH5CJD2ZS"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-HCH5CJD2ZS');
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="titleblock"><p class="eyebrow">Modern English Australia<a class="toolsback" href="TeacherToolDirectory.html">‹ All teacher tools</a></p><h1>Christmas Bonbon Maker</h1></div>
+    <div class="subblock">
+      <p>Free for teachers and students. Print bonbon wraps in your colours and patterns, with name labels, paper crowns, jokes and talk cards to go inside. No sign-up.</p>
+      <button type="button" class="appinstall" id="appInstall" hidden>Install Teacher Tools as an app</button>
+    </div>
+  </div>
+</header>
+<style>
+nav.me-menu{position:relative;z-index:20;background:#0f172a;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;letter-spacing:normal;text-transform:none;white-space:normal;margin:0;padding:0}
+nav.me-menu details,nav.me-menu summary{margin:0;padding:0;border:0;background:none}
+nav.me-menu summary{display:none}
+nav.me-menu ul{list-style:none;margin:0 auto;padding:6px 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;max-width:1100px}
+nav.me-menu li{margin:0;padding:0;border:0;display:block;line-height:1.2;font-size:inherit}
+nav.me-menu li::before{content:none}
+nav.me-menu a{display:inline-block;padding:7px 11px;color:#f8fafc;text-decoration:none;border-radius:6px;font-weight:600;opacity:1;white-space:nowrap}
+nav.me-menu a:hover{background:rgba(255,255,255,.14)}
+nav.me-menu a:focus-visible{outline:2px solid #fde047;outline-offset:1px}
+nav.me-menu a[aria-current]{background:#fde047;color:#1c1c1c}
+@media (max-width:640px){
+ nav.me-menu summary{display:block;cursor:pointer;list-style:none;padding:11px 16px;color:#f8fafc;font-weight:700}
+ nav.me-menu summary::-webkit-details-marker{display:none}
+ nav.me-menu summary::before{content:"\2630\00a0\00a0"}
+ nav.me-menu ul{flex-direction:column;align-items:stretch;padding:0 8px 8px}
+ nav.me-menu a{display:block;padding:11px 12px}
+}
+@media print{nav.me-menu{display:none!important}}
+</style>
+<nav class="me-menu" aria-label="Site menu">
+<details id="meMenu" open>
+<summary>Menu</summary>
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/vocabularygames.html">Vocab games</a></li>
+<li><a href="/grammargames.html">Grammar games</a></li>
+<li><a href="/minilessons.html">Mini lessons</a></li>
+<li><a href="/learnEnglishwithMusic.html">Songs</a></li>
+<li><a href="/tests-ielts-reading.html">IELTS</a></li>
+<li><a href="/tests-cambridge.html">Cambridge</a></li>
+<li><a href="/teachertools/TeacherToolDirectory.html" aria-current="true">Teacher tools</a></li>
+<li><a href="/blog.html">Blog</a></li>
+<li><a href="/about.html">About</a></li>
+</ul>
+</details>
+</nav>
+<script>try{if(window.matchMedia("(max-width:640px)").matches)document.getElementById("meMenu").open=false}catch(e){}</script>
+
+<!-- AD SPACE 1 (top): to place an ad here by hand, paste an AdSense ad unit on this line. -->
+
+<main class="bench">
+  <form class="controls" id="controls" onsubmit="return false" autocomplete="off">
+
+    <details class="group" open>
+      <summary>1. Choose the size</summary>
+      <div class="group-body">
+        <div class="seg big3" role="radiogroup" aria-label="Bonbon size">
+          <label><input type="radio" name="size" value="std"><span>Toilet roll tube<small>wrap 16 × 26 cm</small></span></label>
+          <label><input type="radio" name="size" value="mini"><span>Mini<small>paper tube, wrap 12 × 18 cm</small></span></label>
+        </div>
+        <div id="tubeRow"><p class="lab">Tubes</p>
+          <div class="seg" role="radiogroup" aria-label="Tubes">
+            <label><input type="radio" name="tubes" value="roll">I have cardboard tubes</label>
+            <label><input type="radio" name="tubes" value="card">Print paper tubes</label>
+          </div></div>
+        <p class="hint" id="sizeHint"></p>
+      </div>
+    </details>
+
+    <details class="group" open>
+      <summary>2. Colours</summary>
+      <div class="group-body">
+        <div class="seg" role="radiogroup" aria-label="Colours">
+          <label><input type="radio" name="mode" value="one">One colour</label>
+          <label><input type="radio" name="mode" value="set">A mix of colours</label>
+        </div>
+        <div id="oneRow"><p class="lab">Colour</p><div class="swatches" id="colSw"></div></div>
+        <div id="setRow"><p class="lab">Colour mix</p><div class="themes" id="sets"></div></div>
+        <label class="check"><input type="checkbox" id="lineArt">Colour in (black outlines on white, for students to colour)</label>
+        <p class="hint" id="colHint"></p>
+      </div>
+    </details>
+
+    <details class="group" open>
+      <summary>3. Pattern</summary>
+      <div class="group-body">
+        <div class="seg" role="radiogroup" aria-label="Pattern" style="grid-auto-flow:row;grid-template-columns:1fr 1fr 1fr">
+          <label><input type="radio" name="pat" value="plain">Plain</label>
+          <label><input type="radio" name="pat" value="dots">Dots</label>
+          <label><input type="radio" name="pat" value="stars">Stars</label>
+          <label><input type="radio" name="pat" value="snow">Snowflakes</label>
+          <label><input type="radio" name="pat" value="stripes">Stripes</label>
+          <label><input type="radio" name="pat" value="checks">Checks</label>
+          <label style="grid-column:1/-1"><input type="radio" name="pat" value="roos">Christmas kangaroos (Australiana)</label>
+        </div>
+        <div id="tintRow"><p class="lab">Pattern colour</p>
+          <div class="seg" role="radiogroup" aria-label="Pattern colour">
+            <label><input type="radio" name="tint" value="white">White</label>
+            <label><input type="radio" name="tint" value="gold">Gold</label>
+            <label><input type="radio" name="tint" value="dark">Darker shade</label>
+          </div></div>
+        <div id="scaleRow"><p class="lab">Pattern size</p>
+          <div class="seg" role="radiogroup" aria-label="Pattern size">
+            <label><input type="radio" name="scale" value="s">Small</label>
+            <label><input type="radio" name="scale" value="m">Medium</label>
+            <label><input type="radio" name="scale" value="l">Large</label>
+          </div></div>
+      </div>
+    </details>
+
+    <details class="group" open>
+      <summary>4. Names and how many</summary>
+      <div class="group-body">
+        <label class="check"><input type="checkbox" id="label">Add a name label to each wrap and crown</label>
+        <label class="f" id="namesRow"><span>Names <small>(optional, one per line)</small></span>
+          <textarea id="names" rows="4" placeholder="Mia&#10;Tom&#10;Mr Lee"></textarea></label>
+        <label class="f"><span>How many bonbons</span><select id="count"></select></label>
+        <p class="hint" id="countHint"></p>
+      </div>
+    </details>
+
+    <details class="group" open>
+      <summary>5. What goes inside</summary>
+      <div class="group-body">
+        <div><p class="lab">Joke slips</p>
+          <div class="seg big3" role="radiogroup" aria-label="Joke slips">
+            <label><input type="radio" name="jokeMix" value="ours"><span>Our jokes<small>ready to read</small></span></label>
+            <label><input type="radio" name="jokeMix" value="half"><span>Half and half<small>ours, then blank</small></span></label>
+            <label><input type="radio" name="jokeMix" value="blank"><span>All blank<small>students write their own</small></span></label>
+          </div></div>
+        <label class="check" id="ourJokesRow"><input type="checkbox" id="ourJokes">Use our jokes and riddles (as well as your own)</label>
+        <label class="check"><input type="checkbox" id="notes">Add an English note that explains each joke</label>
+        <label class="f"><span>Your own jokes <small>(one per line: question | answer)</small></span>
+          <textarea id="myJokes" rows="3" placeholder="What do you call a reindeer with no eyes? | No idea!"></textarea></label>
+        <label class="f"><span>Your own talk questions <small>(one per line)</small></span>
+          <textarea id="myTalk" rows="3" placeholder="What makes a good present?"></textarea></label>
+        <p class="hint" id="jokeHint"></p>
+      </div>
+    </details>
+
+    <details class="group" open>
+      <summary>6. Paper</summary>
+      <div class="group-body">
+        <div class="seg" role="radiogroup" aria-label="Paper size">
+          <label><input type="radio" name="paper" value="a4">A4</label>
+          <label><input type="radio" name="paper" value="a3">A3 (bigger)</label>
+          <label><input type="radio" name="paper" value="letter">Letter</label>
+        </div>
+        <p class="hint"><b>When you print, choose “Actual size” or 100%</b>, not “Fit to page”, so the wraps fit the tubes. Ordinary 80 gsm printer paper twists well. Print paper tubes on thin card.</p>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button type="button" class="btn quiet" id="linkBtn">Copy a link to these settings</button>
+      <button type="button" class="btn quiet" id="resetBtn">Start again</button>
+    </div>
+  </form>
+
+  <section class="stage" aria-label="Preview">
+    <div class="outs" role="group" aria-label="What to see" id="outs">
+      <button type="button" data-out="wraps" aria-pressed="true">Wraps</button>
+      <button type="button" data-out="crowns" aria-pressed="false">Crowns</button>
+      <button type="button" data-out="jokes" aria-pressed="false">Jokes</button>
+      <button type="button" data-out="talk" aria-pressed="false">Talk cards</button>
+      <button type="button" data-out="tubes" aria-pressed="false">Paper tubes</button>
+      <button type="button" data-out="howto" aria-pressed="false">How to make it</button>
+      <button type="button" data-out="all" aria-pressed="false">Everything</button>
+    </div>
+    <p id="outsHint"></p>
+    <div class="viewtools">
+      <span class="zoombox"><button type="button" class="btn small" id="zoomOut" aria-label="Zoom out">−</button><span id="zoomText">100%</span><button type="button" class="btn small" id="zoomIn" aria-label="Zoom in">+</button><button type="button" class="btn small quiet" id="zoomFit">Fit</button></span>
+    </div>
+    <div class="paper" id="paper"><canvas id="preview" role="img" aria-label="Preview of the page"></canvas></div>
+    <div class="stage-bar">
+      <div class="pager" id="pager" hidden>
+        <button type="button" class="btn small" id="prevBtn" aria-label="Previous page">‹</button>
+        <span id="pagerText"></span>
+        <button type="button" class="btn small" id="nextBtn" aria-label="Next page">›</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn main" id="pdfBtn">Download PDF</button>
+        <button type="button" class="btn" id="pngBtn">Download PNG</button>
+        <button type="button" class="btn" id="printBtn">Print</button>
+      </div>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="supportbox">
+      <p>This tool is free, with no sign-up. Help us bring real art by real artists to Christmas cards. <span class="thanks">Thank you, and happy pulling!</span></p>
+      <a class="btn support" href="https://www.paypal.com/pools/c/9uHzWMu2N1" target="_blank" rel="noopener"><span aria-hidden="true">♥</span> Support real art on Christmas cards</a>
+    </div>
+    <p class="fineprint">© Koala Spies Sydney. <a href="#terms">Terms of use</a></p>
+  </section>
+</main>
+
+<section class="notes">
+  <div>
+    <h2>How it works</h2>
+    <ol>
+      <li>Choose the size, your colours and a pattern. Add names if you like: each bonbon gets the next name.</li>
+      <li>Print the wraps, the crowns and the jokes, or choose “Everything” to print it all in one go.</li>
+      <li>Put a crown, a joke and a small treat in a tube, roll the wrap around it, twist the ends and tie them. Then pull!</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Ideas for class</h2>
+    <ul>
+      <li><strong>Joke time:</strong> pull the bonbons, then read the jokes aloud. Can the class guess the answer before you turn the slip over?</li>
+      <li><strong>Explain the word play:</strong> most bonbon jokes are puns. Students explain why each one is funny.</li>
+      <li><strong>Write your own:</strong> choose “Half and half” or “All blank” and students write their own jokes on the slips. Swap bonbons, pull, and read each other's jokes.</li>
+      <li><strong>Talk cards:</strong> put a talk card in each bonbon instead of a joke, and students answer the question they pull.</li>
+      <li><strong>Follow instructions:</strong> one student reads “How to make it”, and a partner makes the bonbon. Then swap.</li>
+      <li><strong>Colour in:</strong> print outline patterns and let students colour their wraps before they roll them.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Questions</h2>
+    <dl>
+      <dt>Do I need a cracker snap?</dt>
+      <dd>No. The bonbons work without the bang. If you add a cracker snap from a craft shop, an adult should handle it.</dd>
+      <dt>What tube should I use?</dt>
+      <dd>A toilet roll tube suits the standard wrap. For the mini size, or if you have no tubes, print the paper tubes on thin card.</dd>
+      <dt>What can go inside?</dt>
+      <dd>A crown, a joke or talk card, and a small treat, such as a wrapped sweet or a sticker. Small items are a choking risk for children under three.</dd>
+      <dt>Bonbon or cracker?</dt>
+      <dd>In Australia we usually say bonbon. In the UK people say Christmas cracker. They are the same thing.</dd>
+    </dl>
+  </div>
+  <div>
+    <h2>Did you know?</h2>
+    <p>Christmas crackers were first made in London in the 1840s by Tom Smith, a sweet maker. He wrapped sweets in twisted paper, then added a snap, a paper crown and a motto or joke.</p>
+  </div>
+  <p class="school-cta">For schools and colleges: want worksheets and decorations with your school's logo, colours and events? <a href="custom-tools.html">Custom tools for your school →</a></p>
+</section>
+
+<!-- TERMS OF USE. A plain-English draft: have it checked by a lawyer before
+     the site goes public, and change the date when you edit it. -->
+<section class="terms" id="terms" tabindex="-1">
+  <div class="terms-in">
+    <h2>Terms of use</h2>
+    <p class="updated">Last updated 10 December 2026</p>
+    <p>The Christmas Bonbon Maker is a free tool for teachers, students and families. By making, downloading or printing pages you agree to these terms.</p>
+    <h3>Patterns and jokes</h3>
+    <ul>
+      <li>The patterns, templates and pages this tool makes are © Koala Spies Sydney. You may use them freely to make bonbons.</li>
+      <li>The jokes are traditional riddles and puns, retold for English learners.</li>
+    </ul>
+    <h3>Using what you make</h3>
+    <ul>
+      <li>Print and share the pages with your classes, students, friends and family.</li>
+      <li>Keep the © Koala Spies Sydney · modernenglish.au line on the pages. Do not sell the pages or republish them as your own product.</li>
+      <li>You are responsible for checking that the activity suits your students. Scissors need supervision with young children, small treats are a choking risk for children under three, and an adult should handle any cracker snap.</li>
+    </ul>
+    <h3>Your information</h3>
+    <p>Nothing you type is sent to us, including any names. Your settings are kept in your own browser so they are there next time, and “Start again” removes them. A link you copy contains your settings but not the names. This site uses cookies for visitor statistics and to show ads, and providers such as Google may set them. See our <a href="https://modernenglish.au/privacy.html">privacy policy</a>.</p>
+    <h3>What you must not do</h3>
+    <ul><li>Copy, resell or republish this tool or its code.</li></ul>
+    <h3>No guarantees</h3>
+    <p>The tool is provided free and as it is. Print one page before you print a class set. These terms are general information and not legal advice. To the extent the law allows, we are not liable for loss or damage arising from its use. Nothing in these terms limits any rights you have under the Australian Consumer Law. These terms are governed by the laws of New South Wales, Australia.</p>
+  </div>
+</section>
+
+<!-- AD SPACE 2 (bottom): to place an ad here by hand, paste an AdSense ad unit on this line. -->
+
+<footer>
+  <p style="margin:0">A free tool from <a href="https://modernenglish.au/">Modern English Australia</a>. © Koala Spies Sydney. <a href="/">Home</a> · <a href="TeacherToolDirectory.html">All teacher tools</a> · <a href="bespoke-origami-paper-maker.html">Christmas origami paper</a> · <a href="bespoke-greeting-card-maker.html">Christmas card maker</a> · <a href="bespoke-envelope-maker.html">Envelope maker</a> · <a href="bespoke-certificate-maker.html">Certificate maker</a> · <a href="bespoke-bingo-card-maker.html">Bingo card maker</a> · <a href="#terms">Terms of use</a> · <a href="https://www.paypal.com/pools/c/9uHzWMu2N1" target="_blank" rel="noopener">♥ Support real art on Christmas cards</a> · <a href="https://www.youtube.com/@koalaspiesSyd" target="_blank" rel="me noopener">YouTube</a> · <a href="https://www.tiktok.com/@koalaspies" target="_blank" rel="me noopener">TikTok</a> · <a href="../about.html">About</a> · <a href="https://modernenglish.au/privacy.html">Privacy</a></p>
+</footer>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+"use strict";
+// =====================================================================
+// SETTINGS YOU CAN EDIT
+// =====================================================================
+const COPYRIGHT = "© Koala Spies Sydney · modernenglish.au";
+const STORE = "bonbon-maker.draft.v1";
+const PAPERS = { a4: [210, 297], a3: [297, 420], letter: [215.9, 279.4] };
+const PAPER_NAME = { a4: "A4", a3: "A3", letter: "Letter" };
+// The two sizes, in millimetres. circ = round the tube, tube = its length,
+// end = paper past each end of the tube, glue = the overlap that is glued.
+const SIZES = {
+  std:  { name: "toilet roll tube", tube: 100, circ: 140, end: 80, glue: 20 },
+  mini: { name: "mini",             tube: 60,  circ: 104, end: 60, glue: 16 }
+};
+// Jokes: [question, answer, English note]. Traditional riddles, retold.
+const JOKES = [
+  ["What do you call a cat on the beach at Christmas?", "Sandy Claws!", "Sandy Claws sounds like Santa Claus. A beach is sandy, and a cat has claws."],
+  ["What is Santa's favourite kind of music?", "Wrap music!", "Wrap (presents) sounds like rap (music)."],
+  ["Why did the turkey join the band?", "Because it had the drumsticks.", "A drumstick hits a drum. It is also the leg of a turkey or chicken."],
+  ["What do you call a snowman in an Aussie summer?", "A puddle.", "In hot weather, snow melts into water."],
+  ["What do elves learn at school?", "The elf-abet.", "Elf-abet sounds like alphabet."],
+  ["How does a sheep say Merry Christmas?", "Fleece Navidad!", "Feliz Navidad is Spanish for Merry Christmas. Fleece is a sheep's wool."],
+  ["Where does a snowman keep his money?", "In a snow bank.", "A snowbank is a pile of snow. A bank keeps money."],
+  ["What do reindeer hang on their Christmas trees?", "Horn-aments!", "Horn-aments sounds like ornaments, which are decorations."],
+  ["Why was the Christmas tree bad at knitting?", "It kept dropping its needles.", "The leaves of a pine tree are called needles. You knit with needles too."],
+  ["What does Santa do in his garden?", "Hoe, hoe, hoe!", "A hoe is a garden tool. Santa laughs “Ho, ho, ho!”"],
+  ["What goes “Oh, oh, oh”?", "Santa walking backwards.", "Say “ho” backwards and you get “oh”."],
+  ["What do you get if you cross a snowman with a vampire?", "Frostbite.", "Frostbite is damage from the cold. Vampires bite!"],
+  ["What do you call a kangaroo at the North Pole?", "Lost!", "Kangaroos live in Australia, a long way from the North Pole."],
+  ["What did the stamp say to the Christmas card?", "Stick with me and we'll go places.", "“Stick with me” means “stay with me”. Stamps are sticky."],
+  ["What do snowmen eat for breakfast?", "Snowflakes!", "Snowflakes sounds like cornflakes, a breakfast cereal."],
+  ["Why is it so cold in December?", "Because it's Decembrrrr!", "December + brrr, the sound people make when they are cold. (Not in Australia!)"],
+  ["Which side of a Christmas tree has the most branches?", "The outside!", "A trick question: think about the word “side”."],
+  ["What falls at the North Pole but never gets hurt?", "Snow.", "“Fall” means come down from the sky. It also means drop to the ground by accident."],
+  ["What do you get if you eat Christmas decorations?", "Tinsel-itis!", "Tinsel-itis sounds like tonsillitis, an illness that gives you a sore throat."],
+  ["What is an ig?", "A snow house without a loo.", "Take “loo” (toilet) away from igloo and you get “ig”."],
+  ["Why did the gingerbread man go to the doctor?", "He was feeling crummy.", "Crummy means unwell. Crumbs are small pieces of biscuit."],
+  ["What do you call Santa's helpers?", "Subordinate clauses!", "Clauses sounds like Claus. A subordinate clause helps the main part of a sentence."],
+  ["What did one Christmas tree say to the other?", "Lighten up!", "“Lighten up” means relax. Christmas trees have lights."],
+  ["How do we know Santa is good at karate?", "He has a black belt.", "Santa wears a black belt. In karate, a black belt is the highest level."]
+];
+const TALK = [
+  "What is your favourite food at Christmas or at a summer party?",
+  "Hot Christmas or cold Christmas? Which do you like, and why?",
+  "What is the best present you have ever been given?",
+  "What is the best present you have ever given someone?",
+  "What will you do in the summer holidays?",
+  "Describe a celebration in your family. Who comes? What do you eat?",
+  "If you could spend Christmas anywhere in the world, where would you go?",
+  "What song do you hear everywhere in December?",
+  "Would you rather make a present or buy one? Why?",
+  "What do people in your country do on New Year's Eve?",
+  "Tell us about a time you laughed a lot with your family.",
+  "If you don't celebrate Christmas, what is your favourite festival?"
+];
+const COLOURS = [
+  { name: "Christmas red", c: "#b3261e" }, { name: "Holly green", c: "#1b5e20" }, { name: "Gold", c: "#a87410" },
+  { name: "Modern English navy", c: "#0e2861" }, { name: "Modern English teal", c: "#0e7c66" }, { name: "Ocean", c: "#0e5c7a" },
+  { name: "Purple", c: "#5b2a86" }, { name: "Pink", c: "#c2185b" }, { name: "Sky", c: "#1565c0" }, { name: "Orange", c: "#d9481f" }, { name: "Silver grey", c: "#8a96a3" }, { name: "Black", c: "#222222" }
+];
+const COLOUR_SETS = [
+  { id: "christmas", name: "Christmas", c: ["#b3261e", "#1b5e20", "#a87410", "#0e5c7a"] },
+  { id: "redgold", name: "Red and gold", c: ["#b3261e", "#a87410", "#7a1712"] },
+  { id: "greens", name: "Forest greens", c: ["#1b5e20", "#2e7d32", "#0e7c66", "#33691e"] },
+  { id: "snow", name: "Snow and sky", c: ["#0e5c7a", "#1565c0", "#5b2a86", "#4f9fd6"] },
+  { id: "bright", name: "Bright", c: ["#e53935", "#fb8c00", "#43a047", "#1e88e5", "#8e24aa", "#f06292"] },
+  { id: "me", name: "Modern English", c: ["#0e2861", "#0e7c66", "#a87410"] },
+  { id: "aussie", name: "Australiana", c: ["#b3261e", "#2e6b4f", "#a4481f", "#0e5c7a"] }
+];
+const M = 8, HEAD = 7, FOOT = 6, GAP = 5;
+const CROWN_H = 58, CROWN_TAB = 14, CROWN_PARTS = 3;
+const SLIP_W = 97, SLIP_H = 48;
+
+// =====================================================================
+// DRAWING HELPERS (all sizes in millimetres)
+// =====================================================================
+const INK = "#1f2937", GREY = "#64748b", DEEP = "#0e2861", TEAL = "#0e7c66";
+function rrPath(c, x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h / 2)); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function starPath(c, x, y, R, r, n, rot) { rot = rot === undefined ? -Math.PI / 2 : rot; for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n, d = i % 2 ? r : R, px = x + Math.cos(a) * d, py = y + Math.sin(a) * d; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); }
+function uiFont(size, bold) { return (bold ? 700 : 400) + " " + size + 'px "Atkinson Hyperlegible", Verdana, sans-serif'; }
+function wordFont(size, bold) { return (bold ? 700 : 400) + " " + size + 'px "Andika", "Atkinson Hyperlegible", Verdana, sans-serif'; }
+function serif(size) { return "800 " + size + 'px "Source Serif 4", Georgia, serif'; }
+function mix(hex, a) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, m = v => Math.round(255 - (255 - v) * a).toString(16).padStart(2, "0"); return "#" + m(r) + m(g) + m(b); }
+function shade(hex, a) { const n = parseInt(hex.slice(1), 16), f = v => Math.round(v * (1 - a)).toString(16).padStart(2, "0"); return "#" + f(n >> 16) + f(n >> 8 & 255) + f(n & 255); }
+function wrapLines(ctx, text, maxW) {
+  const out = [];
+  String(text).split("\n").forEach(par => { let line = ""; par.split(/\s+/).filter(Boolean).forEach(w => { const t = line ? line + " " + w : w; if (line && ctx.measureText(t).width > maxW) { out.push(line); line = w; } else line = t; }); out.push(line); });
+  return out;
+}
+function smallPrint(ctx, text, cx, y, size) { ctx.font = uiFont(size); ctx.fillStyle = GREY; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(text, cx, y); }
+// a word on a little white tag, so it reads on any pattern
+function tag(ctx, text, cx, cy, size, col) {
+  ctx.font = uiFont(size, true); const w = ctx.measureText(text).width + size * 1.4, h = size * 1.7;
+  ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.beginPath(); rrPath(ctx, cx - w / 2, cy - h / 2, w, h, h / 2); ctx.fill();
+  ctx.fillStyle = col || INK; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, cx, cy + size * .05);
+}
+// fit one line of text into a width by shrinking the font
+function fitText(ctx, text, maxW, size, fontFn, bold) { let z = size; ctx.font = fontFn(z, bold); while (z > size * .5 && ctx.measureText(text).width > maxW) { z *= .94; ctx.font = fontFn(z, bold); } return z; }
+
+// A pattern over an area: the colour with shapes on it, or (colour in) black outlines on white.
+// u = the size of one repeat
+function fillPattern(ctx, x, y, w, h, col, kind, u, line, tint) {
+  ctx.fillStyle = line ? "#ffffff" : col; ctx.fillRect(x, y, w, h);
+  if (kind === "plain") return;
+  const ink = tint === "gold" ? "rgba(247,214,122,.9)" : tint === "dark" ? shade(col, .35) : "rgba(255,255,255,.4)";
+  const paint = () => { if (line) { ctx.strokeStyle = "#222222"; ctx.lineWidth = .22; ctx.stroke(); } else { ctx.fillStyle = ink; ctx.fill(); } };
+  ctx.save();
+  if (kind === "stripes") {
+    const step = u * 1.1, bw = u * .42;
+    for (let t = -h; t < w + h; t += step) { ctx.beginPath(); ctx.moveTo(x + t, y); ctx.lineTo(x + t + bw, y); ctx.lineTo(x + t + bw - h, y + h); ctx.lineTo(x + t - h, y + h); ctx.closePath(); paint(); }
+  } else if (kind === "checks") {
+    const sp = u * .9, bw = u * .34;
+    if (line) { ctx.strokeStyle = "#222222"; ctx.lineWidth = .22; ctx.beginPath(); for (let t = x + sp / 2; t < x + w; t += sp) { ctx.moveTo(t, y); ctx.lineTo(t, y + h); ctx.moveTo(t + bw, y); ctx.lineTo(t + bw, y + h); } for (let t = y + sp / 2; t < y + h; t += sp) { ctx.moveTo(x, t); ctx.lineTo(x + w, t); ctx.moveTo(x, t + bw); ctx.lineTo(x + w, t + bw); } ctx.stroke(); }
+    else { ctx.fillStyle = ink; ctx.globalAlpha = .75; for (let t = x + sp / 2; t < x + w; t += sp) ctx.fillRect(t, y, bw, h); for (let t = y + sp / 2; t < y + h; t += sp) ctx.fillRect(x, t, w, bw); }
+  } else if (kind === "dots") {
+    const sp = u * .75, r = u * .14;
+    for (let j = 0, yy = y + sp / 2; yy < y + h + r; j++, yy += sp) for (let xx = x + (j % 2 ? sp / 2 : 0); xx < x + w + r; xx += sp) { ctx.beginPath(); ctx.arc(xx, yy, r, 0, Math.PI * 2); paint(); }
+  } else if (kind === "stars") {
+    const sp = u * 1.05;
+    for (let j = 0, yy = y + sp / 2; yy < y + h + sp; j++, yy += sp) for (let i = 0, xx = x + (j % 2 ? sp / 2 : sp / 4); xx < x + w + sp; i++, xx += sp) { ctx.beginPath(); starPath(ctx, xx, yy, u * .28, u * .12, 5, -Math.PI / 2 + ((i + j) % 3 - 1) * .3); paint(); }
+  } else if (kind === "roos") {
+    const sp = u * 2.6, size = u * 2.1;
+    for (let j = 0, yy = y + sp / 2; yy < y + h + sp; j++, yy += sp) for (let i = 0, xx = x + (j % 2 ? sp / 2 : 0) + sp / 4; xx < x + w + sp; i++, xx += sp) {
+      roo(ctx, xx, yy, size, j % 2 === 1, tint === "gold" ? "#f7d67a" : tint === "dark" ? shade(col, .4) : "rgba(255,255,255,.88)", line);
+      ctx.beginPath(); starPath(ctx, xx + sp / 2, yy + sp * .05, u * .2, u * .085, 5); paint();
+    }
+  } else if (kind === "snow") {
+    const sp = u * 1.2, R = u * .3;
+    ctx.lineCap = "round"; ctx.strokeStyle = line ? "#222222" : tint === "white" ? "rgba(255,255,255,.6)" : ink; ctx.lineWidth = line ? .25 : Math.max(.25, u * .045);
+    for (let j = 0, yy = y + sp / 2; yy < y + h + sp; j++, yy += sp) for (let xx = x + (j % 2 ? sp / 2 : sp / 5); xx < x + w + sp; xx += sp) {
+      ctx.beginPath();
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, cs = Math.cos(a), sn = Math.sin(a); ctx.moveTo(xx, yy); ctx.lineTo(xx + cs * R, yy + sn * R); const bx = xx + cs * R * .58, by = yy + sn * R * .58, a1 = a + .7, a2 = a - .7; ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(a1) * R * .3, by + Math.sin(a1) * R * .3); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(a2) * R * .3, by + Math.sin(a2) * R * .3); }
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+// A kangaroo in a Santa hat, drawn in a 100 × 100 box, facing right.
+function rooPath(c) {
+  c.beginPath();
+  c.moveTo(62, 14); c.lineTo(60, 2); c.lineTo(65, 9.5); c.lineTo(67, 1); c.lineTo(69.5, 9.5);
+  c.quadraticCurveTo(77, 9.5, 83, 15); c.quadraticCurveTo(85, 18.5, 80.5, 20); c.quadraticCurveTo(73, 20.5, 69, 25);
+  c.quadraticCurveTo(66, 30, 67, 35); c.lineTo(75, 39); c.lineTo(76, 43.5); c.lineTo(71, 42.5); c.lineTo(67, 41.5);
+  c.quadraticCurveTo(67.5, 53, 64, 61); c.quadraticCurveTo(72, 68, 69, 78); c.lineTo(65.5, 86.5);
+  c.lineTo(85, 90); c.quadraticCurveTo(88.5, 94, 84, 95.5); c.lineTo(52, 95.5); c.quadraticCurveTo(47, 95, 46.5, 90.5);
+  c.quadraticCurveTo(30, 93, 4, 97); c.quadraticCurveTo(0.5, 95, 5, 92.5); c.quadraticCurveTo(30, 86.5, 42, 78);
+  c.quadraticCurveTo(39, 58, 48, 40); c.quadraticCurveTo(54, 25, 62, 14); c.closePath();
+}
+function roo(ctx, x, y, size, flip, body, line) {
+  const k = size / 100;
+  ctx.save(); ctx.translate(x, y); ctx.scale(flip ? -k : k, k); ctx.translate(-50, -50);
+  rooPath(ctx);
+  if (line) { ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.strokeStyle = "#222222"; ctx.lineWidth = .22 / k; ctx.stroke(); } else { ctx.fillStyle = body; ctx.fill(); }
+  // the eye
+  ctx.beginPath(); ctx.arc(74, 14.5, 1.3, 0, Math.PI * 2); ctx.fillStyle = line ? "#222222" : "rgba(0,0,0,.45)"; ctx.fill();
+  // the Santa hat
+  ctx.beginPath(); ctx.moveTo(59, 9); ctx.lineTo(73, 6.5); ctx.quadraticCurveTo(64, -6, 50, -4); ctx.closePath();
+  if (line) { ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.stroke(); } else { ctx.fillStyle = "#d32f2f"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = .8; ctx.stroke(); }
+  ctx.save(); ctx.translate(66, 8); ctx.rotate(-.17); ctx.beginPath(); rrPath(ctx, -8.5, -2.4, 17, 4.8, 2.4); ctx.restore(); if (line) { ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.stroke(); } else { ctx.fillStyle = "#ffffff"; ctx.fill(); }
+  ctx.beginPath(); ctx.arc(50, -3.5, 3, 0, Math.PI * 2); if (line) { ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.stroke(); } else { ctx.fillStyle = "#ffffff"; ctx.fill(); }
+  ctx.restore();
+}
+function hatch(ctx, x, y, w, h) {
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.fillStyle = "rgba(255,255,255,.78)"; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = "rgba(100,116,139,.45)"; ctx.lineWidth = .25; ctx.beginPath();
+  for (let t = -h; t < w; t += 3) { ctx.moveTo(x + t, y + h); ctx.lineTo(x + t + h, y); }
+  ctx.stroke(); ctx.restore();
+}
+
+// =====================================================================
+// STATE
+// =====================================================================
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+function fresh() {
+  return { size: "std", tubes: "roll", mode: "set", col: "#b3261e", set: "christmas", lineArt: false, pat: "stars", tint: "gold", scale: "m", paper: "a4",
+    label: true, names: "", count: 4, jokeMix: "half", ourJokes: true, notes: true, myJokes: "", myTalk: "", out: "wraps" };
+}
+const ONE_OF = { jokeMix: ["ours", "half", "blank"], size: ["std", "mini"], tubes: ["roll", "card"], mode: ["one", "set"], pat: ["plain", "dots", "stars", "snow", "stripes", "checks", "roos"], tint: ["white", "gold", "dark"], scale: ["s", "m", "l"], paper: ["a4", "a3", "letter"], out: ["wraps", "crowns", "jokes", "talk", "tubes", "howto", "all"] };
+function tidy(o) {
+  const d = fresh(); o = o && typeof o === "object" ? o : {};
+  const T = Object.assign(d, o);
+  Object.keys(ONE_OF).forEach(k => { T[k] = String(T[k]); if (ONE_OF[k].indexOf(T[k]) < 0) T[k] = fresh()[k]; });
+  if (!COLOUR_SETS.some(s => s.id === T.set)) T.set = "christmas";
+  if (!/^#[0-9a-f]{6}$/i.test(T.col)) T.col = d.col;
+  T.count = clamp(parseInt(T.count, 10) || 4, 1, 40);
+  ["lineArt", "label", "ourJokes", "notes"].forEach(k => { T[k] = T[k] === true; });
+  ["names", "myJokes", "myTalk"].forEach(k => { T[k] = String(T[k] || "").slice(0, 6000); });
+  return T;
+}
+let S = fresh(), page = 0, pages = [];
+let saveTimer = 0;
+function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }, 300); }
+function say(m) { $("status").textContent = m; }
+const setOf = () => COLOUR_SETS.find(s => s.id === S.set) || COLOUR_SETS[0];
+const colourOf = i => S.mode === "set" ? setOf().c[i % setOf().c.length] : S.col;
+const UNIT = { s: 7, m: 10, l: 15 };
+const nameList = () => S.names.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 200);
+const howMany = () => nameList().length || S.count;
+const nameFor = i => nameList()[i] || "";
+const needTubes = () => S.size === "mini" || S.tubes === "card";
+function jokeList() {
+  const own = S.myJokes.split("\n").map(s => s.trim()).filter(Boolean).map(l => {
+    let q, a; if (l.indexOf("|") > -1) { [q, a] = l.split("|"); } else { const i = l.indexOf("?"); q = i > -1 ? l.slice(0, i + 1) : l; a = i > -1 ? l.slice(i + 1) : ""; }
+    return [q.trim(), (a || "").trim(), ""];
+  }).filter(j => j[0]);
+  const all = own.concat(S.ourJokes ? JOKES : []);
+  return all.length ? all : JOKES;
+}
+function talkList() { const own = S.myTalk.split("\n").map(s => s.trim()).filter(Boolean); return own.concat(TALK); }
+
+// =====================================================================
+// LAYOUT: the best way to fit pieces on a page, turning the page or the piece
+// =====================================================================
+function fit(iw, ih, gap) {
+  const [p0, p1] = PAPERS[S.paper]; let best = null;
+  ["portrait", "landscape"].forEach(orient => {
+    const W = orient === "portrait" ? p0 : p1, H = orient === "portrait" ? p1 : p0, aw = W - 2 * M, ah = H - 2 * M - HEAD - FOOT;
+    [0, 1].forEach(rot => {
+      const w = rot ? ih : iw, h = rot ? iw : ih;
+      const cols = Math.floor((aw + gap + .01) / (w + gap)), rows = Math.floor((ah + gap + .01) / (h + gap)), per = cols * rows;
+      if (per < 1) return;
+      if (!best || per > best.per) best = { W, H, orient, rot, w, h, cols, rows, per, gap, ox: (W - (cols * w + (cols - 1) * gap)) / 2, oy: M + HEAD + (ah - (rows * h + (rows - 1) * gap)) / 2 };
+    });
+  });
+  return best || { W: p0, H: p1, orient: "portrait", rot: 0, w: iw, h: ih, cols: 1, rows: 1, per: 1, gap, ox: M, oy: M + HEAD };
+}
+// draw piece n of a layout: draw(ctx) works in the piece's own frame (iw wide, ih high)
+function place(ctx, L, n, draw) {
+  const c = n % L.cols, r = Math.floor(n / L.cols), x = L.ox + c * (L.w + L.gap), y = L.oy + r * (L.h + L.gap);
+  ctx.save(); ctx.translate(x, y); if (L.rot) { ctx.translate(L.w, 0); ctx.rotate(Math.PI / 2); } draw(ctx); ctx.restore();
+}
+function header(ctx, P, title, right) {
+  ctx.fillStyle = DEEP; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.font = serif(4.4); ctx.fillText(title, M, M + 4.5);
+  ctx.font = uiFont(2.8); ctx.fillStyle = GREY; ctx.textAlign = "right"; ctx.fillText(right, P.W - M, M + 4.5);
+  smallPrint(ctx, COPYRIGHT + "  ·  Christmas bonbons", P.W / 2, P.H - M + 1, 2.5);
+}
+function piecePages(iw, ih, total, title, right, draw) {
+  const L = fit(iw, ih, GAP), out = [], n = Math.max(1, Math.ceil(total / L.per));
+  for (let pg = 0; pg < n; pg++) out.push({ W: L.W, H: L.H, orient: L.orient, draw: ctx => {
+    header(ctx, L, title, right);
+    for (let k = 0; k < L.per; k++) { const i = pg * L.per + k; if (i >= total) break; place(ctx, L, k, c => draw(c, i)); }
+  } });
+  return out;
+}
+
+// =====================================================================
+// THE WRAP: zigzag ends, a glue edge, the tube between the dashed lines, a name label
+// =====================================================================
+function wrapDims() { const z = SIZES[S.size]; return { z, L: z.tube + 2 * z.end, W: z.circ + z.glue }; }
+function drawWrap(ctx, i) {
+  const { z, L, W } = wrapDims(), Z = 6, n = Math.round(W / 8);
+  const path = () => {
+    ctx.beginPath(); ctx.moveTo(Z, 0); ctx.lineTo(L - Z, 0);
+    for (let j = 1; j <= 2 * n; j++) ctx.lineTo(j % 2 ? L : L - Z, j * W / (2 * n));
+    ctx.lineTo(Z, W);
+    for (let j = 2 * n - 1; j >= 0; j--) ctx.lineTo(j % 2 ? 0 : Z, j * W / (2 * n));
+    ctx.closePath();
+  };
+  ctx.save(); path(); ctx.clip();
+  fillPattern(ctx, 0, 0, L, W, colourOf(i), S.pat, UNIT[S.scale], S.lineArt, S.tint);
+  hatch(ctx, 0, W - z.glue, L, z.glue);
+  ctx.restore();
+  ctx.font = uiFont(2.8, true); ctx.fillStyle = GREY; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("Glue or tape this edge", L / 2, W - z.glue / 2);
+  // the tube goes between the dashed lines
+  ctx.save(); ctx.setLineDash([2, 1.5]); ctx.strokeStyle = S.lineArt ? "#222222" : "rgba(255,255,255,.95)"; ctx.lineWidth = .5;
+  [z.end, L - z.end].forEach(x => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, W - z.glue); ctx.stroke(); });
+  ctx.restore();
+  const midY = (W - z.glue) / 2, ts = z.tube > 80 ? 2.8 : 2.4;
+  tag(ctx, "twist", z.end / 2, midY, ts, DEEP); tag(ctx, "twist", L - z.end / 2, midY, ts, DEEP);
+  if (S.label) {
+    const lw = Math.min(z.tube * .86, 84), lh = Math.min((W - z.glue) * .3, 22), lx = L / 2 - lw / 2, ly = midY - lh / 2;
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); rrPath(ctx, lx, ly, lw, lh, 2.5); ctx.fill();
+    ctx.strokeStyle = DEEP; ctx.lineWidth = .35; ctx.stroke();
+    const nm = nameFor(i), txt = nm ? "To: " + nm : "To:";
+    const zf = fitText(ctx, txt, lw - 6, lh * .42, wordFont, true);
+    ctx.fillStyle = INK; ctx.textAlign = nm ? "center" : "left"; ctx.textBaseline = "middle";
+    ctx.fillText(txt, nm ? L / 2 : lx + 4, ly + lh / 2);
+    if (!nm) { ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = .3; ctx.beginPath(); ctx.moveTo(lx + 6 + ctx.measureText(txt).width, ly + lh * .68); ctx.lineTo(lx + lw - 4, ly + lh * .68); ctx.stroke(); }
+  } else {
+    tag(ctx, "the tube goes here", L / 2, midY, ts, DEEP);
+  }
+  path(); ctx.strokeStyle = "#555555"; ctx.lineWidth = .3; ctx.stroke();
+}
+function wrapPages() { const { L, W } = wrapDims(); return piecePages(L, W, howMany(), "Bonbon wraps · " + W / 10 + " × " + L / 10 + " cm", "Cut along the zigzags and straight sides. The tube goes between the dashed lines.", drawWrap); }
+
+// =====================================================================
+// THE CROWN: two strips that join into a band
+// =====================================================================
+function crownLen() { const [a, b] = PAPERS[S.paper]; return Math.min(190, Math.max(a, b) - 2 * M - CROWN_TAB - 1); }
+function drawCrown(ctx, i) {
+  const CL = crownLen(), H = CROWN_H, V = 30, n = 4, who = Math.floor(i / CROWN_PARTS), part = i % CROWN_PARTS;
+  const path = () => { ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, 2); for (let j = 1; j <= 2 * n; j++) ctx.lineTo(j * CL / (2 * n), j % 2 ? V : 2); ctx.lineTo(CL, H); ctx.closePath(); };
+  ctx.save(); path(); ctx.clip(); fillPattern(ctx, 0, 0, CL, H, colourOf(who), S.pat, UNIT[S.scale], S.lineArt, S.tint); ctx.restore();
+  // a jewel under each point
+  for (let j = 0; j <= 2 * n; j += 2) { const x = clamp(j * CL / (2 * n), 6, CL - 6); ctx.beginPath(); ctx.arc(x, 11, 2.4, 0, Math.PI * 2); if (S.lineArt) { ctx.strokeStyle = "#222"; ctx.lineWidth = .25; ctx.stroke(); } else { ctx.fillStyle = "#f7d67a"; ctx.fill(); ctx.strokeStyle = "rgba(0,0,0,.25)"; ctx.lineWidth = .2; ctx.stroke(); } }
+  path(); ctx.strokeStyle = "#555555"; ctx.lineWidth = .3; ctx.stroke();
+  // every part has a glue tab, so the parts join in a chain and close into a ring
+  { hatch(ctx, CL, V, CROWN_TAB, H - V); ctx.strokeStyle = "#555555"; ctx.lineWidth = .3; ctx.strokeRect(CL, V, CROWN_TAB, H - V); ctx.save(); ctx.translate(CL + CROWN_TAB / 2, (V + H) / 2); ctx.rotate(-Math.PI / 2); ctx.font = uiFont(2.6, true); ctx.fillStyle = GREY; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("glue", 0, 0); ctx.restore(); }
+  const nm = S.label ? nameFor(who) : "", lab = (nm ? "Crown for " + nm : "Crown " + (who + 1)) + " · part " + (part + 1) + " of " + CROWN_PARTS;
+  tag(ctx, lab, 48, H - 7, 2.6, DEEP);
+  tag(ctx, "glue the next part onto the tab", CL - 38, H - 7, 2.4, GREY);
+}
+function crownPages() { return piecePages(crownLen() + CROWN_TAB, CROWN_H, howMany() * CROWN_PARTS, "Paper crowns · three parts for each crown", "Cut out the parts. Glue them into a ring that fits your head, then fold the crown small.", drawCrown); }
+
+// =====================================================================
+// JOKE SLIPS AND TALK CARDS: edge to edge, so one cut separates two slips
+// =====================================================================
+function slipPages(total, title, right, draw) {
+  const [pw, ph] = PAPERS[S.paper], aw = pw - 2 * M, ah = ph - 2 * M - HEAD - FOOT;
+  const cols = Math.max(1, Math.floor((aw + .01) / SLIP_W)), rows = Math.max(1, Math.floor((ah + .01) / SLIP_H)), per = cols * rows;
+  const ox = (pw - cols * SLIP_W) / 2, oy = M + HEAD + (ah - rows * SLIP_H) / 2, n = Math.max(1, Math.ceil(total / per)), out = [];
+  for (let pg = 0; pg < n; pg++) out.push({ W: pw, H: ph, orient: "portrait", draw: ctx => {
+    header(ctx, { W: pw, H: ph }, title, right);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = pg * per + r * cols + c; ctx.save(); ctx.translate(ox + c * SLIP_W, oy + r * SLIP_H); draw(ctx, i); ctx.restore(); }
+    ctx.strokeStyle = "#555555"; ctx.lineWidth = .3; ctx.beginPath();
+    for (let c = 0; c <= cols; c++) { ctx.moveTo(ox + c * SLIP_W, oy - 4); ctx.lineTo(ox + c * SLIP_W, oy + rows * SLIP_H + 4); }
+    for (let r = 0; r <= rows; r++) { ctx.moveTo(ox - 4, oy + r * SLIP_H); ctx.lineTo(ox + cols * SLIP_W + 4, oy + r * SLIP_H); }
+    ctx.stroke();
+  } });
+  return { out, per };
+}
+// which slips are blank: all of them, every second one, or none
+const isBlank = i => S.jokeMix === "blank" || (S.jokeMix === "half" && i % 2 === 1);
+const jokeIndex = i => S.jokeMix === "half" ? Math.floor(i / 2) : i;
+function drawBlankJoke(ctx, i) {
+  const W = SLIP_W, H = SLIP_H, P = 5;
+  ctx.fillStyle = TEAL; ctx.font = uiFont(2.6, true); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText("WRITE YOUR OWN JOKE", P, 6);
+  ctx.fillStyle = "#a87410"; ctx.beginPath(); starPath(ctx, W - P - 1.5, 4.9, 2, .85, 5); ctx.fill();
+  ctx.font = wordFont(3.4, true); ctx.fillStyle = INK; ctx.fillText("Q:", P, 14);
+  ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = .3; ctx.beginPath();
+  [14, 21].forEach(y => { ctx.moveTo(P + (y === 14 ? 5 : 0), y + .6); ctx.lineTo(W - P, y + .6); }); ctx.stroke();
+  if (S.notes) { ctx.font = uiFont(2.6); ctx.fillStyle = "#475569"; ctx.fillText("Tip: use a word that sounds like another word, like Claus and claws.", P, 27.5); }
+  ctx.save(); ctx.setLineDash([1.4, 1.2]); ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = .25; ctx.beginPath(); ctx.moveTo(P, H - 13); ctx.lineTo(W - P, H - 13); ctx.stroke(); ctx.restore();
+  ctx.font = uiFont(2.2); ctx.fillStyle = GREY; ctx.textAlign = "right"; ctx.textBaseline = "bottom"; ctx.fillText("fold", W - P, H - 13.4);
+  // the answer line, upside down like the printed jokes
+  ctx.save(); ctx.translate(W, H); ctx.rotate(Math.PI);
+  ctx.font = wordFont(3.4, true); ctx.fillStyle = INK; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText("A:", P, 9);
+  ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = .3; ctx.beginPath(); ctx.moveTo(P + 5, 9.6); ctx.lineTo(W - P, 9.6); ctx.stroke();
+  ctx.restore();
+}
+function drawJoke(ctx, i) {
+  if (isBlank(i)) return drawBlankJoke(ctx, i);
+  const J = jokeList(), [q, a, note] = J[jokeIndex(i) % J.length], W = SLIP_W, H = SLIP_H, P = 5;
+  ctx.fillStyle = TEAL; ctx.font = uiFont(2.6, true); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText("BONBON JOKE", P, 6);
+  ctx.fillStyle = "#a87410"; ctx.beginPath(); starPath(ctx, W - P - 1.5, 4.9, 2, .85, 5); ctx.fill();
+  ctx.font = wordFont(4.2, true); ctx.fillStyle = INK; ctx.textBaseline = "top";
+  let y = 9; wrapLines(ctx, q, W - 2 * P).slice(0, 3).forEach(l => { ctx.fillText(l, P, y); y += 5.2; });
+  if (S.notes && note) { ctx.font = uiFont(2.75); ctx.fillStyle = "#475569"; y += .8; wrapLines(ctx, "English note: " + note, W - 2 * P).slice(0, 3).forEach(l => { ctx.fillText(l, P, y); y += 3.4; }); }
+  // fold line, then the answer upside down so it stays a surprise
+  ctx.save(); ctx.setLineDash([1.4, 1.2]); ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = .25; ctx.beginPath(); ctx.moveTo(P, H - 13); ctx.lineTo(W - P, H - 13); ctx.stroke(); ctx.restore();
+  ctx.font = uiFont(2.2); ctx.fillStyle = GREY; ctx.textAlign = "right"; ctx.textBaseline = "bottom"; ctx.fillText("fold", W - P, H - 13.4);
+  if (a) {
+    ctx.save(); ctx.translate(W / 2, H - 6.6); ctx.rotate(Math.PI);
+    ctx.font = wordFont(3.8, true); ctx.fillStyle = DEEP; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const al = wrapLines(ctx, a, W - 2 * P).slice(0, 2); al.forEach((l, j) => ctx.fillText(l, 0, (j - (al.length - 1) / 2) * 4.6));
+    ctx.restore();
+  }
+}
+function drawTalk(ctx, i) {
+  const T = talkList(), q = T[i % T.length], W = SLIP_W, H = SLIP_H, P = 6;
+  ctx.fillStyle = TEAL; ctx.font = uiFont(2.6, true); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText("TALK CARD", P, 6.5);
+  ctx.font = wordFont(4.6, true); ctx.fillStyle = INK; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const ls = wrapLines(ctx, q, W - 2 * P).slice(0, 4); ls.forEach((l, j) => ctx.fillText(l, W / 2, H / 2 + (j - (ls.length - 1) / 2) * 5.8));
+  ctx.font = uiFont(2.6); ctx.fillStyle = GREY; ctx.textBaseline = "alphabetic"; ctx.fillText("Answer it, then ask the person next to you.", W / 2, H - 4.5);
+}
+function jokePages() { return slipPages(Math.max(howMany(), 1), "Bonbon jokes", "Cut out the slips. Fold along the dotted line to hide the answer.", drawJoke).out; }
+function talkPages() { const r = slipPages(1, "Talk cards", "Cut out the cards. Put one in each bonbon, or use them at the table.", drawTalk); return r.out.length ? r.out : []; }
+function talkPagesFull() { const r = slipPages(1, "", "", drawTalk); return slipPages(Math.max(r.per, howMany()), "Talk cards", "Cut out the cards. Put one in each bonbon, or use them at the table.", drawTalk).out; }
+
+// =====================================================================
+// PAPER TUBES, for card
+// =====================================================================
+function drawTube(ctx, i) {
+  const z = SIZES[S.size], L = z.tube, W = z.circ + 15;
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, L, W); hatch(ctx, 0, W - 15, L, 15);
+  ctx.strokeStyle = "#555555"; ctx.lineWidth = .3; ctx.strokeRect(0, 0, L, W);
+  ctx.save(); ctx.setLineDash([1.5, 1.2]); ctx.strokeStyle = "#94a3b8"; ctx.beginPath(); ctx.moveTo(0, W - 15); ctx.lineTo(L, W - 15); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = GREY; ctx.font = uiFont(2.8, true); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("glue", L / 2, W - 7.5);
+  ctx.fillStyle = DEEP; ctx.font = uiFont(3.4, true); ctx.fillText("Paper tube " + (i + 1), L / 2, W * .36);
+  ctx.font = uiFont(2.8); ctx.fillStyle = INK;
+  wrapLines(ctx, "Roll it up so the grey strip meets the opposite edge. Glue the strip under that edge.", L - 10).forEach((l, j) => ctx.fillText(l, L / 2, W * .36 + 6 + j * 3.6));
+}
+function tubePages() { const z = SIZES[S.size]; return piecePages(z.tube, z.circ + 15, howMany(), "Paper tubes · " + z.tube / 10 + " cm long · print on thin card", "Cut out, roll up and glue. Let the glue dry before you wrap.", drawTube); }
+
+// =====================================================================
+// HOW TO MAKE IT: steps, a picture of the wrap, and English practice
+// =====================================================================
+const STEPS = [
+  "Cut out the wrap along the zigzag ends and the straight sides. Write a name on the label and decorate it.",
+  "Fold the crown and the joke small. Put them in the tube with a small treat, such as a wrapped sweet.",
+  "Lay the tube on the wrap, between the dashed lines. Roll the wrap around it and glue or tape the grey edge.",
+  "Gently twist the paper at both ends of the tube. Tie each twist with ribbon or string.",
+  "Pull it with a friend! Read your joke out loud and wear your crown."];
+const WORDS = [["tube", "a long, round, empty shape"], ["roll", "turn something over and over"], ["wrap", "put paper all around something"], ["twist", "turn the two ends different ways"], ["tie", "close with ribbon or string"], ["pull", "bring something towards you"], ["glue", "sticky stuff that joins paper"], ["zigzag", "a line that goes up and down"]];
+function howtoPage() {
+  const [W, H] = PAPERS[S.paper], k = Math.min(W / 210, H / 297), z = SIZES[S.size];
+  return { W, H, orient: "portrait", draw: ctx => {
+    const L = 14 * k, R = W - 14 * k;
+    ctx.fillStyle = DEEP; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.font = serif(8.4 * k); ctx.fillText("How to make a Christmas bonbon", L, 24 * k);
+    ctx.font = uiFont(3.9 * k); ctx.fillStyle = GREY;
+    ctx.fillText("You need: the wrap, a crown, a joke, " + (needTubes() ? "a paper tube" : "a toilet roll tube") + ", scissors, glue or tape, and ribbon.", L, 31 * k);
+    ctx.strokeStyle = DEEP; ctx.lineWidth = .9 * k; ctx.beginPath(); ctx.moveTo(L, 34 * k); ctx.lineTo(R, 34 * k); ctx.stroke();
+    const colW = (R - L) * .6; let y = 44 * k;
+    STEPS.forEach((t, i) => {
+      ctx.fillStyle = DEEP; ctx.beginPath(); ctx.arc(L + 4.5 * k, y + 2.6 * k, 4.5 * k, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = uiFont(5 * k, true); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(i + 1), L + 4.5 * k, y + 2.9 * k);
+      ctx.font = uiFont(4.1 * k); ctx.fillStyle = INK; ctx.textAlign = "left"; ctx.textBaseline = "top";
+      const lines = wrapLines(ctx, t, colW - 13 * k); lines.forEach((l, j) => ctx.fillText(l, L + 12 * k, y + j * 5.6 * k));
+      y += Math.max(12.5 * k, lines.length * 5.6 * k + 4.5 * k);
+    });
+    const tip = "Did you know? In Australia we call them bonbons. In the UK they are Christmas crackers. A London sweet maker, Tom Smith, made the first ones in the 1840s.";
+    ctx.font = uiFont(3.8 * k); const tl = wrapLines(ctx, tip, colW - 10 * k), th = tl.length * 5 * k + 8 * k;
+    ctx.fillStyle = "#fff6e5"; ctx.beginPath(); rrPath(ctx, L, y, colW, th, 3 * k); ctx.fill();
+    ctx.fillStyle = INK; ctx.textBaseline = "top"; tl.forEach((l, j) => { ctx.font = uiFont(3.8 * k, j === 0); ctx.fillText(l, L + 5 * k, y + 4 * k + j * 5 * k); });
+    const stepsEnd = y + th;
+    // a picture of the wrap, turned upright
+    const qx = L + colW + 8 * k, qw = R - qx, d = wrapDims();
+    ctx.fillStyle = TEAL; ctx.font = uiFont(4.4 * k, true); ctx.textBaseline = "top"; ctx.textAlign = "left"; ctx.fillText("Your wrap", qx, 42 * k);
+    const sc = Math.min(qw / d.W, (stepsEnd - 52 * k) / d.L), pw = d.W * sc, px = qx + (qw - pw) / 2, py = 50 * k;
+    ctx.save(); ctx.translate(px + pw, py); ctx.rotate(Math.PI / 2); ctx.scale(sc, sc); drawWrap(ctx, 0); ctx.restore();
+    let ey = Math.max(stepsEnd, py + d.L * sc) + 8 * k;
+    const boxH = Math.min(H - 16 * k - ey, 112 * k);
+    ctx.fillStyle = mix(DEEP, .07); ctx.beginPath(); rrPath(ctx, L, ey, R - L, boxH, 3 * k); ctx.fill();
+    ctx.fillStyle = DEEP; ctx.font = serif(6 * k); ctx.textBaseline = "top"; ctx.textAlign = "left"; ctx.fillText("English practice", L + 6 * k, ey + 5 * k);
+    const wy = ey + 15 * k, half = (R - L - 18 * k) / 2;
+    ctx.fillStyle = TEAL; ctx.font = uiFont(4.1 * k, true); ctx.fillText("Making words", L + 6 * k, wy);
+    let ly = wy + 7 * k;
+    WORDS.forEach(([w, m]) => {
+      ctx.font = wordFont(4 * k, true); ctx.fillStyle = INK; ctx.fillText(w, L + 6 * k, ly);
+      const ww = ctx.measureText(w).width; ctx.font = uiFont(3.5 * k); ctx.fillStyle = "#475569";
+      const ml = wrapLines(ctx, m, half - ww - 6 * k); ml.forEach((l, j) => ctx.fillText((j ? "" : "– ") + l, L + 8 * k + ww, ly + .4 * k + j * 4.4 * k));
+      ly += Math.max(6 * k, ml.length * 4.4 * k + 1.6 * k);
+    });
+    const rx = L + 12 * k + half;
+    ctx.fillStyle = TEAL; ctx.font = uiFont(4.1 * k, true); ctx.fillText("Say it in order", rx, wy);
+    ctx.font = wordFont(4 * k); ctx.fillStyle = INK;
+    ["First, …", "Then, …", "Next, …", "After that, …", "Finally, …"].forEach((t, i) => ctx.fillText(t, rx, wy + 7 * k + i * 5.8 * k));
+    let ry = wy + 7 * k + 5 * 5.8 * k + 4 * k;
+    ctx.fillStyle = TEAL; ctx.font = uiFont(4.1 * k, true); ctx.fillText("Your turn", rx, ry); ry += 6.5 * k;
+    ctx.font = uiFont(3.6 * k); ctx.fillStyle = INK;
+    ["Teach a partner to make a bonbon. Say each step with First, Then, Next and Finally.", "Read your joke to a partner. Can they guess the answer? Can they explain the word play?"].forEach(t => { wrapLines(ctx, t, half).forEach(l => { ctx.fillText(l, rx, ry); ry += 4.8 * k; }); ry += 2 * k; });
+    smallPrint(ctx, COPYRIGHT + "  ·  Christmas bonbons", W / 2, H - 8 * k, 2.6 * k);
+  } };
+}
+
+function printPages() {
+  switch (S.out) {
+    case "crowns": return crownPages();
+    case "jokes": return jokePages();
+    case "talk": return talkPagesFull();
+    case "tubes": return tubePages();
+    case "howto": return [howtoPage()];
+    case "all": return [howtoPage()].concat(wrapPages(), crownPages(), jokePages(), needTubes() ? tubePages() : []);
+    default: return wrapPages();
+  }
+}
+// rotate = draw a landscape page upright on portrait paper (for printing)
+function renderPage(canvas, pg, pxPerMm, rotate) {
+  const W = rotate ? pg.H : pg.W, H = rotate ? pg.W : pg.H;
+  canvas.width = Math.round(W * pxPerMm); canvas.height = Math.round(H * pxPerMm);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (rotate) ctx.setTransform(0, pxPerMm, -pxPerMm, 0, pg.H * pxPerMm, 0); else ctx.setTransform(pxPerMm, 0, 0, pxPerMm, 0, 0);
+  pg.draw(ctx); return canvas;
+}
+
+// =====================================================================
+// SCREEN
+// =====================================================================
+let drawQueued = false, zoom = 1;
+const ZOOMS = [1, 1.5, 2, 3];
+function fontsReady() {
+  if (!(document.fonts && document.fonts.load)) return Promise.resolve();
+  return Promise.all([uiFont(20), uiFont(20, true), wordFont(20), wordFont(20, true), serif(20)].map(f => document.fonts.load(f).catch(() => {})));
+}
+async function redraw() {
+  if (drawQueued) return; drawQueued = true;
+  await fontsReady();
+  requestAnimationFrame(() => {
+    drawQueued = false;
+    pages = printPages(); page = clamp(page, 0, Math.max(0, pages.length - 1));
+    const pg = pages[page], cv = $("preview"), dpr = Math.min(2, window.devicePixelRatio || 1);
+    renderPage(cv, pg, Math.min(3.2 * dpr * zoom, 2800 * Math.min(zoom, 2) / Math.max(pg.W, pg.H)));
+    $("paper").classList.toggle("zoomed", zoom > 1); cv.style.width = zoom > 1 ? (zoom * 100) + "%" : "";
+    $("zoomText").textContent = Math.round(zoom * 100) + "%"; $("zoomOut").disabled = zoom <= 1; $("zoomIn").disabled = zoom >= ZOOMS[ZOOMS.length - 1];
+    cv.setAttribute("aria-label", "Preview: " + ({ wraps: "bonbon wraps", crowns: "paper crowns", jokes: "joke slips", talk: "talk cards", tubes: "paper tubes", howto: "how to make a bonbon", all: "everything" })[S.out] + ", page " + (page + 1));
+    $("pager").hidden = pages.length < 2; $("pagerText").textContent = "Page " + (page + 1) + " of " + pages.length;
+    $("pdfBtn").textContent = "Download PDF (" + pages.length + (pages.length === 1 ? " page)" : " pages)");
+    hints(); fitStage();
+  });
+}
+function fitStage() {
+  const cv = $("preview"), st = document.querySelector(".stage");
+  if (window.innerWidth <= 980 || zoom > 1) { cv.style.maxHeight = ""; return; }
+  cv.style.maxHeight = "";
+  const other = st.scrollHeight - cv.offsetHeight, room = window.innerHeight - 40 - other;
+  cv.style.maxHeight = Math.max(280, Math.min(room, window.innerHeight * .74)) + "px";
+}
+let fitTimer = 0;
+window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitStage, 120); });
+function hints() {
+  const n = howMany(), { L, W } = wrapDims(), F = fit(L, W, GAP), wp = Math.ceil(n / F.per), names = nameList().length;
+  $("sizeHint").textContent = S.size === "mini" ? "Mini bonbons use the paper tubes: print them on thin card. Great for small hands and table settings." : S.tubes === "card" ? "The paper tubes print on thin card, one for each bonbon." : "A toilet roll tube is about 10 cm long, the right size for this wrap.";
+  $("colHint").textContent = S.lineArt ? "The wraps and crowns print as black outlines on white. Students colour them before they make the bonbon. Saves ink, too." : S.mode === "set" ? "Each bonbon takes the next colour in the mix, and its crown matches." : "Every bonbon is this colour. Click the rainbow circle to choose any colour.";
+  $("countHint").textContent = (names ? names + (names === 1 ? " name, so 1 bonbon. " : " names, so " + names + " bonbons. ") : n + (n === 1 ? " bonbon. " : " bonbons. ")) + F.per + (F.per === 1 ? " wrap fits" : " wraps fit") + " on each " + PAPER_NAME[S.paper] + " page (" + F.orient + "): " + wp + (wp === 1 ? " page" : " pages") + " of wraps.";
+  $("count").disabled = names > 0;
+  const own = S.myJokes.split("\n").filter(s => s.trim()).length;
+  show("ourJokesRow", S.jokeMix !== "blank");
+  $("jokeHint").textContent = S.jokeMix === "blank" ? "Every slip has lines for students to write their own joke and answer. Talk cards print on their own page." : (S.jokeMix === "half" ? "Every second slip is blank, for students to write their own joke. " : "") + (own ? own + " of your own " + (own === 1 ? "joke" : "jokes") + (S.ourJokes ? " come first, then ours." : ".") : S.ourJokes ? "There are " + JOKES.length + " jokes. If you make more bonbons, they start again from the first." : "Tick “Use our jokes”, or add your own.") + " Talk cards print on their own page.";
+  $("outsHint").textContent = ({ crowns: "Three parts for each crown. Glue them into a ring, overlapping the ends to fit your head, then fold the crown small.", jokes: S.jokeMix === "blank" ? "Blank slips: students write a joke on top and the answer upside down under the fold." : "One slip for each bonbon. The answer is upside down, under the fold line.", talk: "Conversation questions. Use them instead of jokes, or at the table.", tubes: "Print on thin card. One tube for each bonbon.", howto: "Steps, a picture of the wrap, and English practice. Print one for each table.", all: "How to make it, the wraps, the crowns and the jokes" + (needTubes() ? ", and the paper tubes" : "") + ", in one go." })[S.out] || "";
+}
+$("zoomIn").onclick = () => { zoom = ZOOMS[Math.min(ZOOMS.length - 1, ZOOMS.indexOf(zoom) + 1)]; redraw(); };
+$("zoomOut").onclick = () => { zoom = ZOOMS[Math.max(0, ZOOMS.indexOf(zoom) - 1)]; redraw(); };
+$("zoomFit").onclick = () => { zoom = 1; redraw(); };
+
+// ---------- colours ----------
+function buildSwatches() {
+  const box = $("colSw"); box.textContent = "";
+  COLOURS.forEach(p => { const b = el("button", "sw"); b.type = "button"; b.dataset.c = p.c; b.title = p.name; b.setAttribute("aria-label", p.name); b.style.background = p.c; b.onclick = () => { S.col = p.c; S.mode = "one"; S.lineArt = false; syncForm(); changed(true); }; box.appendChild(b); });
+  const lab = el("label", "sw swpick"), inp = el("input"); inp.type = "color"; inp.id = "colPick"; inp.setAttribute("aria-label", "Choose any colour"); lab.title = "Choose any colour"; lab.append(inp); box.appendChild(lab);
+  inp.addEventListener("input", e => { S.col = e.target.value; S.mode = "one"; S.lineArt = false; syncForm(); changed(true); });
+}
+function buildSets() {
+  const box = $("sets"); box.textContent = "";
+  COLOUR_SETS.forEach(s => {
+    const b = el("button", "theme"); b.type = "button"; b.dataset.id = s.id;
+    const dots = el("span"); dots.setAttribute("aria-hidden", "true"); dots.style.cssText = "display:inline-flex;gap:2px;flex:none";
+    s.c.slice(0, 4).forEach(c => { const d = el("span"); d.style.cssText = "width:12px;height:12px;border-radius:50%;background:" + c + ";box-shadow:0 0 0 1px #94a3b8"; dots.appendChild(d); });
+    b.append(dots, el("span", "", s.name)); box.appendChild(b);
+  });
+}
+$("sets").addEventListener("click", e => { const b = e.target.closest(".theme"); if (!b) return; S.set = b.dataset.id; S.mode = "set"; S.lineArt = false; syncForm(); changed(true); });
+
+// ---------- the form ----------
+const RADIOS = ["jokeMix", "size", "tubes", "mode", "pat", "tint", "scale", "paper"];
+const CHECKS = ["lineArt", "label", "ourJokes", "notes"];
+const TEXTS = ["names", "myJokes", "myTalk"];
+const show = (id, on) => { $(id).hidden = !on; };
+function syncForm() {
+  RADIOS.forEach(n => document.querySelectorAll('input[name="' + n + '"]').forEach(r => { r.checked = String(S[n]) === r.value; }));
+  CHECKS.forEach(id => { $(id).checked = S[id]; });
+  TEXTS.forEach(id => { if (document.activeElement !== $(id)) $(id).value = S[id]; });
+  $("count").value = String(S.count);
+  show("tubeRow", S.size === "std");
+  show("oneRow", S.mode === "one" && !S.lineArt); show("setRow", S.mode === "set" && !S.lineArt);
+  show("tintRow", S.pat !== "plain" && !S.lineArt); show("scaleRow", S.pat !== "plain");
+  document.querySelectorAll("#colSw .sw:not(.swpick)").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === S.col && S.mode === "one"));
+  $("colPick").value = S.col; $("colPick").closest(".swpick").setAttribute("aria-pressed", S.mode === "one" && !COLOURS.some(x => x.c === S.col));
+  document.querySelectorAll("#sets .theme").forEach(b => b.setAttribute("aria-pressed", S.mode === "set" && b.dataset.id === S.set));
+  document.querySelectorAll("#outs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.out === S.out));
+}
+function changed(keepPage) { if (!keepPage) page = 0; save(); redraw(); }
+$("controls").addEventListener("change", e => {
+  const t = e.target;
+  if (t.type === "radio" && RADIOS.indexOf(t.name) > -1) { S[t.name] = t.value; syncForm(); changed(); return; }
+  if (CHECKS.indexOf(t.id) > -1) S[t.id] = t.checked;
+  else if (t.id === "count") S.count = clamp(parseInt(t.value, 10) || 1, 1, 40);
+  else return;
+  syncForm(); changed(true);
+});
+let typeTimer = 0;
+$("controls").addEventListener("input", e => {
+  const t = e.target; if (TEXTS.indexOf(t.id) < 0) return;
+  S[t.id] = t.value.slice(0, 6000); clearTimeout(typeTimer); typeTimer = setTimeout(() => changed(true), 250);
+});
+$("outs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.out = b.dataset.out; syncForm(); changed(); });
+for (let i = 1; i <= 40; i++) { const o = el("option", "", String(i)); o.value = String(i); $("count").appendChild(o); }
+$("prevBtn").onclick = () => { page = Math.max(0, page - 1); redraw(); };
+$("nextBtn").onclick = () => { page = Math.min(pages.length - 1, page + 1); redraw(); };
+$("resetBtn").onclick = () => { try { localStorage.removeItem(STORE); } catch (e) {} S = fresh(); syncForm(); changed(); say("Started again."); };
+
+// ---------- a link to these settings (never the names) ----------
+const b64u = bytes => { let s = ""; for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const unb64u = s => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+async function pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
+async function pack(o) { const raw = new TextEncoder().encode(JSON.stringify(o)); if (window.CompressionStream) { try { return "z" + b64u(await pipe(raw, new CompressionStream("deflate-raw"))); } catch (e) {} } return "j" + b64u(raw); }
+async function unpack(s) { const bytes = unb64u(s.slice(1)); return JSON.parse(new TextDecoder().decode(s[0] === "z" ? await pipe(bytes, new DecompressionStream("deflate-raw")) : bytes)); }
+$("linkBtn").onclick = async () => {
+  const url = location.href.split("#")[0] + "#set=" + await pack(Object.assign({}, S, { names: "" }));
+  try { await navigator.clipboard.writeText(url); say("Link copied. It opens these settings on any computer. Names are not included."); }
+  catch (e) { prompt("Copy this link:", url); }
+};
+
+// =====================================================================
+// DOWNLOAD AND PRINT
+// =====================================================================
+const pause = () => new Promise(r => setTimeout(r, 0));
+function fileBase() { return "christmas-bonbon-" + ({ wraps: "wraps", crowns: "crowns", jokes: "jokes", talk: "talk-cards", tubes: "paper-tubes", howto: "how-to-make", all: "everything" })[S.out]; }
+async function busy(job) {
+  const all = [$("pdfBtn"), $("pngBtn"), $("printBtn")]; all.forEach(b => b.disabled = true);
+  try { await fontsReady(); await job(); } catch (e) { console.error(e); say("Something went wrong making the file. Try again, or use Print."); }
+  all.forEach(b => b.disabled = false);
+}
+const dpiFor = () => (S.paper === "a3" ? 200 : 250) / 25.4;
+const fmtName = () => S.paper === "letter" ? "letter" : S.paper;
+$("pdfBtn").onclick = () => busy(async () => {
+  if (!window.jspdf) { say("The PDF tool didn't load (check your connection). Use Print and choose Save as PDF."); return; }
+  const ps = printPages(), pdf = new window.jspdf.jsPDF({ orientation: ps[0].orient, unit: "mm", format: fmtName() }), cv = document.createElement("canvas");
+  for (let i = 0; i < ps.length; i++) {
+    say("Making page " + (i + 1) + " of " + ps.length + "…"); await pause();
+    renderPage(cv, ps[i], dpiFor()); if (i) pdf.addPage(fmtName(), ps[i].orient);
+    pdf.addImage(cv.toDataURL("image/jpeg", .92), "JPEG", 0, 0, ps[i].W, ps[i].H, undefined, "FAST");
+  }
+  pdf.save(fileBase() + ".pdf");
+  say("Downloaded. When you print, choose “Actual size” or 100%.");
+});
+function downloadBlob(b, name) { const a = el("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+const toBlob = c => new Promise(r => c.toBlob(r, "image/png"));
+$("pngBtn").onclick = () => busy(async () => {
+  const list = printPages(), cv = document.createElement("canvas");
+  if (list.length === 1) { renderPage(cv, list[0], dpiFor()); downloadBlob(await toBlob(cv), fileBase() + ".png"); say("Downloaded."); return; }
+  if (!window.JSZip) { say("The ZIP tool didn't load (check your connection)."); return; }
+  const zip = new JSZip();
+  for (let i = 0; i < list.length; i++) { say("Making picture " + (i + 1) + " of " + list.length + "…"); await pause(); renderPage(cv, list[i], dpiFor()); zip.file(fileBase() + "-page-" + String(i + 1).padStart(2, "0") + ".png", await toBlob(cv)); }
+  say("Packing the ZIP file…"); await pause();
+  downloadBlob(await zip.generateAsync({ type: "blob" }), fileBase() + "-png.zip");
+  say("Downloaded " + list.length + " pictures in one ZIP file.");
+});
+// Printing: every page goes out portrait; landscape pages are turned upright so nothing shrinks.
+$("printBtn").onclick = () => busy(async () => {
+  const ps = printPages(), area = $("printArea"), cv = document.createElement("canvas"); area.textContent = "";
+  let pr = $("pageRule"); if (!pr) { pr = el("style"); pr.id = "pageRule"; document.head.appendChild(pr); }
+  pr.textContent = "@page{size:" + (S.paper === "letter" ? "letter" : S.paper.toUpperCase()) + " portrait;margin:0}";
+  const waits = [];
+  for (let i = 0; i < ps.length; i++) { say("Getting ready to print…"); await pause(); renderPage(cv, ps[i], 150 / 25.4, ps[i].orient === "landscape"); const im = new Image(); waits.push(new Promise(r => { im.onload = im.onerror = r; })); im.src = cv.toDataURL("image/jpeg", .92); area.appendChild(im); }
+  await Promise.all(waits);
+  say("Choose “Actual size” or 100% in the print window.");
+  window.print();
+  setTimeout(() => { area.textContent = ""; }, 1000);
+});
+
+// ---------- install as an app (Chrome and Edge offer this; the button stays hidden elsewhere) ----------
+(function () {
+  let deferred = null;
+  const btn = $("appInstall");
+  const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); if (standalone) return; deferred = e; btn.hidden = false; });
+  btn.onclick = () => {
+    if (!deferred) return;
+    try { if (typeof gtag === "function") gtag("event", "app_install_click", { from: "bonbon_maker" }); } catch (err) {}
+    deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; btn.hidden = true; });
+  };
+  window.addEventListener("appinstalled", () => { btn.hidden = true; say("Installed. Find Teacher Tools with your other apps."); });
+})();
+
+// =====================================================================
+// START
+// =====================================================================
+(async function start() {
+  const h = location.hash;
+  let set = null;
+  if (/^#set=/.test(h)) { try { set = tidy(await unpack(h.slice(5))); } catch (e) { say("That link is incomplete, so the usual settings are open instead."); } history.replaceState(null, "", location.href.split("#")[0]); }
+  if (!set) { try { const s = localStorage.getItem(STORE); if (s) set = tidy(JSON.parse(s)); } catch (e) {} }
+  S = set || fresh();
+  buildSwatches(); buildSets(); syncForm(); redraw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => redraw());
+})();
+</script>
+</body>
+</html>
