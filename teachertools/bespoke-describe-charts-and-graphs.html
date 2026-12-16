@@ -1,0 +1,1633 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bespoke Describe Charts and Graphs · Modern English Australia</title>
+<meta name="description" content="Free for teachers. Make IELTS Writing Task 1 practice from your own topics and statistics: line graphs, bar charts, pie charts, tables, processes and cycles, and combinations. Print it, project it with a timer, or share it by QR code.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7047447363586796" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HCH5CJD2ZS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HCH5CJD2ZS');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,800&display=swap" rel="stylesheet">
+<style>
+  /* Modern English Australia house style (same as the IELTS Reading Test Maker) */
+  :root {
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --bg: #fffce6; --paper: #ffffff; --ink: #0f172a; --muted: #475569; --line: #dcd9c6;
+    --accent: #0e2861; --accent-soft: #e7ebf5; --header: #1c1c1c; --tag: #fde047; --focus: #3968ea;
+    --ok: #0e7c66; --ok-soft: #e1f2ee; --warn: #a8610f; --warn-soft: #fbefdc; --bad: #b3261e; --bad-soft: #fbe5e3;
+    --radius: 10px;
+    --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='230'%3E%3Ctext x='180' y='122' text-anchor='middle' transform='rotate(-24 180 115)' font-family='Georgia,serif' font-size='23' letter-spacing='1' fill='%230f172a' fill-opacity='.06'%3EKoala Spies Sydney%3C/text%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; font-size: 106.25%; }
+  body { margin: 0; background: var(--bg) var(--wm); color: var(--ink); font: 1rem/1.5 var(--sans); min-height: 100vh; overflow-x: hidden; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  /* header */
+  .brand { background: var(--header); color: #f8fafc; }
+  .brand-in { max-width: 1320px; margin: 0 auto; padding: 1.1rem 1.25rem 1.2rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; }
+  .brand-text { flex: 1 1 16rem; min-width: 0; }
+  .eyebrow { margin: 0 0 .3rem; color: var(--tag); font: 700 .74rem/1.2 var(--sans); letter-spacing: .32em; text-transform: uppercase; }
+  .brand h1 { margin: 0; font: 800 clamp(1.5rem, 3.4vw, 2.1rem)/1.15 var(--serif); color: #f8fafc; }
+  .tagline { margin: 0; max-width: 46ch; color: #cbd5e1; font-size: .95rem; }
+
+  /* action bar */
+  .bar { background: var(--bg); position: sticky; top: 0; z-index: 5; box-shadow: 0 6px 14px -12px rgba(15,23,42,.5); }
+  .row { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem 1.25rem; }
+  .grow { flex: 1; }
+  .status { color: var(--muted); font-size: .9rem; }
+
+  /* buttons */
+  button { font: 700 .95rem/1 var(--sans); border: 1.5px solid var(--accent); background: #fff; color: var(--accent); border-radius: 8px; min-height: 44px; padding: .55rem 1rem; cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15,23,42,.2), 0 6px 14px -4px rgba(15,23,42,.38); transition: box-shadow .15s ease, transform .15s ease, background-color .15s ease; }
+  button:hover { background: #eef2fb; box-shadow: 0 2px 4px rgba(15,23,42,.22), 0 12px 24px -8px rgba(15,23,42,.48); transform: translateY(-1px); }
+  button:active { box-shadow: 0 1px 2px rgba(15,23,42,.28); transform: translateY(0); }
+  button:disabled { opacity: .45; cursor: default; box-shadow: none; transform: none; background: #fff; }
+  button.main { background: var(--accent); color: #fff; }
+  button.main:hover { background: #0a1d47; }
+  button.quiet { border-color: var(--line); color: var(--muted); font-weight: 400; }
+  button.on { background: var(--accent); color: #fff; }
+  button.x { min-height: 32px; min-width: 32px; padding: 0 .4rem; font-size: .8rem; box-shadow: none; border-color: var(--line); color: var(--muted); }
+  button.x:hover { border-color: var(--accent); color: var(--accent); transform: none; }
+  button.x.del:hover { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+  button.small { min-height: 36px; padding: .35rem .75rem; font-size: .88rem; box-shadow: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+  /* fields */
+  select, input[type=text], input[type=number], textarea {
+    font: 400 1rem var(--sans); color: var(--ink); background: #fff; border: 1px solid #d5d3c2; border-bottom: 2px solid #94a3b8; border-radius: 6px 6px 3px 3px;
+    box-shadow: inset 0 1px 2px rgba(15,23,42,.05), 0 1px 2px rgba(15,23,42,.1), 0 5px 14px -5px rgba(15,23,42,.28); transition: border-color .15s ease, box-shadow .15s ease; }
+  select, input[type=text], input[type=number] { min-height: 44px; padding: .45rem .65rem; width: 100%; }
+  textarea { width: 100%; padding: .55rem .65rem; resize: vertical; }
+  select { appearance: none; -webkit-appearance: none; padding-right: 2.2rem; cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23475569' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right .8rem center; }
+  select:hover, input:hover, textarea:hover { border-bottom-color: var(--accent); }
+  select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: inset 0 1px 2px rgba(15,23,42,.05), 0 5px 14px -5px rgba(15,23,42,.28), 0 0 0 3px rgba(57,104,234,.22); }
+  input[type=checkbox], input[type=radio] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); flex: none; margin: 0; }
+  label.f { display: grid; gap: .25rem; font-size: .9rem; color: var(--muted); align-content: start; }
+  label.f > span { font-weight: 700; color: var(--ink); }
+  label.f em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .three { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .75rem; }
+  .chk { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; font-size: .95rem; min-height: 36px; }
+  .opts-row { display: flex; flex-wrap: wrap; gap: .1rem 1.2rem; }
+  .hint { margin: 0; font-size: .9rem; color: var(--muted); }
+
+  /* layout */
+  main { padding: 1.2rem 1.25rem 1rem; }
+  .split { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .wide { max-width: 1320px; margin: 2.4rem auto 0; display: grid; gap: 1rem; }
+  .pane { display: grid; gap: 1rem; min-width: 0; }
+  h2 { font: 800 1.25rem/1.2 var(--serif); margin: 0; }
+  h3 { font: 700 .78rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .step { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+  .step b { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: #fff; font: 700 .9rem var(--sans); flex: none; }
+  .step .hint { flex-basis: 100%; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; display: grid; gap: .6rem; }
+  .box h3 { color: var(--accent); }
+  .box ol, .box ul { margin: 0; padding-left: 1.2rem; font-size: .95rem; }
+  .box li { margin-bottom: .2rem; }
+  .box a { color: var(--accent); font-weight: 700; }
+  .ai-disc { margin: 0; padding: .6rem .75rem; border-radius: 6px; background: var(--warn-soft); color: #6b3d06; border: 1px solid #ecd3ac; font-size: .92rem; }
+  .err { padding: .7rem .9rem; border-radius: 8px; background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+  details.more > summary { cursor: pointer; font-weight: 700; color: var(--accent); min-height: 36px; display: flex; align-items: center; }
+  details.more[open] > summary { margin-bottom: .5rem; }
+
+  /* section tabs and examples */
+  .sections { max-width: 1320px; margin: 0 auto 1rem; display: grid; gap: .7rem; }
+  .sec-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sec-tabs button { box-shadow: none; min-height: 42px; font-size: .95rem; display: inline-flex; gap: .45rem; align-items: center; }
+  .sec-tabs button svg { width: 20px; height: 20px; flex: none; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .7rem; }
+  .card { display: grid; grid-template-rows: auto 1fr; gap: .4rem; text-align: left; padding: .55rem; min-height: 0; background: #fff; border: 1.5px solid var(--line); color: var(--ink); font: 600 .88rem/1.3 var(--sans); box-shadow: 0 1px 2px rgba(15,23,42,.12); }
+  .card:hover { border-color: var(--accent); background: #fff; }
+  .card.sel { border-color: var(--accent); outline: 2px solid var(--accent); }
+  .thumb { height: 118px; overflow: hidden; display: grid; place-items: center; background: #fbfaf3; border-radius: 6px; pointer-events: none; }
+  .thumb .chart, .thumb .combo { width: 100%; height: 100%; }
+  .thumb svg { width: 100%; height: 100%; display: block; }
+  .thumb .combo { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .thumb .ctable-wrap { font-size: 6px; padding: 4px; }
+  .thumb .ct-src, .thumb .ct-unit { display: none; }
+  .card.blank .thumb { font-size: 2.2rem; color: var(--muted); font-weight: 400; }
+
+  /* data editor */
+  .ced { display: grid; gap: .7rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
+  .ced-head { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: end; justify-content: space-between; }
+  .ced-head label.f { width: 12rem; }
+  .gridwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  table.grid { border-collapse: collapse; min-width: 100%; }
+  table.grid th, table.grid td { border-bottom: 1px solid #ece9d8; border-right: 1px solid #ece9d8; padding: 4px; vertical-align: middle; }
+  table.grid thead th { background: #f8f7f0; }
+  table.grid th.corner { font: 600 .74rem/1.25 var(--sans); color: var(--muted); text-align: left; min-width: 8.5rem; padding: 4px 8px; }
+  table.grid .cell { display: flex; gap: 3px; align-items: center; }
+  table.grid input { min-height: 36px; padding: .3rem .45rem; font-size: .95rem; box-shadow: none; min-width: 5.2rem; }
+  table.grid tbody th input { min-width: 8rem; font-weight: 700; }
+  table.grid td input { text-align: right; font-variant-numeric: tabular-nums; }
+  table.grid td.total { font: 700 .9rem var(--sans); color: var(--muted); text-align: right; padding: 4px 8px; white-space: nowrap; }
+  table.grid td.total.bad { color: var(--bad); }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+  .steps { display: grid; gap: .45rem; }
+  .st-row { display: grid; grid-template-columns: 1.9rem minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: .4rem; align-items: center; }
+  .st-row > b { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: .85rem; }
+  .st-row input { min-height: 40px; }
+  .st-btns { display: flex; gap: 3px; }
+  .seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.2), 0 6px 14px -4px rgba(15,23,42,.38); }
+  .seg label { position: relative; text-align: center; padding: .5rem 1rem; cursor: pointer; font-weight: 700; font-size: .95rem; min-height: 44px; display: flex; align-items: center; justify-content: center; color: var(--accent); }
+  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+  .seg label:has(input:checked) { background: var(--accent); color: #fff; }
+  .seg label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: -3px; }
+  .srcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .3rem 1rem; margin: 0; padding: 0; list-style: none; font-size: .92rem; }
+  .srcs li { margin: 0; }
+  .srcs span { display: block; color: var(--muted); font-size: .85rem; }
+
+  /* preview panel */
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: grid; gap: .8rem; box-shadow: 0 6px 18px -12px rgba(15,23,42,.4); }
+  .sticky { position: sticky; top: calc(var(--barh, 60px) + 12px); max-height: calc(100vh - var(--barh, 60px) - 24px); overflow: auto; }
+  .panel h4 { margin: 0; font: 700 .95rem var(--sans); }
+  .feats { margin: 0; padding-left: 1.1rem; font-size: .93rem; display: grid; gap: .25rem; }
+  .checks { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem; font-size: .9rem; }
+  .checks li { padding: .4rem .6rem; border-radius: 6px; background: var(--warn-soft); color: #6b3d06; }
+  .checks li.okk { background: var(--ok-soft); color: var(--ok); }
+
+  /* diagrams */
+  .chart { margin: 0; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .combo { display: grid; gap: 1rem; }
+  .ctable-wrap { background: #fff; }
+  .ct-title { font: 700 1rem/1.3 var(--sans); text-align: center; margin: 0 0 .5rem; }
+  .ct-scroll { overflow-x: auto; }
+  table.ctable { border-collapse: collapse; margin: 0 auto; font: 400 .95rem/1.3 var(--sans); font-variant-numeric: tabular-nums; }
+  table.ctable th, table.ctable td { border: 1px solid #94a3b8; padding: .4em .75em; }
+  table.ctable thead th { background: #e7ebf5; font-weight: 700; text-align: center; }
+  table.ctable tbody th { text-align: left; font-weight: 700; background: #f8f7f0; }
+  table.ctable td { text-align: right; }
+  table.ctable.bw thead th, table.ctable.bw tbody th { background: #f1f1f1; }
+  .ct-unit, .ct-src { margin: .35rem 0 0; text-align: center; font-size: .82rem; color: var(--muted); }
+  .empty { color: var(--muted); padding: 1rem; border: 2px dashed var(--line); border-radius: 8px; text-align: center; margin: 0; }
+
+  /* the exam task box */
+  .exam { border: 1.5px solid #0f172a; background: #fff; padding: .9rem 1.1rem; display: grid; gap: .5rem; }
+  .exam .ex-h { margin: 0; font: 700 .95rem var(--sans); letter-spacing: .08em; }
+  .exam .ex-t { margin: 0; font-size: .95rem; }
+  .exam .ex-q { border: 1px solid #94a3b8; padding: .6rem .8rem; font: 600 1rem/1.5 var(--serif); }
+  .exam .ex-q p { margin: 0 0 .4rem; } .exam .ex-q p:last-child { margin: 0; }
+
+  /* language bank */
+  .lang { display: grid; gap: .8rem; }
+  .lang section h4 { margin: 0 0 .2rem; font: 700 .95rem var(--sans); color: var(--accent); }
+  .lang ul { margin: 0; padding-left: 1.1rem; }
+  .lang li { margin-bottom: .15rem; }
+
+  #toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: .55rem 1rem; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 90; max-width: 90vw; text-align: center; }
+  #toast.show { opacity: .94; }
+
+  /* notes, terms, footer */
+  .notes { max-width: 1320px; margin: 3rem auto 0; padding: 0 1.25rem 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem 2.5rem; }
+  .notes p, .notes li { max-width: 62ch; } .notes ol, .notes ul { margin: .4rem 0 0; padding-left: 1.2rem; } .notes li { margin-bottom: .35rem; }
+  .terms { max-width: 1320px; margin: 0 auto; padding: 0 1.25rem 2rem; }
+  .terms h3 { font: 700 1rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); margin: 1.1rem 0 .3rem; }
+  .terms p, .terms li { max-width: 75ch; margin: 0 0 .4rem; } .terms ul { margin: 0; padding-left: 1.2rem; }
+  .terms a, .notes a { color: var(--accent); font-weight: 700; }
+  footer.site { background: var(--header); color: #cbd5e1; text-align: center; padding: 1.3rem 1rem; font-size: .9rem; }
+  footer.site a { color: #fff; }
+
+  /* timer */
+  .timer { display: inline-flex; align-items: center; gap: .5rem; }
+  #clock { font: 700 1.4rem/1 var(--sans); min-width: 70px; text-align: center; padding: .4rem .6rem; border-radius: 8px; background: #fff; border: 1px solid #d5d3c2; border-bottom: 2px solid #94a3b8; font-variant-numeric: tabular-nums; }
+  #clock.low { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+  #clock.done { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
+  .clock-lbl { color: var(--muted); font-size: .85rem; }
+  body.mode-student .t-only, body.mode-teacher .s-only { display: none !important; }
+
+  /* board / projector mode */
+  #board { position: fixed; inset: 0; z-index: 60; background: #fffce6; color: #0f172a; display: flex; flex-direction: column; --bd: 1; }
+  .bd-top { background: #1c1c1c; color: #f8fafc; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; padding: .6rem 1rem; padding-top: max(.6rem, env(safe-area-inset-top)); }
+  .bd-top button { background: transparent; color: #f8fafc; border-color: #4b5563; box-shadow: none; min-height: 40px; padding: .4rem .8rem; font-size: .9rem; }
+  .bd-top button:hover { border-color: #fde047; background: transparent; transform: none; }
+  .bd-top button.on { background: #fde047; color: #1c1c1c; border-color: #fde047; }
+  .bd-top .bd-back { background: #fde047; color: #1c1c1c; border-color: #fde047; }
+  .bd-tabs { display: flex; gap: .35rem; flex-wrap: wrap; }
+  .clock { font: 800 1.25rem/1 var(--sans); font-variant-numeric: tabular-nums; padding: .45rem .7rem; border-radius: 6px; background: #fff; color: #0e2861; min-width: 5.4rem; text-align: center; }
+  .clock.low { background: #fbefdc; color: #a8610f; }
+  .clock.done { background: #fbe5e3; color: #b3261e; }
+  .bd-wrap { flex: 1; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); min-height: 0; }
+  .bd-diag, .bd-side { overflow: auto; padding: 3vh max(2.5vw, 1rem) 5vh; }
+  .bd-diag { background: #fff; border-right: 2px solid var(--line); display: grid; align-content: start; }
+  .bd-diag svg { max-height: 80vh; }
+  .bd-diag .combo { grid-template-columns: 1fr; }
+  .bd-diag .combo svg { max-height: 40vh; }
+  .bd-diag table.ctable { font-size: calc(clamp(15px, 1.3vw, 26px) * var(--bd)); }
+  .bd-side { font-size: calc(clamp(16px, 1.35vw, 28px) * var(--bd)); }
+  .bd-side .exam .ex-q, .bd-side .exam .ex-t, .bd-side .exam .ex-h { font-size: 1em; }
+  .bd-side .lang h4 { font-size: 1em; }
+  .bd-side .feats { font-size: 1em; }
+  .bd-side .model { font: 1em/1.6 var(--serif); white-space: pre-wrap; }
+
+  /* share dialog and full-screen QR */
+  .modal { position: fixed; inset: 0; z-index: 70; background: rgba(15,23,42,.5); display: flex; align-items: flex-start; justify-content: center; padding: 40px 12px; overflow: auto; }
+  .modal-card { background: #fff; width: 640px; max-width: 100%; border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0,0,0,.3); padding: 1.1rem 1.25rem 1.3rem; display: grid; gap: .8rem; }
+  .modal-head { display: flex; align-items: center; gap: .5rem; }
+  .sh-note { margin: 0; font-size: .9rem; padding: .5rem .7rem; border-radius: 6px; background: var(--warn-soft); color: var(--warn); }
+  #shLink { font-size: .85rem; }
+  #qrFull { position: fixed; inset: 0; z-index: 80; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; padding: 3vh; }
+  #qrBig { width: min(78vh, 92vw); aspect-ratio: 1; }
+  #qrBig svg { width: 100%; height: 100%; display: block; }
+  #qrFull p { margin: 0; font: 700 clamp(18px, 2.4vw, 40px) var(--sans); color: var(--accent); text-align: center; }
+  #qrFull button { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; }
+
+  /* student mode */
+  #studentView { max-width: 1320px; margin: 0 auto; display: grid; gap: 1rem; }
+  .sv-head h2 { font-size: 1.6rem; }
+  .who { display: grid; grid-template-columns: 1.4fr 1fr; gap: .75rem; max-width: 40rem; }
+  .sv-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .sv-task { display: grid; gap: 1rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; position: sticky; top: calc(var(--barh, 60px) + 12px); max-height: calc(100vh - var(--barh, 60px) - 24px); overflow: auto; }
+  .sv-write { display: grid; gap: .8rem; }
+  #svText { min-height: 24rem; font: 1.05rem/1.75 var(--serif); }
+  .wcline { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; font-size: .95rem; color: var(--muted); }
+  .wcline strong { color: var(--ink); }
+  .wcline strong.ok { color: var(--ok); }
+  .sv-actions { position: sticky; bottom: 0; z-index: 3; background: var(--bg); padding: .8rem 0 calc(.8rem + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; box-shadow: 0 -8px 14px -14px rgba(15,23,42,.6); }
+  .fbl { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
+  .fbl li { display: grid; grid-template-columns: 1.6rem 1fr; gap: .4rem; padding: .5rem .7rem; border-radius: 6px; font-size: .95rem; }
+  .fbl li.good { background: var(--ok-soft); color: #0b5a4a; }
+  .fbl li.tip { background: var(--warn-soft); color: #6b3d06; }
+  .fbl li b { font-size: 1.05rem; }
+  .model { font: 1.02rem/1.7 var(--serif); white-space: pre-wrap; margin: 0; }
+
+  /* print sheet */
+  #printArea { display: none; }
+  .psheet { font-family: var(--sans); color: #0f172a; font-size: 10.5pt; line-height: 1.5; }
+  .ps-top { display: flex; gap: 6mm; align-items: flex-end; border-bottom: 1.5pt solid #0e7c66; padding-bottom: 3mm; margin-bottom: 5mm; }
+  .ps-title { flex: 1; }
+  .ps-eyebrow { margin: 0; font-size: 7.5pt; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #0e7c66; }
+  .ps-title h1 { margin: 1mm 0; font: 800 19pt/1.15 var(--serif); color: #0e2861; }
+  .ps-meta { margin: 0; font-size: 9pt; color: #475569; }
+  .ps-name { display: grid; gap: 3mm; font-size: 10pt; text-align: right; white-space: nowrap; }
+  .ps-h { font: 700 9pt var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #0e2861; margin: 6mm 0 2mm; break-after: avoid; }
+  .psheet .exam { font-size: 10.5pt; padding: 3mm 4mm; }
+  .psheet .exam .ex-q { font-size: 11pt; }
+  .ps-diag { margin-top: 5mm; break-inside: avoid; }
+  .ps-diag svg { max-height: 150mm; }
+  .ps-diag:has(.combo) { break-inside: auto; }
+  .ps-diag .combo { gap: 4mm; }
+  .ps-diag .combo .chart { break-inside: avoid; }
+  .ps-diag .combo svg { max-height: 84mm; }
+  .ps-diag table.ctable { font-size: 10.5pt; }
+  .ps-line { border-bottom: .6pt solid #94a3b8; height: 8.2mm; }
+  .ps-wc { margin-top: 4mm; text-align: right; font-size: 10pt; }
+  .ps-break { break-before: page; }
+  .psheet .lang { columns: 2; column-gap: 8mm; display: block; font-size: 10pt; }
+  .psheet .lang section { break-inside: avoid; margin-bottom: 4mm; }
+  .psheet .model { font-size: 11pt; }
+  .ps-foot { margin-top: 6mm; font-size: 8pt; color: #475569; }
+
+  @media (max-width: 1000px) {
+    .split, .sv-split { grid-template-columns: 1fr; }
+    .sticky, .sv-task { position: static; max-height: none; }
+    .tagline { display: none; }
+    .bd-wrap { display: block; overflow: auto; }
+    .bd-diag, .bd-side { overflow: visible; }
+    .bd-diag { border-right: 0; border-bottom: 2px solid var(--line); }
+  }
+  @media (max-width: 700px) {
+    .bar { position: static; }
+    .brand-in { padding: .9rem 1rem; }
+    .eyebrow { letter-spacing: .2em; font-size: .66rem; }
+    .row { padding: .6rem 1rem; }
+    main { padding: 1rem .9rem 1.5rem; }
+    .two, .three, .who { grid-template-columns: 1fr; }
+    .st-row { grid-template-columns: 1.9rem 1fr auto; }
+    .st-row input[data-sf=note] { grid-column: 2 / 3; }
+    .timer { flex: 1 1 100%; justify-content: center; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @media print {
+    @page { size: A4; margin: 15mm; }
+    body > *:not(#printArea) { display: none !important; }
+    body { background: #fff none !important; }
+    #printArea { display: block !important; }
+  }
+</style>
+</head>
+<body class="mode-teacher">
+<script>document.body.className = /^#(t=|mode=student)/.test(location.hash) ? "mode-student" : "mode-teacher";</script>
+<header class="brand">
+  <div class="brand-in">
+    <div class="brand-text"><p class="eyebrow">Modern English Australia</p><h1>Bespoke Describe Charts and Graphs</h1></div>
+    <p class="tagline">A free tool for IELTS Writing Task 1. Choose a line graph, bar chart, pie chart, table, process or combination, then put in your own topic and figures, from your own head or real statistics. The diagram redraws as you type. Print it, project it with a timer or share it by QR code.</p>
+  </div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="row">
+    <div class="seg" id="modeSeg" role="radiogroup" aria-label="Mode">
+      <label title="Build, print and project the task"><input type="radio" name="mode" value="teacher">Teacher</label>
+      <label title="Write the answer on this device"><input type="radio" name="mode" value="student">Student</label>
+    </div>
+    <span class="grow"></span>
+    <span class="timer s-only" title="Time remaining"><span id="clock">20:00</span><span class="clock-lbl">minutes left</span>
+      <button type="button" id="btnTime">▶ Start</button><button type="button" class="x" id="btnReset" aria-label="Reset the timer">↺</button></span>
+    <span class="status t-only" id="saved"></span>
+  </div>
+</div>
+
+<main>
+  <!-- sections and examples -->
+  <section class="sections t-only" aria-labelledby="hSec">
+    <div class="step"><b>1</b><h2 id="hSec">Choose a type of diagram</h2>
+      <p class="hint">Pick a section, then start from an example or a blank diagram. Everything can be changed: the topic, the labels and every figure.</p></div>
+    <div class="sec-tabs" id="secTabs" role="tablist" aria-label="Types of diagram"></div>
+    <div class="gallery" id="gallery"></div>
+    <p class="hint" id="undoLine" hidden>Example loaded. <button type="button" class="small quiet" id="btnUndo">Undo: bring back my diagram</button></p>
+  </section>
+
+  <div class="split t-only">
+    <!-- the editor -->
+    <section class="pane" aria-labelledby="hEd">
+      <div class="step"><b>2</b><h2 id="hEd">Make it your own</h2>
+        <p class="hint" id="edHint"></p></div>
+      <div id="editor"></div>
+
+      <div class="box" id="realBox">
+        <h3>Use real statistics</h3>
+        <p class="hint" style="color:var(--ink)">Real figures make the task more interesting. Find a table on one of these sites, then copy it and press <strong>Paste from a spreadsheet or website</strong> under the data, or download it as a CSV file and press <strong>Upload a CSV file</strong>. The diagram is drawn from your figures. Put the name of the source in the <strong>Source</strong> box so it appears under the diagram.</p>
+        <ul class="srcs">
+          <li><a href="https://www.abs.gov.au/statistics" target="_blank" rel="noopener">Australian Bureau of Statistics</a><span>Population, work, housing, travel, health</span></li>
+          <li><a href="https://www.roymorgan.com/" target="_blank" rel="noopener">Roy Morgan</a><span>Surveys: media, shopping, trust, opinions</span></li>
+          <li><a href="https://www.aihw.gov.au/" target="_blank" rel="noopener">Australian Institute of Health and Welfare</a><span>Health, diet, sport, ageing</span></li>
+          <li><a href="https://data.gov.au/" target="_blank" rel="noopener">data.gov.au</a><span>Open data from Australian governments</span></li>
+          <li><a href="https://ourworldindata.org/" target="_blank" rel="noopener">Our World in Data</a><span>Global trends; every chart has a CSV download</span></li>
+          <li><a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank Open Data</a><span>Countries compared over time</span></li>
+          <li><a href="https://www.oecd.org/en/data.html" target="_blank" rel="noopener">OECD Data</a><span>Education, work and income across countries</span></li>
+          <li><a href="https://www.bitre.gov.au/statistics" target="_blank" rel="noopener">BITRE</a><span>Transport: flights, roads, trains</span></li>
+        </ul>
+        <p class="hint">Keep it simple, as in the exam: 2 to 4 lines or bar colours, 4 to 8 points or groups, and round the figures. Most government statistics can be used in class if you name the source, but check each site’s terms.</p>
+      </div>
+
+      <div class="box" aria-labelledby="hTip">
+        <h3 id="hTip">Tip: let an AI assistant do the typing</h3>
+        <ol>
+          <li>Type a topic, or paste figures you copied from a real source, in the box below.</li>
+          <li>Press <strong>Copy the diagram prompt</strong> and paste it into <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a> or the AI assistant you use.</li>
+          <li>Copy the whole reply and press <strong>Paste the diagram</strong>. Your diagram appears, ready to check and change.</li>
+        </ol>
+        <label class="f"><span>Topic or real figures</span><textarea id="topic" rows="3" placeholder="e.g. how Australians get to work, or paste a table copied from the ABS website"></textarea></label>
+        <div class="actions">
+          <button type="button" class="main" id="btnDPrompt">Copy the diagram prompt</button>
+          <button type="button" id="btnDPaste">Paste the diagram</button>
+        </div>
+        <p class="ai-disc" role="note"><strong>You stay in charge.</strong> An AI assistant can invent figures and present them as facts. If you want real statistics, paste the real figures into the box so the AI only puts them in order, then check every number against the source. Without real figures, the AI makes up realistic practice data: say so on the worksheet.</p>
+      </div>
+    </section>
+
+    <!-- live preview -->
+    <aside class="panel sticky" aria-labelledby="hPrev">
+      <h3 id="hPrev">Preview</h3>
+      <div id="preview" aria-live="polite"></div>
+      <div class="opts-row">
+        <label class="chk"><input type="checkbox" id="bw"> Black and white (for photocopying)</label>
+        <label class="chk" id="labelsWrap"><input type="checkbox" id="labels"> Show the figures on the bars and points</label>
+      </div>
+      <ul class="checks" id="checks"></ul>
+      <h4>Key features</h4>
+      <p class="hint">Found automatically from your figures. Use them to check students’ overviews, or show them on the board after students write.</p>
+      <ul class="feats" id="feats"></ul>
+    </aside>
+  </div>
+
+  <!-- the writing task -->
+  <section class="wide t-only" aria-labelledby="hTask">
+    <div class="step"><b>3</b><h2 id="hTask">The writing task</h2>
+      <p class="hint">The task wording follows the IELTS style and updates as you change the diagram. You can also write your own.</p></div>
+    <div class="split" style="margin:0">
+      <div class="pane">
+        <label class="f"><span>What the diagram shows <em>(used in the task wording)</em></span><input type="text" id="about" maxlength="200" placeholder="e.g. the percentage of households with internet access in four countries between 2000 and 2025"></label>
+        <label class="f"><span>Task</span><textarea id="task" rows="4"></textarea></label>
+        <div class="actions"><button type="button" class="small" id="btnStd">Use the standard wording</button></div>
+        <div class="two">
+          <label class="f"><span>Write at least <em>(words)</em></span><input type="number" id="minWords" min="50" max="400" step="10"></label>
+          <label class="f"><span>Time allowed <em>(minutes)</em></span><input type="number" id="mins" min="5" max="90" step="5"></label>
+        </div>
+        <div class="box">
+          <h3>Useful language to show students</h3>
+          <div class="opts-row" id="langOpts"></div>
+        </div>
+      </div>
+      <div class="pane">
+        <label class="f"><span>Model answer <em>(optional)</em></span><textarea id="model" rows="11" placeholder="Write a model answer, or use the AI tip below. Students can see it after they check their writing."></textarea></label>
+        <p class="hint" id="modelWc"></p>
+        <div class="box">
+          <h3>Tip: get a first draft of a model answer</h3>
+          <div class="actions"><button type="button" class="main small" id="btnMPrompt">Copy the model answer prompt</button><button type="button" class="small" id="btnMPaste">Paste the model answer</button></div>
+          <p class="ai-disc" role="note"><strong>Check every figure.</strong> AI writing can misread data, invent figures or drift into opinions. Read the answer against the diagram and change anything that isn’t right before students see it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- print, project, share -->
+  <section class="wide t-only" aria-labelledby="hOut">
+    <div class="step"><b>4</b><h2 id="hOut">Print, project and share</h2></div>
+    <div class="opts-row">
+      <label class="chk"><input type="checkbox" id="pLines" checked> Writing lines for students</label>
+      <label class="chk"><input type="checkbox" id="pLang" checked> Useful language page</label>
+      <label class="chk"><input type="checkbox" id="pTeacher"> Teacher page: key features and model answer</label>
+    </div>
+    <div class="actions">
+      <button type="button" class="main" id="btnPrint">Print the task</button>
+      <button type="button" id="btnBoard">▣ Show on board</button>
+      <button type="button" id="btnShare">▦ Share with students (link or QR code)</button>
+    </div>
+  </section>
+
+  <!-- Student mode -->
+  <section id="studentView" class="s-only" aria-labelledby="svTitle">
+    <div class="sv-head"><p class="eyebrow" style="color:var(--accent)">IELTS-style Academic Writing</p><h2 id="svTitle">Writing Task 1</h2><p class="hint" id="svMeta"></p></div>
+    <div class="who">
+      <label class="f"><span>Your name</span><input type="text" id="stuName" maxlength="60" autocomplete="name" placeholder="Write your name"></label>
+      <label class="f"><span>Class <em>(optional)</em></span><input type="text" id="stuClass" maxlength="40" placeholder="e.g. IELTS evening"></label>
+    </div>
+    <div class="sv-split">
+      <div class="sv-task" id="svTask"></div>
+      <div class="sv-write">
+        <label class="f"><span>Your answer</span><textarea id="svText" spellcheck="false" placeholder="Write your answer here. Start with a sentence that says what the diagram shows, in your own words."></textarea></label>
+        <div class="wcline"><span>Words: <strong id="svWc">0</strong></span><span id="svWcNeed"></span></div>
+        <details class="more" id="svLangWrap"><summary>Useful language</summary><div id="svLang"></div></details>
+        <div class="sv-actions">
+          <button type="button" class="main" id="svCheck">Check my writing</button>
+          <button type="button" id="svPrint">Print my writing</button>
+          <button type="button" class="quiet" id="svClear">Clear</button>
+        </div>
+        <div id="svFeedback" aria-live="polite"></div>
+        <div id="svAfter" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="notes t-only">
+  <div>
+    <h2>How it works</h2>
+    <ol>
+      <li>Choose a section: line graphs, bar charts, pie charts, tables, processes and cycles, or combinations of two charts.</li>
+      <li>Start from an example or a blank diagram, then change the topic, labels and figures. Type them, paste a table from a website or spreadsheet, or upload a CSV file.</li>
+      <li>Check the task wording, choose the useful language and add a model answer if you like.</li>
+      <li>Print the task with writing lines, show it on the board with a timer, or share a link or QR code so students write on their phones or laptops.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>On the board</h2>
+    <ul>
+      <li>The diagram appears on the left, and the task, key features, useful language or model answer on the right.</li>
+      <li>Switch with the tabs or the keys 1 to 4. Start and pause the timer with the button or the space bar.</li>
+      <li>Change the text size with A+ and A− (or + and −). Press <strong>QR</strong> (or Q) to put up a code for students. Press Esc to go back.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>For students</h2>
+    <ul>
+      <li>Students see the task and diagram, write their answer with a word count and the timer, and can print it to hand in.</li>
+      <li><strong>Check my writing</strong> gives a checklist: length, overview, figures that match the diagram, comparisons, trends or sequencing, and copying from the task. It is a guide, not a band score.</li>
+      <li>If you allow it, they then see the key features and your model answer.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Good to know</h2>
+    <ul>
+      <li>Your diagrams are saved in this browser, one for each section, so you can close the page and come back.</li>
+      <li>The diagrams are drawn as sharp graphics, so they stay clear on a big screen and on paper. Choose black and white for photocopying.</li>
+      <li>This tool is here to help teachers, not to replace them. Check every figure and model answer before students see it.</li>
+      <li>This tool makes IELTS-style practice material. It is not connected with or endorsed by the IELTS partners.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="terms" id="terms">
+  <h2>Terms of use</h2>
+  <p class="hint">Last updated 16 December 2026</p>
+  <p>Bespoke Describe Charts and Graphs is a free tool that helps teachers make IELTS-style Writing Task 1 practice. It supports the teacher’s work and does not replace their professional judgement. By using it you agree to these terms.</p>
+  <h3>Your figures and sources</h3>
+  <ul><li>The example diagrams use invented figures for practice. They are not real statistics.</li>
+    <li>If you use real statistics, name the source and follow its terms of use. You are responsible for checking that the figures are correct.</li>
+    <li>Your diagrams, tasks and model answers are saved in this browser on your own device and are never sent to us. A share link carries the task inside the link itself.</li></ul>
+  <h3>Content from AI assistants</h3>
+  <p>The AI tips help you use an AI assistant of your choice, such as Claude. This tool does not check what the AI writes. AI assistants can “hallucinate”: they may invent statistics, present made-up figures as real, misread data or write model answers with mistakes. Every figure and answer needs a teacher’s check before it reaches students.</p>
+  <h3>No guarantees</h3>
+  <p>IELTS is a registered trademark of the IELTS partners. This tool is not connected with or endorsed by them, and tasks made with it are practice material only. The writing checklist is a guide and does not give or predict a band score. The tool is provided free and as it is. These terms are general information and not legal advice. Nothing in these terms limits any rights you have under the Australian Consumer Law. These terms are governed by the laws of New South Wales, Australia. See our <a href="https://modernenglish.au/privacy.html">privacy policy</a>.</p>
+</section>
+
+<footer class="site">
+  <p style="margin:0">A free tool from <a href="https://modernenglish.au/index.html">Modern English Australia</a>. © Koala Spies Sydney. <a href="TeacherToolDirectory.html">All teacher tools</a> · <a href="Bespoke_Essay_Question__Writer.html">Essay question generator</a> · <a href="bespoke-ielts-reading-test-maker.html">IELTS reading test maker</a> · <a href="#terms">Terms of use</a> · <a href="https://modernenglish.au/privacy.html">Privacy</a></p>
+</footer>
+
+<div id="board" hidden>
+  <div class="bd-top">
+    <button type="button" class="bd-back" id="bdBack">← Back</button>
+    <div class="bd-tabs" id="bdTabs" role="tablist" aria-label="Show"></div>
+    <span class="grow"></span>
+    <span class="clock" id="bdClock" aria-live="off">20:00</span>
+    <button type="button" id="bdTime">▶ Start</button>
+    <button type="button" id="bdReset" aria-label="Reset the timer">↺</button>
+    <button type="button" id="bdQR" title="Show a QR code for students (Q)">▦ QR</button>
+    <button type="button" id="bdSmaller" aria-label="Smaller text">A−</button>
+    <button type="button" id="bdBigger" aria-label="Bigger text">A+</button>
+  </div>
+  <div class="bd-wrap">
+    <div class="bd-diag" id="bdDiag"></div>
+    <div class="bd-side" id="bdSide"></div>
+  </div>
+</div>
+
+<div class="modal" id="shareWrap" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div class="modal-head"><h2 id="shTitle">Share with students</h2><span class="grow"></span><button type="button" class="x" id="shClose" aria-label="Close">✕</button></div>
+    <p class="hint">Students write their answer on their own phone or computer, with a timer. Show a QR code on the board for them to scan, or copy the link and send it. Everything is inside the link, so nothing is stored online.</p>
+    <label class="chk"><input type="checkbox" id="shLang" checked> Students can see the useful language while they write</label>
+    <label class="chk"><input type="checkbox" id="shAfter" checked> After checking their writing, students can see the key features and the model answer</label>
+    <p class="sh-note" id="shNote" hidden></p>
+    <label class="f"><span>Link</span><input type="text" id="shLink" readonly></label>
+    <div class="actions">
+      <button type="button" class="main" id="shFull">▦ Generate QR code</button>
+      <button type="button" id="shCopy">Copy link</button>
+      <button type="button" class="quiet" id="shDownload">Download QR code</button>
+      <a class="hint" id="shOpen" href="#" target="_blank" rel="noopener">Preview the student page</a>
+    </div>
+  </div>
+</div>
+<div id="qrFull" hidden>
+  <button type="button" class="main" id="qrClose">✕ Close</button>
+  <div id="qrBig"></div>
+  <p id="qrCaption"></p>
+  <p class="hint" style="font-size:clamp(14px,1.4vw,22px)">Open your phone camera and point it at the code.</p>
+</div>
+
+<div class="modal" id="pasteWrap" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="paTitle">
+    <div class="modal-head"><h2 id="paTitle">Paste here</h2><span class="grow"></span><button type="button" class="x" id="paClose" aria-label="Close">✕</button></div>
+    <p class="hint" id="paHint">Your browser didn’t let the page read the clipboard. Paste into the box (Ctrl+V or ⌘V), then press <strong>Use this</strong>.</p>
+    <textarea id="paBox" rows="10"></textarea>
+    <div class="actions"><button type="button" class="main" id="paOk">Use this</button></div>
+  </div>
+</div>
+
+<input type="file" id="csvFile" accept=".csv,.tsv,.txt,text/csv" hidden>
+<div id="printArea" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const KEY = 'bespoke-describe-charts.v1';
+
+  // ---------- helpers ----------
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const isNum = v => typeof v === 'number' && isFinite(v);
+  const num = v => (+(+v).toFixed(2)).toLocaleString('en-AU');
+  const str = v => String(v == null ? '' : v).trim();
+  const wc = s => (String(s).trim().match(/\S+/g) || []).length;
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const lcFirst = s => { s = str(s).replace(/[.\s]+$/, ''); return /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
+  const paras = s => String(s || '').split(/\n\s*\n|\n/).map(p => p.trim()).filter(Boolean);
+  function parseNum(s) { if (isNum(s)) return s; const t = String(s == null ? '' : s).replace(/[,\s$£€%]/g, '').replace(/^\((.*)\)$/, '-$1'); if (t === '' || !/^-?\d*\.?\d+(e-?\d+)?$/i.test(t)) return null; return parseFloat(t); }
+  function fmtV(v, u) {
+    u = str(u); if (!isNum(v)) return '–'; const n = num(v);
+    if (!u) return n; if (u === '%') return n + '%'; if (/^°/.test(u)) return n + u;
+    if (/^[$£€¥]/.test(u)) { const rest = u.slice(1).trim().replace(/^\((.*)\)$/, '$1'); return u[0] + n + (rest ? ' ' + rest : ''); }
+    u = u.replace(/^\((.*)\)$/, '$1').replace(/^(hundred|thousand|million|billion|trillion)s$/i, '$1');
+    return n + ' ' + u;
+  }
+  function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
+  function wrap(s, max) { const out = []; let cur = ''; String(s || '').split(/\s+/).filter(Boolean).forEach(w => { if (cur && (cur + ' ' + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }); if (cur) out.push(cur); return out; }
+  const tw = (s, size) => String(s).length * size * .56;
+  function copyText(text, okMsg) {
+    const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('Could not copy. Select the text and copy it yourself.'); } ta.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(okMsg), fallback); else fallback();
+  }
+  let pasteCb = null;
+  function askPaste(hint) { return new Promise(res => { pasteCb = res; $('paHint').innerHTML = hint || 'Paste into the box (Ctrl+V or ⌘V), then press <strong>Use this</strong>.'; $('paBox').value = ''; $('pasteWrap').hidden = false; $('paBox').focus(); }); }
+  async function readClipboard() {
+    try { if (navigator.clipboard && navigator.clipboard.readText) { const t = await navigator.clipboard.readText(); if (t && t.trim()) return t; } } catch (e) {}
+    return askPaste('Your browser didn’t let the page read the clipboard. Paste into the box (Ctrl+V or ⌘V), then press <strong>Use this</strong>.');
+  }
+  $('paOk').addEventListener('click', () => { $('pasteWrap').hidden = true; const cb = pasteCb; pasteCb = null; if (cb) cb($('paBox').value); });
+  $('paClose').addEventListener('click', () => { $('pasteWrap').hidden = true; const cb = pasteCb; pasteCb = null; if (cb) cb(''); });
+  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+
+  // ---------- kinds of diagram ----------
+  const KINDS = ['line', 'bar', 'pie', 'table', 'process', 'combo'];
+  const KIND_LABEL = { line: 'Line graphs', bar: 'Bar charts', pie: 'Pie charts', table: 'Tables', process: 'Processes and cycles', combo: 'Combinations' };
+  const KIND_ICON = {
+    line: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h16M3 13l4-4 3 3 7-7"/></svg>',
+    bar: '<svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="9" width="4" height="9" rx="1"/><rect x="8" y="4" width="4" height="14" rx="1"/><rect x="14" y="11" width="4" height="7" rx="1"/></svg>',
+    pie: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M10 2v8l6 5"/></svg>',
+    table: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="16" height="14" rx="1.5"/><path d="M2 8h16M2 12.5h16M8 3v14"/></svg>',
+    process: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="1.5" y="6" width="5" height="8" rx="1"/><rect x="13.5" y="6" width="5" height="8" rx="1"/><path d="M7.5 10h5M10.5 8l2 2-2 2"/></svg>',
+    combo: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="10" r="4.5"/><path d="M6 5.5V10h4.5"/><path d="M12.5 16V11M15.5 16V7M18.5 16V9" stroke-width="2.2"/></svg>'
+  };
+  const CTYPES = ['line', 'bar', 'pie', 'table'];
+  const CNAME = { line: 'line graph', bar: 'bar chart', pie: 'pie chart', table: 'table' };
+  const LIM = { line: [6, 16], bar: [6, 10], pie: [4, 8], table: [12, 8] };   // [rows, columns]
+  const DATA_KINDS = ['line', 'bar', 'pie', 'table', 'combo'];
+
+  // ---------- examples (invented figures for practice) ----------
+  const C = (type, title, unit, xLabel, yLabel, cats, rows, source) => ({ type, title, unit, xLabel, yLabel, source: source || 'Invented figures for practice', cats: cats.map(String), series: rows.map(r => ({ name: r[0], values: r[1].slice() })) });
+  const Y5 = (a, b) => { const o = []; for (let y = a; y <= b; y += 5) o.push(String(y)); return o; };
+  const SAMPLES = {
+    line: [
+      { label: 'Internet access in four countries', about: 'the percentage of households with internet access in four countries between 2000 and 2025',
+        charts: [C('line', 'Households with internet access, 2000–2025', '%', 'Year', 'Percentage of households', Y5(2000, 2025),
+          [['Australia', [46, 63, 79, 86, 90, 93]], ['Brazil', [3, 13, 41, 58, 74, 84]], ['India', [1, 2, 8, 27, 43, 62]], ['Germany', [30, 64, 82, 88, 92, 95]]])] },
+      { label: 'Electricity from four sources', about: 'the amount of electricity produced from four sources in one country between 2000 and 2030',
+        charts: [C('line', 'Electricity produced in one country by source, 2000–2030 (2030 projected)', 'terawatt hours', 'Year', 'Terawatt hours', Y5(2000, 2030),
+          [['Coal', [180, 190, 185, 160, 120, 80, 40]], ['Gas', [30, 40, 55, 60, 58, 50, 40]], ['Solar', [0, 1, 5, 18, 40, 70, 110]], ['Wind', [1, 4, 10, 20, 35, 55, 80]]])] },
+      { label: 'Monthly temperatures in two cities', about: 'the average temperature each month in two Australian cities',
+        charts: [C('line', 'Average monthly temperature in Darwin and Hobart', '°C', 'Month', 'Degrees Celsius', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          [['Darwin', [29, 29, 29, 28, 27, 25, 25, 26, 28, 29, 30, 30]], ['Hobart', [17, 17, 16, 13, 11, 9, 8, 9, 11, 13, 14, 16]]], 'Rounded figures for practice')] }
+    ],
+    bar: [
+      { label: 'Leisure time by age group', about: 'the average number of hours per week that people in four age groups spent on three leisure activities',
+        charts: [C('bar', 'Average hours per week spent on leisure activities, by age group', 'hours', 'Age group', 'Hours per week', ['16–24', '25–44', '45–64', '65+'],
+          [['Social media', [14, 9, 5, 2]], ['Television', [6, 8, 11, 18]], ['Sport and exercise', [5, 4, 3, 3]]])] },
+      { label: 'Travel to work, 2005 and 2025', about: 'how people in one city travelled to work in 2005 and 2025',
+        charts: [C('bar', 'How people travelled to work in a city, 2005 and 2025', '%', 'Main way of travelling', 'Percentage of workers', ['Car', 'Bus', 'Train', 'Bicycle', 'Walking'],
+          [['2005', [58, 17, 12, 3, 10]], ['2025', [41, 15, 22, 9, 13]]])] },
+      { label: 'Recycling rates by material', about: 'the percentage of four materials that were recycled in three countries',
+        charts: [C('bar', 'Percentage of waste recycled, by material, in three countries', '%', 'Material', 'Percentage recycled', ['Paper', 'Glass', 'Plastic', 'Metal'],
+          [['Country A', [78, 64, 18, 55]], ['Country B', [61, 80, 32, 71]], ['Country C', [45, 38, 9, 40]]])] }
+    ],
+    pie: [
+      { label: 'Household spending, 1990 and 2020', about: 'how the average household in one city spent its money in 1990 and 2020',
+        charts: [C('pie', 'Household spending in a city, 1990 and 2020', '%', '', '', ['Housing', 'Food', 'Transport', 'Entertainment', 'Other'],
+          [['1990', [24, 31, 15, 10, 20]], ['2020', [38, 19, 16, 12, 15]]])] },
+      { label: 'Where three age groups get the news', about: 'the main ways that people in three age groups got their news',
+        charts: [C('pie', 'Main source of news, by age group', '%', '', '', ['Social media', 'News websites and apps', 'Television', 'Radio', 'Newspapers'],
+          [['18–34', [42, 30, 14, 6, 8]], ['35–54', [22, 33, 28, 8, 9]], ['55 and over', [6, 18, 46, 12, 18]]])] }
+    ],
+    table: [
+      { label: 'International students at five universities', about: 'the number of international students at five universities in 2015, 2020 and 2025',
+        charts: [C('table', 'International students enrolled at five universities (thousands)', 'thousand', '', 'University', ['2015', '2020', '2025'],
+          [['Harbour University', [12.4, 15.8, 21.3]], ['Eastfield University', [8.1, 7.6, 11.9]], ['Ridge Institute', [3.2, 5.9, 9.4]], ['Northgate University', [10.7, 9.8, 8.5]], ['Coastal University', [4.6, 6.1, 6.3]]])] },
+      { label: 'Weekly food spending by household', about: 'how much four types of household spent on food each week',
+        charts: [C('table', 'Average weekly spending on food, by type of household ($)', '$', '', 'Type of household', ['Groceries', 'Eating out', 'Takeaway', 'Coffee'],
+          [['Single person', [95, 60, 35, 18]], ['Couple', [150, 95, 40, 25]], ['Family with children', [260, 80, 70, 20]], ['Retired couple', [140, 45, 15, 12]]])] }
+    ],
+    process: [
+      { label: 'How coffee is produced', about: '', proc: { title: 'How coffee is produced', layout: 'linear', steps: [
+        { label: 'Coffee cherries are picked', note: 'by hand or by machine' }, { label: 'Cherries are washed and sorted', note: '' },
+        { label: 'Beans are removed from the fruit', note: '' }, { label: 'Beans are dried in the sun', note: '1–2 weeks' },
+        { label: 'Beans are roasted', note: 'at about 200°C' }, { label: 'Beans are cooled and ground', note: '' },
+        { label: 'Coffee is packed and sent to shops', note: '' }] } },
+      { label: 'The life cycle of a frog', about: '', proc: { title: 'The life cycle of a frog', layout: 'cycle', steps: [
+        { label: 'Eggs are laid in water', note: 'up to 4,000 eggs' }, { label: 'Tadpoles hatch', note: 'after about 10 days' },
+        { label: 'Back legs grow', note: '6–9 weeks' }, { label: 'Front legs appear and the tail shrinks', note: 'about 12 weeks' },
+        { label: 'Young frog leaves the water', note: '' }, { label: 'Adult frog returns to water to breed', note: '2–3 years' }] } },
+      { label: 'How plastic bottles are recycled', about: '', proc: { title: 'How plastic bottles are recycled', layout: 'linear', steps: [
+        { label: 'Bottles are collected from homes', note: '' }, { label: 'Bottles are sorted by type and colour', note: 'at a recycling centre' },
+        { label: 'Bottles are crushed into blocks', note: '' }, { label: 'Blocks are washed and cut into flakes', note: '' },
+        { label: 'Flakes are melted and made into pellets', note: '' }, { label: 'Pellets are made into new products', note: 'e.g. clothes, bottles' }] } }
+    ],
+    combo: [
+      { label: 'Bar chart and pie chart: a national park', about: 'the number of visitors to a national park between 2021 and 2025, and what visitors did there in 2025',
+        charts: [C('bar', 'Visitors to a national park, 2021–2025 (thousands)', 'thousand', 'Year', 'Visitors (thousands)', ['2021', '2022', '2023', '2024', '2025'], [['Domestic', [120, 150, 165, 170, 180]], ['International', [20, 45, 80, 95, 110]]]),
+          C('pie', 'Main activity of visitors, 2025', '%', '', '', ['Hiking', 'Camping', 'Wildlife tours', 'Swimming', 'Other'], [['2025', [38, 22, 18, 12, 10]]])] },
+      { label: 'Line graph and table: house prices and income', about: 'average house prices in two cities between 2010 and 2025, and average incomes in the same cities',
+        charts: [C('line', 'Average house prices in two cities, 2010–2025 ($ thousands)', '$ thousand', 'Year', 'Price ($ thousands)', ['2010', '2015', '2020', '2025'], [['Riverton', [420, 510, 640, 780]], ['Lakeside', [380, 400, 470, 520]]]),
+          C('table', 'Average yearly income ($ thousands)', '$ thousand', '', 'City', ['2010', '2025'], [['Riverton', [62, 84]], ['Lakeside', [55, 71]]])] },
+      { label: 'Pie chart and table: energy at home', about: 'how energy is used in an average home and the average yearly energy bill for three types of home',
+        charts: [C('pie', 'How energy is used in an average home', '%', '', '', ['Heating and cooling', 'Hot water', 'Appliances', 'Lighting', 'Cooking'], [['Energy use', [42, 30, 14, 8, 6]]]),
+          C('table', 'Average yearly energy bill, by type of home ($)', '$', '', 'Type of home', ['2015', '2025'], [['Apartment', [1100, 1450]], ['Small house', [1600, 2050]], ['Large house', [2400, 3100]]])] }
+    ]
+  };
+  const blankChart = type => C(type, '', type === 'pie' ? '%' : '', '', '', type === 'line' ? ['2000', '2010', '2020'] : type === 'pie' ? ['Slice 1', 'Slice 2', 'Slice 3'] : ['Column 1', 'Column 2', 'Column 3'],
+    [[type === 'pie' ? 'Pie 1' : 'Row 1', [null, null, null]], [type === 'pie' ? 'Pie 2' : 'Row 2', [null, null, null]]], '');
+  function makeTask(kind, sample) {
+    const t = { kind, about: '', charts: [], proc: { title: '', layout: 'linear', steps: [] }, task: '', taskEdited: false, model: '', minWords: 150, mins: 20 };
+    if (sample) { const s = clone(sample); t.about = s.about || ''; if (s.charts) t.charts = s.charts; if (s.proc) t.proc = s.proc; t.from = s.label; }
+    else if (kind === 'process') t.proc = { title: '', layout: 'linear', steps: [{ label: '', note: '' }, { label: '', note: '' }, { label: '', note: '' }, { label: '', note: '' }] };
+    else if (kind === 'combo') t.charts = [blankChart('bar'), blankChart('pie')];
+    else t.charts = [blankChart(kind)];
+    if (kind === 'combo' && t.charts.length < 2) t.charts.push(blankChart('pie'));
+    t.task = standardTask(t);
+    return t;
+  }
+
+  // ---------- state ----------
+  const DEFAULTS = () => ({ kind: 'line', work: {}, prev: {}, bw: false, labels: false, langOff: [], print: { lines: true, lang: true, teacher: false } });
+  let state = DEFAULTS();
+  const cur = () => { if (!state.work[state.kind]) state.work[state.kind] = makeTask(state.kind, SAMPLES[state.kind][0]); return state.work[state.kind]; };
+  let saveT;
+  function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(state)); $('saved').textContent = 'Saved in this browser'; } catch (e) { $('saved').textContent = 'Could not save in this browser'; } }, 400); }
+
+  // ---------- task wording ----------
+  function chartName(c) { return c.type === 'pie' && c.series.length > 1 ? 'pie charts' : CNAME[c.type]; }
+  function diagName(t) {
+    if (t.kind === 'process') return { n: 'diagram', pl: false };
+    if (t.kind === 'combo') { const a = chartName(t.charts[0]), b = chartName(t.charts[1] || t.charts[0]); return { n: a === b ? 'two ' + (/s$/.test(a) ? a : a + 's') : a + ' and ' + b, pl: true }; }
+    const n = chartName(t.charts[0]); return { n, pl: /s$/.test(n) };
+  }
+  function standardTask(t) {
+    const d = diagName(t), about = lcFirst(t.about);
+    let s;
+    if (about) s = 'The ' + d.n + ' below ' + (d.pl ? 'show ' : 'shows ') + about + '.';
+    else if (t.kind === 'process') s = 'The diagram below shows ' + (lcFirst(t.proc.title) || 'the stages in a process') + '.';
+    else s = 'The ' + d.n + ' below ' + (d.pl ? 'give' : 'gives') + ' information about ' + (lcFirst((t.charts[0] || {}).title) || 'a topic') + '.';
+    return s + '\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.';
+  }
+  function refreshTask(t) { if (!t.taskEdited) t.task = standardTask(t); }
+
+  // ---------- drawing the diagrams ----------
+  let UID = 0;
+  const INK = '#0f172a', MUT = '#475569', GRIDC = '#e2e8f0', AXIS = '#94a3b8';
+  const PAL = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#7c5cd6', '#8a6d3b'];
+  const FONT = 'font-family="\'Source Sans 3\', Arial, sans-serif"';
+  function styleOf(n, bw, id) {
+    if (!bw) return { defs: '', fill: PAL, line: PAL, dash: PAL.map(() => ''), shape: PAL.map(() => 'circle'), edge: '' };
+    const p = (k, body) => '<pattern id="' + id + k + '" width="7" height="7" patternUnits="userSpaceOnUse"' + body + '</pattern>';
+    const defs = p('h45', ' patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#1f2937" stroke-width="2.4"/>')
+      + p('dot', '><rect width="7" height="7" fill="#fff"/><circle cx="3.5" cy="3.5" r="1.5" fill="#1f2937"/>')
+      + p('h135', ' patternTransform="rotate(-45)"><rect width="7" height="7" fill="#d4d4d4"/><line x1="0" y1="0" x2="0" y2="7" stroke="#1f2937" stroke-width="1.6"/>')
+      + p('x', ' patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><path d="M0 3.5H7M3.5 0V7" stroke="#1f2937" stroke-width="1.1"/>')
+      + p('v', '><rect width="7" height="7" fill="#fff"/><line x1="3.5" y1="0" x2="3.5" y2="7" stroke="#1f2937" stroke-width="2"/>');
+    const u = k => 'url(#' + id + k + ')';
+    return { defs, fill: ['#1f2937', u('h45'), '#a3a3a3', u('dot'), u('h135'), u('x'), '#ffffff', u('v')],
+      line: ['#111827', '#111827', '#4b5563', '#111827', '#4b5563', '#111827', '#111827', '#4b5563'],
+      dash: ['', '8 5', '2 4', '12 4 2 4', '4 3', '10 6', '1 3', '6 2'],
+      shape: ['circle', 'square', 'triangle', 'diamond', 'circleO', 'squareO', 'triangle', 'diamond'], edge: ' stroke="#1f2937" stroke-width="1"' };
+  }
+  function marker(shape, x, y, col, r) {
+    r = r || 4.5; const f = /O$/.test(shape) ? '#fff' : col, ring = /O$/.test(shape) ? ' stroke="' + col + '" stroke-width="2"' : ' stroke="#fff" stroke-width="2"';
+    if (/^square/.test(shape)) return '<rect x="' + (x - r) + '" y="' + (y - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" fill="' + f + '"' + ring + '/>';
+    if (shape === 'triangle') return '<path d="M' + x + ' ' + (y - r - 1) + 'L' + (x + r + 1) + ' ' + (y + r) + 'L' + (x - r - 1) + ' ' + (y + r) + 'Z" fill="' + f + '"' + ring + '/>';
+    if (shape === 'diamond') return '<path d="M' + x + ' ' + (y - r - 1) + 'L' + (x + r + 1) + ' ' + y + 'L' + x + ' ' + (y + r + 1) + 'L' + (x - r - 1) + ' ' + y + 'Z" fill="' + f + '"' + ring + '/>';
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + ring + '/>';
+  }
+  function titleSVG(title, W, y) { let s = ''; const lines = wrap(title, 74); lines.forEach(l => { y += 21; s += '<text x="' + W / 2 + '" y="' + y + '" text-anchor="middle" font-size="17" font-weight="700" fill="' + INK + '">' + esc(l) + '</text>'; }); return { svg: s, y: y + (lines.length ? 12 : 0) }; }
+  function legendSVG(names, y, W, kind, sty) {
+    const items = names.map((n, i) => ({ n, i, w: 26 + tw(n, 13.5) + 20 })); const rows = [[]]; let rw = 0;
+    items.forEach(it => { if (rw + it.w > W - 30 && rows[rows.length - 1].length) { rows.push([]); rw = 0; } rows[rows.length - 1].push(it); rw += it.w; });
+    let s = '';
+    rows.forEach((r, ri) => {
+      const total = r.reduce((a, b) => a + b.w, 0); let x = (W - total) / 2; const cy = y + 12 + ri * 22;
+      r.forEach(it => {
+        if (kind === 'line') s += '<line x1="' + x + '" y1="' + cy + '" x2="' + (x + 22) + '" y2="' + cy + '" stroke="' + sty.line[it.i] + '" stroke-width="2.5"' + (sty.dash[it.i] ? ' stroke-dasharray="' + sty.dash[it.i] + '"' : '') + '/>' + marker(sty.shape[it.i], x + 11, cy, sty.line[it.i], 3.8);
+        else s += '<rect x="' + (x + 5) + '" y="' + (cy - 7) + '" width="14" height="14" rx="3" fill="' + sty.fill[it.i] + '"' + sty.edge + '/>';
+        s += '<text x="' + (x + 28) + '" y="' + (cy + 4.5) + '" font-size="13.5" fill="' + INK + '">' + esc(it.n) + '</text>'; x += it.w;
+      });
+    });
+    return { svg: s, h: rows.length * 22 + 4 };
+  }
+  function niceStep(range, n) { const raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+  function scaleOf(vals) { let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals); if (hi === lo) hi = lo + 1; const st = niceStep(hi - lo, 5); return { lo: Math.floor(lo / st + 1e-9) * st, hi: Math.ceil(hi / st - 1e-9) * st, st }; }
+  const tickLbl = (v, u) => u === '%' ? num(v) + '%' : num(v);
+  function srcLine(c, W, y) { return c.source ? '<text x="' + (W - 10) + '" y="' + y + '" text-anchor="end" font-size="11.5" font-style="italic" fill="' + MUT + '">Source: ' + esc(c.source) + '</text>' : ''; }
+  const svgOpen = (W, H, label) => '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + '" ' + FONT + ' xmlns="http://www.w3.org/2000/svg">';
+
+  function axisChart(c, o) {
+    const W = 760, id = 'g' + (++UID), cats = c.cats, n = Math.max(1, cats.length), S = c.series.slice(0, 6);
+    const sty = styleOf(S.length, o.bw, id); let body = '';
+    const t = titleSVG(c.title, W, 4); body += t.svg; let y = t.y;
+    if (S.length > 1) { const lg = legendSVG(S.map(s => s.name || '…'), y, W, c.type === 'line' ? 'line' : 'box', sty); body += lg.svg; y += lg.h + 6; }
+    const vals = S.flatMap(s => s.values.slice(0, n)).filter(isNum);
+    const sc = scaleOf(vals.length ? vals : [0, 10]);
+    const ticks = []; for (let v = sc.lo; v <= sc.hi + sc.st / 2; v += sc.st) ticks.push(+v.toFixed(6));
+    const tickW = Math.max(...ticks.map(v => tw(tickLbl(v, c.unit), 12.5)));
+    const L = (c.yLabel ? 30 : 8) + tickW + 10;
+    const direct = c.type === 'line' && S.length > 1 && S.length <= 4;
+    const R = direct ? Math.min(180, Math.max(...S.map(s => tw(s.name || '…', 13))) + 34) : 26;
+    const pw = W - L - R, ph = 270, top = y + 8;
+    const band = pw / n, skip = c.type === 'line' && n > 12 ? 2 : 1;
+    const xl = cats.map(k => wrap(k, Math.max(4, Math.floor(band * skip / 7.2))).slice(0, 3));
+    const xlH = Math.max(1, ...xl.map(a => a.length)) * 15;
+    const H = top + ph + 12 + xlH + (c.xLabel ? 28 : 8) + (c.source ? 18 : 0);
+    const Y = v => top + ph - (v - sc.lo) / (sc.hi - sc.lo) * ph;
+    const X = i => c.type === 'line' ? (n === 1 ? L + pw / 2 : L + 16 + i * (pw - 32) / (n - 1)) : L + band * (i + .5);
+    ticks.forEach(v => { const yy = Y(v).toFixed(1); body += '<line x1="' + L + '" y1="' + yy + '" x2="' + (L + pw) + '" y2="' + yy + '" stroke="' + (v === 0 ? AXIS : GRIDC) + '" stroke-width="1"/><text x="' + (L - 8) + '" y="' + (+yy + 4.5) + '" text-anchor="end" font-size="12.5" fill="' + MUT + '">' + esc(tickLbl(v, c.unit)) + '</text>'; });
+    body += '<line x1="' + L + '" y1="' + top + '" x2="' + L + '" y2="' + (top + ph) + '" stroke="' + AXIS + '"/>';
+    if (c.yLabel) body += '<text transform="translate(16 ' + (top + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="13" fill="' + MUT + '">' + esc(c.yLabel) + '</text>';
+    xl.forEach((lines, i) => { if (i % skip) return; lines.forEach((l, j) => { body += '<text x="' + X(i).toFixed(1) + '" y="' + (top + ph + 18 + j * 15) + '" text-anchor="middle" font-size="12.5" fill="' + MUT + '">' + esc(l) + '</text>'; }); });
+    if (c.xLabel) body += '<text x="' + (L + pw / 2) + '" y="' + (top + ph + 12 + xlH + 20) + '" text-anchor="middle" font-size="13" fill="' + MUT + '">' + esc(c.xLabel) + '</text>';
+    const tip = (s, i, v) => '<title>' + esc((s.name ? s.name + ', ' : '') + cats[i] + ': ' + fmtV(v, c.unit)) + '</title>';
+    if (c.type === 'line') {
+      S.forEach((s, si) => {
+        let d = '', pen = false;
+        s.values.slice(0, n).forEach((v, i) => { if (isNum(v)) { d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; } else pen = false; });
+        body += '<path d="' + d + '" fill="none" stroke="' + sty.line[si] + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"' + (sty.dash[si] ? ' stroke-dasharray="' + sty.dash[si] + '"' : '') + '/>';
+      });
+      S.forEach((s, si) => s.values.slice(0, n).forEach((v, i) => {
+        if (!isNum(v)) return;
+        body += '<g>' + (n <= 16 ? marker(sty.shape[si], +X(i).toFixed(1), +Y(v).toFixed(1), sty.line[si]) : '') + '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="10" fill="transparent"/>' + tip(s, i, v) + '</g>';
+        if (o.labels) body += '<text x="' + X(i).toFixed(1) + '" y="' + (Y(v) - 10).toFixed(1) + '" text-anchor="middle" font-size="11.5" fill="' + INK + '" stroke="#fff" stroke-width="3" paint-order="stroke">' + esc(num(v)) + '</text>';
+      }));
+      if (direct) {
+        const ends = S.map((s, si) => { let k = -1; s.values.slice(0, n).forEach((v, i) => { if (isNum(v)) k = i; }); return k < 0 ? null : { si, y: Y(s.values[k]), name: s.name || '…' }; }).filter(Boolean).sort((a, b) => a.y - b.y);
+        for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 16) ends[k].y = ends[k - 1].y + 16;
+        const over = ends.length ? ends[ends.length - 1].y - (top + ph) : 0; if (over > 0) ends.forEach(e => { e.y -= over; });
+        ends.forEach(e => { body += '<text x="' + (L + pw + 10) + '" y="' + (e.y + 4.5).toFixed(1) + '" font-size="13" font-weight="700" fill="' + INK + '">' + esc(e.name) + '</text>'; });
+      }
+    } else {
+      const m = S.length || 1, gw = band * .76, bwid = Math.max(2, (gw - 2 * (m - 1)) / m), base = Y(0);
+      S.forEach((s, si) => s.values.slice(0, n).forEach((v, i) => {
+        if (!isNum(v)) return;
+        const x = X(i) - gw / 2 + si * (bwid + 2), y1 = Y(v), r = Math.min(4, bwid / 2, Math.abs(base - y1));
+        const d = y1 <= base
+          ? 'M' + x + ' ' + base + 'V' + (y1 + r) + 'Q' + x + ' ' + y1 + ' ' + (x + r) + ' ' + y1 + 'H' + (x + bwid - r) + 'Q' + (x + bwid) + ' ' + y1 + ' ' + (x + bwid) + ' ' + (y1 + r) + 'V' + base + 'Z'
+          : 'M' + x + ' ' + base + 'V' + (y1 - r) + 'Q' + x + ' ' + y1 + ' ' + (x + r) + ' ' + y1 + 'H' + (x + bwid - r) + 'Q' + (x + bwid) + ' ' + y1 + ' ' + (x + bwid) + ' ' + (y1 - r) + 'V' + base + 'Z';
+        body += '<path d="' + d.replace(/(\d\.\d)\d+/g, '$1') + '" fill="' + sty.fill[si] + '"' + sty.edge + '>' + tip(s, i, v) + '</path>';
+        if (o.labels) body += '<text x="' + (x + bwid / 2).toFixed(1) + '" y="' + (y1 <= base ? y1 - 5 : y1 + 14).toFixed(1) + '" text-anchor="middle" font-size="' + (bwid < 22 ? 10 : 11.5) + '" fill="' + INK + '">' + esc(num(v)) + '</text>';
+      }));
+    }
+    body += '<line x1="' + L + '" y1="' + Y(0).toFixed(1) + '" x2="' + (L + pw) + '" y2="' + Y(0).toFixed(1) + '" stroke="' + AXIS + '" stroke-width="1.2"/>';
+    body += srcLine(c, W, H - 6);
+    return svgOpen(W, H, c.title || CNAME[c.type]) + (sty.defs ? '<defs>' + sty.defs + '</defs>' : '') + body + '</svg>';
+  }
+
+  function pieChart(c, o) {
+    const W = 760, id = 'p' + (++UID), cats = c.cats.slice(0, 8), S = c.series.slice(0, 4), k = Math.max(1, S.length);
+    const sty = styleOf(cats.length, o.bw, id); let body = '';
+    const t = titleSVG(c.title, W, 4); body += t.svg; let y = t.y;
+    const lg = legendSVG(cats.map(x => x || '…'), y, W, 'box', sty); body += lg.svg; y += lg.h + 4;
+    const cols = k === 4 ? 2 : k, rows = Math.ceil(k / cols), cw = W / cols, r = Math.min(k === 1 ? 135 : 118, cw / 2 - 30), rowH = 34 + 2 * r + 18;
+    S.forEach((s, pi) => {
+      const col = pi % cols, row = Math.floor(pi / cols), cx = cw * (col + .5), ny = y + row * rowH + 20, cy = ny + 14 + r;
+      if (k > 1 || s.name) body += '<text x="' + cx + '" y="' + ny + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">' + esc(s.name) + '</text>';
+      const vals = cats.map((_, i) => s.values[i]), total = vals.reduce((a, v) => a + (isNum(v) && v > 0 ? v : 0), 0);
+      if (!total) { body += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + AXIS + '" stroke-dasharray="6 5"/><text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="13" fill="' + MUT + '">Add figures</text>'; return; }
+      let a0 = -Math.PI / 2; const labels = [];
+      vals.forEach((v, i) => {
+        if (!isNum(v) || v <= 0) return;
+        const share = v / total, a1 = a0 + share * 2 * Math.PI, tipT = '<title>' + esc((s.name ? s.name + ', ' : '') + cats[i] + ': ' + (c.unit === '%' ? fmtV(v, '%') : fmtV(v, c.unit) + ' (' + Math.round(share * 100) + '%)')) + '</title>';
+        if (share >= .9999) body += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + sty.fill[i] + '" stroke="#fff" stroke-width="2">' + tipT + '</circle>';
+        else {
+          const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+          body += '<path d="M' + cx + ' ' + cy + 'L' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'A' + r + ' ' + r + ' 0 ' + (share > .5 ? 1 : 0) + ' 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'Z" fill="' + sty.fill[i] + '" stroke="#fff" stroke-width="2" stroke-linejoin="round">' + tipT + '</path>';
+        }
+        if (share >= .045) { const am = (a0 + a1) / 2, rr = share > .6 ? r * .3 : r * .64; labels.push('<text x="' + (cx + rr * Math.cos(am)).toFixed(1) + '" y="' + (cy + rr * Math.sin(am) + 5).toFixed(1) + '" text-anchor="middle" font-size="' + (r < 100 ? 12.5 : 14) + '" font-weight="700" fill="' + INK + '" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">' + esc(c.unit === '%' ? fmtV(v, '%') : Math.round(share * 100) + '%') + '</text>'); }
+        a0 = a1;
+      });
+      if (o.bw) body = body.replace(/stroke="#fff" stroke-width="2"( stroke-linejoin="round")?>(<title>)/g, 'stroke="#1f2937" stroke-width="1.2">$2');
+      body += labels.join('');
+    });
+    const H = y + rows * rowH + (c.source ? 20 : 4);
+    body += srcLine(c, W, H - 6);
+    return svgOpen(W, H, c.title || 'pie chart') + (sty.defs ? '<defs>' + sty.defs + '</defs>' : '') + body + '</svg>';
+  }
+
+  function tableHTML(c, o) {
+    const cats = c.cats, unit = str(c.unit);
+    const showUnit = unit && !(new RegExp(unit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')).test(c.title || '');
+    return '<figure class="chart ctable-wrap">' + (c.title ? '<figcaption class="ct-title">' + esc(c.title) + '</figcaption>' : '') +
+      '<div class="ct-scroll"><table class="ctable' + (o.bw ? ' bw' : '') + '"><thead><tr><th>' + esc(c.yLabel || '') + '</th>' + cats.map(k => '<th>' + esc(k) + '</th>').join('') + '</tr></thead><tbody>' +
+      c.series.map(s => '<tr><th>' + esc(s.name) + '</th>' + cats.map((_, i) => '<td>' + (isNum(s.values[i]) ? esc(unit === '%' ? num(s.values[i]) + '%' : num(s.values[i])) : '–') + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table></div>' + (showUnit && unit !== '%' ? '<p class="ct-unit">Figures in ' + esc(unit.replace(/^\((.*)\)$/, '$1')) + '</p>' : '') + (c.source ? '<p class="ct-src">Source: ' + esc(c.source) + '</p>' : '') + '</figure>';
+  }
+
+  function procSVG(p, o) {
+    const steps = (p.steps || []).filter(s => str(s.label)); const n = steps.length;
+    if (!n) return '<p class="empty">Add the stages of the process.</p>';
+    const id = 'r' + (++UID), dark = o.bw ? '#1f2937' : '#0e2861', fill = o.bw ? '#fff' : '#e7ebf5';
+    const bw = 168, LL = steps.map(s => wrap(s.label, 19).slice(0, 4)), NL = steps.map(s => wrap(s.note || '', 25).slice(0, 3));
+    const maxL = Math.max(...LL.map(a => a.length)), maxN = Math.max(0, ...NL.map(a => a.length));
+    const bh = 24 + maxL * 17 + (maxN ? 6 + maxN * 15 : 0) + 10;
+    const cycle = p.layout === 'cycle' && n >= 3;
+    let W, H, boxes = [], arrows = '', top;
+    const arrowDef = '<marker id="' + id + 'a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + dark + '"/></marker>';
+    const line = (d) => '<path d="' + d + '" fill="none" stroke="' + dark + '" stroke-width="2.4" marker-end="url(#' + id + 'a)"/>';
+    if (cycle) {
+      const R = Math.max(190, (bw + 110) / (2 * Math.sin(Math.PI / n)), (bh + 90) / (2 * Math.sin(Math.PI / n)));
+      W = Math.max(560, 2 * R + bw + 50);
+      const t = titleSVG(p.title, W, 4); top = t.y;
+      const cx = W / 2, cy = top + R + bh / 2 + 6; H = cy + R + bh / 2 + 16;
+      const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+      boxes = steps.map((s, i) => ({ x: cx + R * Math.cos(ang(i)) - bw / 2, y: cy + R * Math.sin(ang(i)) - bh / 2 }));
+      const half = th => ((bw / 2) * Math.abs(Math.sin(th)) + (bh / 2) * Math.abs(Math.cos(th)) + 12) / R;
+      for (let i = 0; i < n; i++) {
+        const a = ang(i) + half(ang(i)), b = ang(i + 1) - half(ang(i + 1));
+        if (b - a < .05) continue;
+        arrows += line('M' + (cx + R * Math.cos(a)).toFixed(1) + ' ' + (cy + R * Math.sin(a)).toFixed(1) + 'A' + R.toFixed(1) + ' ' + R.toFixed(1) + ' 0 0 1 ' + (cx + R * Math.cos(b)).toFixed(1) + ' ' + (cy + R * Math.sin(b)).toFixed(1));
+      }
+      var head = t.svg;
+    } else {
+      const cols = n <= 4 ? n : n <= 6 ? 3 : 4, rows = Math.ceil(n / cols), gx = 50, gy = 46;
+      const gridW = cols * bw + (cols - 1) * gx; W = Math.max(600, gridW + 40);
+      const t = titleSVG(p.title, W, 4); top = t.y + 8; var head = t.svg;
+      const x0 = (W - gridW) / 2;
+      boxes = steps.map((s, i) => { const r = Math.floor(i / cols), j = i % cols, col = r % 2 ? cols - 1 - j : j; return { x: x0 + col * (bw + gx), y: top + r * (bh + gy), r }; });
+      H = top + rows * (bh + gy) - gy + 16;
+      for (let i = 0; i < n - 1; i++) {
+        const a = boxes[i], b = boxes[i + 1];
+        if (a.r === b.r) { const dir = b.x > a.x ? 1 : -1, yy = a.y + bh / 2; arrows += line('M' + (dir > 0 ? a.x + bw + 4 : a.x - 4) + ' ' + yy + 'H' + (dir > 0 ? b.x - 5 : b.x + bw + 5)); }
+        else { const xx = a.x + bw / 2; arrows += line('M' + xx + ' ' + (a.y + bh + 4) + 'V' + (b.y - 5)); }
+      }
+    }
+    let body = head + arrows;
+    boxes.forEach((b, i) => {
+      body += '<g><rect x="' + b.x.toFixed(1) + '" y="' + b.y.toFixed(1) + '" width="' + bw + '" height="' + bh + '" rx="10" fill="' + fill + '" stroke="' + dark + '" stroke-width="1.6"/>';
+      body += '<circle cx="' + (b.x + 4).toFixed(1) + '" cy="' + (b.y + 4).toFixed(1) + '" r="12" fill="' + dark + '"/><text x="' + (b.x + 4).toFixed(1) + '" y="' + (b.y + 8.5).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">' + (i + 1) + '</text>';
+      const lh = LL[i].length * 17 + (NL[i].length ? 6 + NL[i].length * 15 : 0); let ty = b.y + (bh - lh) / 2 + 13;
+      LL[i].forEach(l => { body += '<text x="' + (b.x + bw / 2).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="600" fill="' + INK + '">' + esc(l) + '</text>'; ty += 17; });
+      if (NL[i].length) { ty += 4; NL[i].forEach(l => { body += '<text x="' + (b.x + bw / 2).toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" font-size="12.5" font-style="italic" fill="' + MUT + '">' + esc(l) + '</text>'; ty += 15; }); }
+      body += '<title>' + esc((i + 1) + '. ' + steps[i].label + (steps[i].note ? ' (' + steps[i].note + ')' : '')) + '</title></g>';
+    });
+    return svgOpen(W, H, p.title || 'process diagram') + '<defs>' + arrowDef + '</defs>' + body + '</svg>';
+  }
+
+  function renderChart(c, o) {
+    if (!c) return '';
+    if (c.type === 'table') return tableHTML(c, o);
+    return '<figure class="chart">' + (c.type === 'pie' ? pieChart(c, o) : axisChart(c, o)) + '</figure>';
+  }
+  function renderTask(t, o) {
+    o = o || {};
+    if (t.kind === 'process') return '<figure class="chart">' + procSVG(t.proc, o) + '</figure>';
+    if (t.kind === 'combo') return '<div class="combo">' + t.charts.slice(0, 2).map(c => renderChart(c, o)).join('') + '</div>';
+    return renderChart(t.charts[0], o);
+  }
+  const viewOpts = () => ({ bw: !!state.bw, labels: !!state.labels });
+
+  // ---------- key features and data checks ----------
+  function featChart(c) {
+    const out = [], u = c.unit, cats = c.cats;
+    const S = c.series.filter(s => s.values.slice(0, cats.length).some(isNum)); if (!S.length) return out;
+    const f = v => fmtV(v, u);
+    const all = S.flatMap(s => s.values.slice(0, cats.length).filter(isNum)); const range = (Math.max(...all) - Math.min(...all)) || 1;
+    const nm = s => s.name || 'This row';
+    if (c.type === 'pie') {
+      S.forEach(s => {
+        const p = cats.map((k, i) => [k, s.values[i]]).filter(x => isNum(x[1])).sort((a, b) => b[1] - a[1]); if (!p.length) return;
+        const total = p.reduce((a, x) => a + x[1], 0), sh = v => u === '%' ? f(v) : Math.round(v / total * 100) + '%';
+        out.push((S.length > 1 ? nm(s) + ': ' : '') + 'the largest share is ' + p[0][0] + ' (' + sh(p[0][1]) + ') and the smallest is ' + p[p.length - 1][0] + ' (' + sh(p[p.length - 1][1]) + ').');
+        if (p[0][1] / total > .5) out.push((S.length > 1 ? nm(s) + ': ' : '') + p[0][0] + ' is more than half of the total.');
+      });
+      if (S.length > 1) {
+        const a = S[0], b = S[S.length - 1];
+        const ch = cats.map((k, i) => ({ k, a: a.values[i], b: b.values[i] })).filter(x => isNum(x.a) && isNum(x.b)).map(x => Object.assign(x, { d: x.b - x.a })).sort((x, y) => y.d - x.d);
+        if (ch.length && ch[0].d > 0) out.push('From ' + nm(a) + ' to ' + nm(b) + ', ' + ch[0].k + ' grew the most (' + f(ch[0].a) + ' → ' + f(ch[0].b) + ').');
+        const lo = ch[ch.length - 1]; if (lo && lo.d < 0) out.push('The biggest fall was in ' + lo.k + ' (' + f(lo.a) + ' → ' + f(lo.b) + ').');
+      }
+      return out;
+    }
+    const timeLike = c.type === 'line' || cats.length > 1 && cats.every(x => /^\s*\d{4}\s*$/.test(x));
+    if (timeLike && cats.length > 1) {
+      const info = S.map(s => {
+        const pts = s.values.slice(0, cats.length).map((v, i) => [i, v]).filter(p => isNum(p[1])); if (pts.length < 2) return null;
+        const a = pts[0], b = pts[pts.length - 1], ch = b[1] - a[1];
+        let mx = a, mn = a; pts.forEach(p => { if (p[1] > mx[1]) mx = p; if (p[1] < mn[1]) mn = p; });
+        let turns = 0; for (let k = 2; k < pts.length; k++) if ((pts[k][1] - pts[k - 1][1]) * (pts[k - 1][1] - pts[k - 2][1]) < 0) turns++;
+        let verb = Math.abs(ch) < range * .06 ? 'stayed fairly stable' : ch > 0 ? (ch > range * .5 ? 'rose sharply' : 'rose') : (-ch > range * .5 ? 'fell sharply' : 'fell');
+        if (turns >= 2 && Math.abs(ch) >= range * .06) verb = 'fluctuated but ' + verb.replace('rose', 'rose overall').replace('fell', 'fell overall');
+        else if (turns >= 2) verb = 'fluctuated';
+        let sent = nm(s) + ' ' + verb + ' from ' + f(a[1]) + ' in ' + cats[a[0]] + ' to ' + f(b[1]) + ' in ' + cats[b[0]];
+        if (Math.abs(ch) >= range * .06) sent += u === '%' ? ' (' + (ch > 0 ? '+' : '−') + num(Math.abs(ch)) + ' percentage points)' : a[1] > 0 ? ' (' + (ch > 0 ? '+' : '−') + Math.round(Math.abs(ch) / a[1] * 100) + '%)' : '';
+        const peak = mx !== a && mx !== b && mx[1] - Math.max(a[1], b[1]) > range * .08, dip = mn !== a && mn !== b && Math.min(a[1], b[1]) - mn[1] > range * .08;
+        if (verb === 'stayed fairly stable' && peak) sent = sent.replace(verb, 'rose and then fell back');
+        else if (verb === 'stayed fairly stable' && dip) sent = sent.replace(verb, 'fell and then recovered');
+        if (peak) sent += ', peaking at ' + f(mx[1]) + ' in ' + cats[mx[0]];
+        else if (dip) sent += ', with a low of ' + f(mn[1]) + ' in ' + cats[mn[0]];
+        return { s, ch, a, b, sent: sent + '.' };
+      }).filter(Boolean);
+      info.forEach(x => out.push(x.sent));
+      if (info.length > 1) {
+        const first = info.slice().sort((x, y) => y.a[1] - x.a[1])[0], last = info.slice().sort((x, y) => y.b[1] - x.b[1])[0];
+        out.unshift(first === last ? nm(first.s) + ' was the highest at the start and the end of the period.' : nm(first.s) + ' was the highest at the start, but ' + nm(last.s) + ' was the highest at the end.');
+        const up = info.slice().sort((x, y) => y.ch - x.ch)[0]; if (up.ch > 0 && info.length > 2) out.push('The biggest rise was in ' + nm(up.s) + '.');
+        let cross = 0;
+        for (let i = 0; i < S.length && cross < 3; i++) for (let j = i + 1; j < S.length && cross < 3; j++) for (let k = 0; k < cats.length - 1 && cross < 3; k++) {
+          const d1 = S[i].values[k] - S[j].values[k], d2 = S[i].values[k + 1] - S[j].values[k + 1];
+          if (isNum(d1) && isNum(d2) && d1 * d2 < 0) { const win = d2 > 0 ? S[i] : S[j], lose = d2 > 0 ? S[j] : S[i]; out.push(nm(win) + ' overtook ' + nm(lose) + ' between ' + cats[k] + ' and ' + cats[k + 1] + '.'); cross++; }
+        }
+      }
+    } else {
+      let hi = null, lo = null;
+      S.forEach(s => s.values.slice(0, cats.length).forEach((v, i) => { if (!isNum(v)) return; if (!hi || v > hi.v) hi = { s, i, v }; if (!lo || v < lo.v) lo = { s, i, v }; }));
+      const yearRows = S.length > 1 && S.every(s => /^\s*\d{4}\s*$/.test(s.name));
+      const where = x => yearRows ? cats[x.i] + ' in ' + nm(x.s) : (S.length > 1 ? nm(x.s) + ', ' : '') + cats[x.i];
+      if (hi) out.push('The highest figure is ' + where(hi) + ' (' + f(hi.v) + ') and the lowest is ' + where(lo) + ' (' + f(lo.v) + ').');
+      if (yearRows) {
+        const A = S[0], B = S[S.length - 1];
+        const ch = cats.map((k, i) => ({ k, a: A.values[i], b: B.values[i] })).filter(x => isNum(x.a) && isNum(x.b));
+        ch.forEach(x => { const d = x.b - x.a; out.push(x.k + (Math.abs(d) < range * .04 ? ' stayed about the same (' + f(x.a) + ' → ' + f(x.b) + ').' : (d > 0 ? ' rose' : ' fell') + ' from ' + f(x.a) + ' in ' + A.name + ' to ' + f(x.b) + ' in ' + B.name + '.')); });
+      } else if (S.length > 1) cats.slice(0, 6).forEach((k, i) => {
+        const r = S.map(s => [s, s.values[i]]).filter(x => isNum(x[1])).sort((a, b) => b[1] - a[1]); if (r.length < 2) return;
+        out.push(k + ': ' + nm(r[0][0]) + ' is highest (' + f(r[0][1]) + ')' + (r[0][1] >= 2 * r[r.length - 1][1] && r[r.length - 1][1] > 0 ? ', at least twice ' + nm(r[r.length - 1][0]) + ' (' + f(r[r.length - 1][1]) + ')' : '') + '.');
+      });
+      else { const s = S[0], p = cats.map((k, i) => [k, s.values[i]]).filter(x => isNum(x[1])).sort((a, b) => b[1] - a[1]); if (p.length > 2) out.push('In order: ' + p.map(x => x[0]).join(', ') + '.'); }
+    }
+    return out;
+  }
+  function featProc(p) {
+    const st = (p.steps || []).filter(s => str(s.label)); if (!st.length) return [];
+    const out = ['There are ' + st.length + ' stages, from “' + st[0].label + '” to “' + st[st.length - 1].label + '”.'];
+    out.push(p.layout === 'cycle' ? 'It is a cycle: after the last stage, the process begins again.' : 'It is a linear process with a clear beginning and end.');
+    const passive = st.filter(s => /\b(is|are|was|were|be|been)\s+\w+/i.test(s.label)).length;
+    out.push(passive >= st.length / 2 ? 'Most stages are man-made, so students should use the passive voice (is picked, are dried).' : 'This looks like a natural process, so the active voice fits (eggs hatch, the frog grows).');
+    if (st.length >= 5) { const k = Math.ceil(st.length / 2); out.push('Suggested paragraphs: stages 1–' + k + ' in one body paragraph, stages ' + (k + 1) + '–' + st.length + ' in the other.'); }
+    const notes = st.filter(s => str(s.note)); if (notes.length) out.push('Details to include: ' + notes.map(s => s.note).join('; ') + '.');
+    return out;
+  }
+  function features(t) {
+    if (t.kind === 'process') return featProc(t.proc);
+    if (t.kind === 'combo') return t.charts.slice(0, 2).flatMap((c, i) => featChart(c).map(s => 'The ' + chartName(c) + (t.charts[0].type === (t.charts[1] || {}).type ? ' ' + (i + 1) : '') + ': ' + s));
+    return featChart(t.charts[0]);
+  }
+  function checks(t) {
+    const out = [];
+    if (t.kind === 'process') {
+      const n = (t.proc.steps || []).filter(s => str(s.label)).length;
+      if (!str(t.proc.title)) out.push('Add a title, e.g. “How paper is made”.');
+      if (n < 4) out.push('A process diagram usually has at least 5 or 6 stages, so students have enough to describe.');
+      if (n > 12) out.push('More than 12 stages is a lot for 20 minutes. Try to combine some.');
+      return out;
+    }
+    t.charts.slice(0, t.kind === 'combo' ? 2 : 1).forEach((c, ci) => {
+      const pre = t.kind === 'combo' ? (ci ? 'Second chart: ' : 'First chart: ') : '';
+      if (!str(c.title)) out.push(pre + 'Add a title that says what, where and when.');
+      const empty = c.series.reduce((a, s) => a + c.cats.filter((_, i) => !isNum(s.values[i])).length, 0);
+      if (empty) out.push(pre + empty + (empty === 1 ? ' box has' : ' boxes have') + ' no figure yet.');
+      if (c.type === 'pie') c.series.forEach(s => { const sum = s.values.slice(0, c.cats.length).reduce((a, v) => a + (isNum(v) ? v : 0), 0); if (c.unit === '%' && sum && Math.abs(sum - 100) > .51) out.push(pre + (s.name || 'A pie chart') + ' adds up to ' + num(sum) + '%, not 100%.'); if (s.values.some(v => isNum(v) && v < 0)) out.push(pre + 'A pie chart can’t show a figure below zero.'); });
+      if (c.type === 'line' && c.series.length > 4) out.push(pre + 'More than 4 lines is hard to describe in 20 minutes.');
+      if (c.type !== 'table' && c.cats.length > 10 && c.type !== 'line') out.push(pre + 'Lots of groups: think about choosing the 6 or 7 most interesting.');
+    });
+    return out;
+  }
+
+  // ---------- useful language ----------
+  const LANG = [
+    { id: 'intro', for: 'all', name: 'First sentence: say it in your own words', items: ['shows → illustrates / compares / gives information about', 'the number of → the figure for / how many', 'the percentage of → the proportion of / the share of', 'from 2000 to 2025 → between 2000 and 2025 / over a 25-year period', 'how … is made → the stages in the production of …'] },
+    { id: 'overview', for: 'data', name: 'Overview: the big picture, no figures', items: ['Overall, it is clear that …', 'In general, … while …', 'The most striking feature is that …', '… was the most popular … throughout the period.', '… saw the greatest change.'] },
+    { id: 'overviewP', for: 'process', name: 'Overview of a process', items: ['Overall, there are [six] stages in the process, beginning with … and ending with …', 'Overall, the process is a cycle: it begins with … and returns to …', 'The process can be divided into two main parts: … and …'] },
+    { id: 'trends', for: 'data', name: 'Describing change', items: ['rise / increase / grow / climb (rose, increased, grew, climbed)', 'fall / decrease / decline / drop (fell, decreased, declined, dropped)', 'fluctuate, remain stable, level off, stay at …', 'peak at … / reach a high of … / hit a low of …', 'sharply, dramatically, significantly, steadily, gradually, slightly', 'a sharp rise in …, a gradual decline in …, a peak of …'] },
+    { id: 'compare', for: 'data', name: 'Comparing', items: ['… was higher / lower than …', '… was twice / three times as high as …', 'the largest / smallest proportion of …', 'By contrast, … / In comparison, …', '…, whereas … / …, while …', 'Similarly, … / … followed a similar pattern.'] },
+    { id: 'numbers', for: 'data', name: 'Numbers and approximation', items: ['just over / just under / nearly / almost', 'approximately / roughly / around / about', 'a quarter (25%), a third (33%), half (50%), three quarters (75%)', 'the majority of / a minority of / a small fraction of', 'doubled / tripled / halved'] },
+    { id: 'preps', for: 'data', name: 'Small words that matter', items: ['rose BY 10% (the difference)', 'rose TO 50% (the new figure)', 'rose FROM 40% TO 50%', 'a rise OF 10% / a rise IN sales', 'AT its peak / IN 2020 / OVER the period / BETWEEN 2000 AND 2020'] },
+    { id: 'combo', for: 'combo', name: 'Linking two charts', items: ['The bar chart shows …, while the pie chart illustrates …', 'Turning to the pie chart, …', 'As for the table, …', 'Taken together, the charts show that …', 'Write one overview that covers both charts.'] },
+    { id: 'seq', for: 'process', name: 'Sequencing', items: ['First, / To begin with, / At the first stage,', 'Next, / Then, / After that, / Following this,', 'Once …, … / After … has been …, …', 'At the same time, / Meanwhile,', 'Finally, / At the last stage, / In the final step,'] },
+    { id: 'passive', for: 'process', name: 'The passive voice', items: ['is / are + past participle: The grapes are picked.', 'is then / is later / is finally + past participle', 'Use the active voice for natural processes: The frog lays eggs.', 'in order to / so that (purpose)', 'which / where: The mixture is poured into moulds, where it is left to set.'] }
+  ];
+  const langFor = kind => LANG.filter(g => g.for === 'all' || (g.for === 'data' && DATA_KINDS.includes(kind)) || g.for === kind);
+  function langHTML(kind, off) { off = off || []; const gs = langFor(kind).filter(g => !off.includes(g.id)); return gs.length ? '<div class="lang">' + gs.map(g => '<section><h4>' + esc(g.name) + '</h4><ul>' + g.items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>').join('') + '</div>' : ''; }
+
+  // ---------- section tabs and examples ----------
+  function renderTabs() {
+    $('secTabs').innerHTML = KINDS.map(k => '<button type="button" role="tab" data-kind="' + k + '" aria-selected="' + (k === state.kind) + '" class="' + (k === state.kind ? 'on' : '') + '">' + KIND_ICON[k] + esc(KIND_LABEL[k]) + '</button>').join('');
+  }
+  function renderGallery() {
+    const t = cur(), list = SAMPLES[state.kind];
+    $('gallery').innerHTML = list.map((s, i) => '<button type="button" class="card' + (t.from === s.label ? ' sel' : '') + '" data-sample="' + i + '"><span class="thumb">' + renderTask(makeTask(state.kind, s), { bw: false }) + '</span><span>' + esc(s.label) + '</span></button>').join('') +
+      '<button type="button" class="card blank" data-sample="blank"><span class="thumb">＋</span><span>Start a blank ' + (state.kind === 'combo' ? 'combination' : state.kind === 'process' ? 'process or cycle' : CNAME[state.kind]) + '</span></button>';
+    $('undoLine').hidden = !state.prev[state.kind];
+  }
+  $('secTabs').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (!b) return; state.kind = b.dataset.kind; renderAll(); save(); });
+  $('gallery').addEventListener('click', e => {
+    const b = e.target.closest('[data-sample]'); if (!b) return;
+    state.prev[state.kind] = clone(cur());
+    const keep = cur(); const t = b.dataset.sample === 'blank' ? makeTask(state.kind) : makeTask(state.kind, SAMPLES[state.kind][+b.dataset.sample]);
+    t.minWords = keep.minWords; t.mins = keep.mins;
+    state.work[state.kind] = t; renderAll(); save();
+    toast(b.dataset.sample === 'blank' ? 'A blank diagram is ready. Type your own topic and figures.' : 'Example loaded. Change anything you like.');
+  });
+  $('btnUndo').addEventListener('click', () => { if (!state.prev[state.kind]) return; state.work[state.kind] = state.prev[state.kind]; delete state.prev[state.kind]; renderAll(); save(); toast('Your diagram is back'); });
+
+  // ---------- the editor ----------
+  const ROWW = { line: 'line', bar: 'bar colour', pie: 'pie chart', table: 'row' }, COLW = { line: 'point', bar: 'group', pie: 'slice', table: 'column' };
+  const CORNER = { line: 'Lines ↓ · Points along the bottom →', bar: 'Bar colours ↓ · Groups →', pie: 'Pie charts ↓ · Slices →', table: 'Rows ↓ · Columns →' };
+  const HINT = {
+    line: 'Each row is one line. The columns are the points along the bottom, usually years or months.',
+    bar: 'Each row is one colour of bar. The columns are the groups along the bottom.',
+    pie: 'Each row is one pie chart, for example one year. The columns are the slices. Each pie should add up to 100%.',
+    table: 'The rows and columns appear just as they do in the table.'
+  };
+  function chartEditor(c, ci, combo) {
+    const lim = LIM[c.type], sw = i => c.type === 'table' ? '' : '<span class="swatch" style="background:' + PAL[i] + '"></span>';
+    let h = '<div class="ced" data-ci="' + ci + '">';
+    if (combo) h += '<div class="ced-head"><h3>' + (ci ? 'Second' : 'First') + ' chart</h3><label class="f"><span>Type of chart</span><select data-f="type">' + CTYPES.map(k => '<option value="' + k + '"' + (k === c.type ? ' selected' : '') + '>' + esc(CNAME[k][0].toUpperCase() + CNAME[k].slice(1)) + '</option>').join('') + '</select></label></div>';
+    h += '<div class="two"><label class="f"><span>Title</span><input type="text" data-f="title" maxlength="140" value="' + esc(c.title) + '" placeholder="What, where and when, e.g. Cinema visits in Australia, 2000–2025"></label>' +
+      '<label class="f"><span>Unit <em>(%, $, °C, millions…)</em></span><input type="text" data-f="unit" maxlength="30" value="' + esc(c.unit) + '" placeholder="e.g. %"></label></div>';
+    if (c.type === 'line' || c.type === 'bar') h += '<div class="two"><label class="f"><span>Label along the bottom <em>(optional)</em></span><input type="text" data-f="xLabel" maxlength="60" value="' + esc(c.xLabel) + '" placeholder="e.g. Year"></label><label class="f"><span>Label up the side <em>(optional)</em></span><input type="text" data-f="yLabel" maxlength="60" value="' + esc(c.yLabel) + '" placeholder="e.g. Percentage of households"></label></div>';
+    if (c.type === 'table') h += '<label class="f"><span>Heading for the first column <em>(optional)</em></span><input type="text" data-f="yLabel" maxlength="60" value="' + esc(c.yLabel) + '" placeholder="e.g. Country"></label>';
+    h += '<label class="f"><span>Source <em>(shown under the diagram)</em></span><input type="text" data-f="source" maxlength="120" value="' + esc(c.source) + '" placeholder="e.g. Australian Bureau of Statistics, 2025"></label>';
+    h += '<p class="hint">' + HINT[c.type] + '</p>';
+    h += '<div class="gridwrap"><table class="grid"><thead><tr><th class="corner">' + CORNER[c.type] + '</th>' +
+      c.cats.map((k, i) => '<th><div class="cell"><input type="text" data-cat="' + i + '" value="' + esc(k) + '" aria-label="' + esc(COLW[c.type]) + ' ' + (i + 1) + ' name"><button type="button" class="x del" data-act="delcol" data-i="' + i + '" aria-label="Remove this ' + COLW[c.type] + '" title="Remove">✕</button></div></th>').join('') +
+      (c.type === 'pie' ? '<th class="corner">Total</th>' : '') + '</tr></thead><tbody>' +
+      c.series.map((s, r) => '<tr><th><div class="cell">' + sw(r) + '<input type="text" data-sname="' + r + '" value="' + esc(s.name) + '" aria-label="' + esc(ROWW[c.type]) + ' ' + (r + 1) + ' name"><button type="button" class="x del" data-act="delrow" data-i="' + r + '" aria-label="Remove this ' + ROWW[c.type] + '" title="Remove">✕</button></div></th>' +
+        c.cats.map((_, i) => '<td><input type="text" inputmode="decimal" data-v="' + r + '" data-c="' + i + '" value="' + (isNum(s.values[i]) ? s.values[i] : '') + '" aria-label="' + esc((s.name || 'row ' + (r + 1)) + ', ' + (c.cats[i] || 'column ' + (i + 1))) + '"></td>').join('') +
+        (c.type === 'pie' ? '<td class="total" data-total="' + r + '"></td>' : '') + '</tr>').join('') + '</tbody></table></div>';
+    h += '<div class="actions"><button type="button" class="small" data-act="addcol"' + (c.cats.length >= lim[1] ? ' disabled' : '') + '>+ Add a ' + COLW[c.type] + '</button><button type="button" class="small" data-act="addrow"' + (c.series.length >= lim[0] ? ' disabled' : '') + '>+ Add a ' + ROWW[c.type] + '</button>' +
+      '<button type="button" class="small quiet" data-act="swap" title="Turn rows into columns and columns into rows">⇄ Swap rows and columns</button>' +
+      '<button type="button" class="small" data-act="pastegrid">Paste from a spreadsheet or website</button><button type="button" class="small" data-act="csv">Upload a CSV file</button></div>';
+    return h + '</div>';
+  }
+  function procEditor(p) {
+    let h = '<div class="ced" data-proc="1"><div class="two"><label class="f"><span>Title</span><input type="text" data-pf="title" maxlength="120" value="' + esc(p.title) + '" placeholder="e.g. How paper is made"></label>' +
+      '<div class="f" style="display:grid;gap:.25rem"><span style="font-weight:700;font-size:.9rem">Layout</span><div class="seg" role="radiogroup" aria-label="Layout"><label><input type="radio" name="layout" value="linear"' + (p.layout !== 'cycle' ? ' checked' : '') + '>Stages in order</label><label><input type="radio" name="layout" value="cycle"' + (p.layout === 'cycle' ? ' checked' : '') + '>Cycle</label></div></div></div>';
+    h += '<p class="hint">Write each stage as a short label (up to about 8 words). Put details such as times, temperatures or amounts in the note.</p><div class="steps">' +
+      p.steps.map((s, i) => '<div class="st-row" data-s="' + i + '"><b>' + (i + 1) + '</b><input type="text" data-sf="label" maxlength="70" value="' + esc(s.label) + '" placeholder="Stage ' + (i + 1) + ', e.g. Logs are cut into chips" aria-label="Stage ' + (i + 1) + '"><input type="text" data-sf="note" maxlength="60" value="' + esc(s.note) + '" placeholder="Note (optional)" aria-label="Note for stage ' + (i + 1) + '">' +
+        '<span class="st-btns"><button type="button" class="x" data-act="up" aria-label="Move up"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="x" data-act="down" aria-label="Move down"' + (i < p.steps.length - 1 ? '' : ' disabled') + '>↓</button><button type="button" class="x del" data-act="delstep" aria-label="Remove this stage">✕</button></span></div>').join('') +
+      '</div><div class="actions"><button type="button" class="small" data-act="addstep"' + (p.steps.length >= 14 ? ' disabled' : '') + '>+ Add a stage</button></div></div>';
+    return h;
+  }
+  function renderEditor() {
+    const t = cur(); let h = '';
+    if (t.kind === 'process') h = procEditor(t.proc);
+    else if (t.kind === 'combo') h = t.charts.slice(0, 2).map((c, i) => chartEditor(c, i, true)).join('');
+    else h = chartEditor(t.charts[0], 0, false);
+    $('editor').innerHTML = h;
+    $('edHint').textContent = t.kind === 'process' ? 'Write the stages in order. Choose “Cycle” if the last stage leads back to the first.'
+      : t.kind === 'combo' ? 'Two charts on related topics. Choose the type of each chart, then type or paste your own figures.'
+      : 'Type your own topic, labels and figures, paste them from a spreadsheet or website, or upload a CSV file. The preview redraws as you type.';
+    updateTotals();
+  }
+  function updateTotals() {
+    document.querySelectorAll('#editor [data-total]').forEach(td => {
+      const ci = +td.closest('[data-ci]').dataset.ci, c = cur().charts[ci], s = c.series[+td.dataset.total]; if (!s) return;
+      const sum = s.values.slice(0, c.cats.length).reduce((a, v) => a + (isNum(v) ? v : 0), 0);
+      td.textContent = c.unit === '%' ? num(sum) + '%' : num(sum); td.classList.toggle('bad', c.unit === '%' && !!sum && Math.abs(sum - 100) > .51);
+    });
+  }
+  function fitChart(c) {
+    const lim = LIM[c.type]; c.cats = c.cats.slice(0, lim[1]); c.series = c.series.slice(0, lim[0]);
+    c.series.forEach(s => { s.values = c.cats.map((_, i) => isNum(s.values[i]) ? s.values[i] : null); });
+    if (!c.series.length) c.series.push({ name: 'Row 1', values: c.cats.map(() => null) });
+  }
+  let prevT;
+  function changed(structural) {
+    const t = cur(); refreshTask(t);
+    if (structural) renderEditor();
+    clearTimeout(prevT); prevT = setTimeout(() => { renderPreview(); renderTaskFields(true); }, structural ? 0 : 120);
+    save();
+  }
+  $('editor').addEventListener('input', e => {
+    const el = e.target, t = cur();
+    const ced = el.closest('[data-ci]');
+    if (ced) {
+      const c = t.charts[+ced.dataset.ci];
+      if (el.dataset.f) { if (el.dataset.f === 'type') return; c[el.dataset.f] = el.value; if (el.dataset.f === 'unit') updateTotals(); }
+      else if (el.dataset.cat != null) c.cats[+el.dataset.cat] = el.value;
+      else if (el.dataset.sname != null) c.series[+el.dataset.sname].name = el.value;
+      else if (el.dataset.v != null) { c.series[+el.dataset.v].values[+el.dataset.c] = parseNum(el.value); updateTotals(); }
+      changed(false); return;
+    }
+    if (el.closest('[data-proc]')) {
+      if (el.dataset.pf) t.proc[el.dataset.pf] = el.value;
+      else if (el.dataset.sf) t.proc.steps[+el.closest('[data-s]').dataset.s][el.dataset.sf] = el.value;
+      changed(false);
+    }
+  });
+  $('editor').addEventListener('change', e => {
+    const el = e.target, t = cur();
+    if (el.dataset.f === 'type') { const c = t.charts[+el.closest('[data-ci]').dataset.ci]; c.type = el.value; if (c.type === 'pie' && !c.unit) c.unit = '%'; fitChart(c); changed(true); }
+    else if (el.name === 'layout') { t.proc.layout = el.value; changed(false); }
+  });
+  $('editor').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const t = cur(), act = b.dataset.act;
+    if (t.kind === 'process' || b.closest('[data-proc]')) {
+      const st = t.proc.steps, row = b.closest('[data-s]'), i = row ? +row.dataset.s : -1;
+      if (act === 'addstep') st.push({ label: '', note: '' });
+      else if (act === 'delstep') { st.splice(i, 1); if (!st.length) st.push({ label: '', note: '' }); }
+      else if (act === 'up' && i > 0) st.splice(i - 1, 0, st.splice(i, 1)[0]);
+      else if (act === 'down' && i < st.length - 1) st.splice(i + 1, 0, st.splice(i, 1)[0]);
+      changed(true);
+      if (act === 'addstep') { const ins = $('editor').querySelectorAll('[data-sf=label]'); ins[ins.length - 1].focus(); }
+      return;
+    }
+    const ci = +b.closest('[data-ci]').dataset.ci, c = t.charts[ci], i = +b.dataset.i;
+    if (act === 'addcol') { const last = c.cats[c.cats.length - 1]; c.cats.push(/^\d{4}$/.test(last) && /^\d{4}$/.test(c.cats[c.cats.length - 2] || '') ? String(2 * +last - +c.cats[c.cats.length - 2]) : ''); c.series.forEach(s => s.values.push(null)); }
+    else if (act === 'addrow') c.series.push({ name: '', values: c.cats.map(() => null) });
+    else if (act === 'delcol') { if (c.cats.length <= 1) { toast('A chart needs at least one ' + COLW[c.type]); return; } c.cats.splice(i, 1); c.series.forEach(s => s.values.splice(i, 1)); }
+    else if (act === 'delrow') { if (c.series.length <= 1) { toast('A chart needs at least one ' + ROWW[c.type]); return; } c.series.splice(i, 1); }
+    else if (act === 'swap') { const cats = c.series.map(s => s.name), series = c.cats.map((k, j) => ({ name: k, values: c.series.map(s => s.values[j]) })); c.cats = cats; c.series = series; const lim = LIM[c.type]; if (c.cats.length > lim[1] || c.series.length > lim[0]) toast('Some rows or columns didn’t fit and were left out'); fitChart(c); }
+    else if (act === 'pastegrid') { pasteGrid(ci); return; }
+    else if (act === 'csv') { csvTarget = ci; $('csvFile').value = ''; $('csvFile').click(); return; }
+    changed(true);
+    if (act === 'addcol' || act === 'addrow') { const sel = act === 'addcol' ? '[data-cat]' : '[data-sname]', ins = $('editor').querySelectorAll('[data-ci="' + ci + '"] ' + sel); ins[ins.length - 1].focus(); }
+  });
+
+  // ---------- pasting a table from a spreadsheet or web page ----------
+  function splitRow(line, sep) {
+    if (sep === '\t') return line.split('\t');
+    const out = []; let cell = '', q = false;
+    for (let k = 0; k < line.length; k++) { const ch = line[k]; if (q) { if (ch === '"' && line[k + 1] === '"') { cell += '"'; k++; } else if (ch === '"') q = false; else cell += ch; } else if (ch === '"') q = true; else if (ch === sep) { out.push(cell); cell = ''; } else cell += ch; }
+    out.push(cell); return out;
+  }
+  function parseGrid(text) {
+    const lines = String(text || '').replace(/\r/g, '').split('\n').filter(l => l.trim());
+    if (lines.length < 2) return null;
+    const sep = lines[0].includes('\t') ? '\t' : (lines[0].split(';').length > lines[0].split(',').length ? ';' : ',');
+    let rows = lines.map(l => splitRow(l, sep).map(x => x.trim()));
+    const width = Math.max(...rows.map(r => r.length)); if (width < 2) return null;
+    rows = rows.map(r => { while (r.length < width) r.push(''); return r; });
+    const numericCount = r => r.slice(1).filter(x => parseNum(x) != null).length;
+    let head = rows[0]; const body = rows.slice(1).filter(r => numericCount(r) > 0);
+    if (!body.length) return null;
+    if (numericCount(head) === width - 1 && !head.slice(1).every(x => /^\d{4}$/.test(x))) return null;
+    // drop columns that have no figures at all (e.g. notes)
+    const keep = []; for (let j = 1; j < width; j++) if (body.some(r => parseNum(r[j]) != null)) keep.push(j);
+    return { corner: head[0], cats: keep.map(j => head[j] || 'Column ' + j), series: body.map(r => ({ name: r[0], values: keep.map(j => parseNum(r[j])) })) };
+  }
+  function applyGrid(ci, g) {
+    if (!g) { toast('No table of figures found. Put the labels in the first row and first column.'); return; }
+    const c = cur().charts[ci]; const lim = LIM[c.type];
+    if (c.type === 'line' && g.series.length > g.cats.length && g.series.every(s => /^\d{4}$/.test(s.name))) { const cats = g.series.map(s => s.name); g = { corner: g.corner, cats, series: g.cats.map((k, j) => ({ name: k, values: g.series.map(s => s.values[j]) })) }; }
+    const cut = g.cats.length > lim[1] || g.series.length > lim[0];
+    c.cats = g.cats; c.series = g.series; if (c.type === 'table' && g.corner) c.yLabel = g.corner;
+    if (!c.unit) { const sample = String(g.raw || ''); if (/%/.test(sample)) c.unit = '%'; }
+    fitChart(c); changed(true);
+    toast(cut ? 'Figures added. Some rows or columns didn’t fit: a ' + CNAME[c.type] + ' can have up to ' + lim[0] + ' rows and ' + lim[1] + ' columns.' : 'Figures added. Check the title, unit and source.');
+  }
+  async function pasteGrid(ci) {
+    const txt = await askPaste('Copy a table from a spreadsheet or a web page (such as the ABS website), paste it here, then press <strong>Use this</strong>. Put the labels in the first row and first column.');
+    if (!txt) return; const g = parseGrid(txt); if (g) g.raw = txt; applyGrid(ci, g);
+  }
+  let csvTarget = 0;
+  $('csvFile').addEventListener('change', async () => {
+    const f = $('csvFile').files[0]; if (!f) return;
+    if (/\.xlsx?$/i.test(f.name)) { toast('Save the spreadsheet as a CSV file first, or copy and paste the table.'); return; }
+    const txt = await f.text(); const g = parseGrid(txt); if (g) g.raw = txt; applyGrid(csvTarget, g);
+  });
+
+  // ---------- AI tips ----------
+  function dataText(t) {
+    if (t.kind === 'process') return 'Title: ' + t.proc.title + '\nLayout: ' + (t.proc.layout === 'cycle' ? 'a cycle' : 'stages in order') + '\n' + t.proc.steps.filter(s => str(s.label)).map((s, i) => (i + 1) + '. ' + s.label + (str(s.note) ? ' (' + s.note + ')' : '')).join('\n');
+    return t.charts.slice(0, t.kind === 'combo' ? 2 : 1).map((c, k) => (t.kind === 'combo' ? 'Chart ' + (k + 1) + ': ' : '') + CNAME[c.type] + '\nTitle: ' + c.title + (c.unit ? '\nUnit: ' + c.unit : '') +
+      '\n' + [(c.yLabel || '') ].concat(c.cats).join(' | ') + '\n' + c.series.map(s => [s.name].concat(c.cats.map((_, i) => isNum(s.values[i]) ? s.values[i] : '')).join(' | ')).join('\n')).join('\n\n');
+  }
+  function diagramPrompt() {
+    const t = cur(), topic = $('topic').value.trim(), real = /\d/.test(topic) && topic.split('\n').length > 1;
+    const what = t.kind === 'process' ? 'one process diagram (' + (t.proc.layout === 'cycle' ? 'a cycle, where the last stage leads back to the first' : 'stages in order from beginning to end') + ')'
+      : t.kind === 'combo' ? 'two related charts that go together: a ' + CNAME[t.charts[0].type] + ' and a ' + CNAME[(t.charts[1] || t.charts[0]).type]
+      : 'one ' + CNAME[t.kind];
+    let p = 'You are helping an English teacher make an IELTS Academic Writing Task 1 practice task.\n\n';
+    if (real) p += 'Here are real figures the teacher copied from a source. Use ONLY these figures. Do not add, change or invent any numbers; you may round them and choose the most useful rows and columns.\n"""\n' + topic + '\n"""\n\nMake ' + what + ' from these figures.\n';
+    else p += 'Topic: ' + (topic || 'choose an everyday topic that suits adult learners') + '\n\nMake ' + what + ' with realistic but invented figures. In the "source" field, write "Invented figures for practice".\n';
+    p += '\nRules:\n';
+    if (t.kind === 'process') p += '- 5 to 9 stages. Each label is short (up to 8 words). Use the passive voice for man-made processes (e.g. "Logs are cut into chips") and the active voice for natural ones.\n- Notes are optional and short: times, temperatures, amounts or places.\n- Reply with JSON only, no other text, in exactly this format:\n{"title": "How … is made", "layout": "' + (t.proc.layout === 'cycle' ? 'cycle' : 'linear') + '", "steps": [{"label": "…", "note": ""}]}';
+    else {
+      p += '- The data must show clear main features that students can describe in 150 words: an overall trend or pattern, a highest and lowest figure, and at least one interesting change or comparison.\n';
+      p += '- Line graph: 2 to 4 lines and 5 to 8 points in time. Bar chart: 2 or 3 bar colours and 3 to 6 groups. Pie charts: 1 to 3 pies with 4 to 6 slices; each pie adds up to exactly 100 and the unit is "%". Table: 3 to 6 rows and 2 to 4 columns.\n';
+      p += '- In "series", each item is one line, one bar colour, one pie or one table row. "categories" are the points along the bottom, the groups, the slices or the table columns.\n';
+      p += '- Titles are short and say what is shown, where and when. Round the figures.\n';
+      p += '- Reply with JSON only, no other text, in exactly this format:\n{"about": "what the diagram' + (t.kind === 'combo' ? 's show' : ' shows') + ', as a phrase, e.g. the number of …", "charts": [{"type": "' + (t.kind === 'combo' ? t.charts[0].type : t.kind) + '", "title": "…", "unit": "%", "xLabel": "", "yLabel": "", "source": "…", "categories": ["…"], "series": [{"name": "…", "values": [0]}]}' + (t.kind === 'combo' ? ', {"type": "' + (t.charts[1] || t.charts[0]).type + '", …}' : '') + ']}';
+    }
+    return p;
+  }
+  function applyAI(d) {
+    const t = cur();
+    if (t.kind === 'process') {
+      const steps = (d.steps || []).map(s => typeof s === 'string' ? { label: str(s), note: '' } : { label: str(s.label), note: str(s.note) }).filter(s => s.label).slice(0, 14);
+      if (!steps.length) throw new Error('No stages were found in the reply.');
+      t.proc = { title: str(d.title), layout: d.layout === 'cycle' ? 'cycle' : 'linear', steps };
+    } else {
+      const raw = Array.isArray(d.charts) ? d.charts : [d];
+      const want = t.kind === 'combo' ? 2 : 1, out = [];
+      for (let k = 0; k < want; k++) {
+        const x = raw[k] || raw[0] || {}; const type = t.kind === 'combo' ? (CTYPES.includes(x.type) ? x.type : t.charts[k].type) : t.kind;
+        const cats = (x.categories || x.cats || []).map(String).filter(s => s.trim());
+        if (!cats.length) throw new Error('The reply has no categories.');
+        const c = { type, title: str(x.title), unit: str(x.unit), xLabel: str(x.xLabel), yLabel: str(x.yLabel), source: str(x.source), cats, series: (x.series || []).map(s => ({ name: str(s.name), values: cats.map((_, i) => parseNum((s.values || [])[i])) })) };
+        fitChart(c); out.push(c);
+      }
+      t.charts = out;
+    }
+    if (d.about) t.about = str(d.about).replace(/\.$/, '');
+    t.from = ''; t.taskEdited = false; refreshTask(t);
+  }
+  $('btnDPrompt').addEventListener('click', () => copyText(diagramPrompt(), 'Prompt copied. Paste it into your AI assistant.'));
+  $('btnDPaste').addEventListener('click', async () => {
+    const txt = await readClipboard(); if (!txt) return;
+    try {
+      const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); if (a < 0 || b < a) throw new Error('No diagram was found. Copy the AI’s whole reply, then try again.');
+      let d; try { d = JSON.parse(txt.slice(a, b + 1)); } catch (e) { throw new Error('The reply could not be read. Ask the AI to “reply with the JSON only”, then copy it again.'); }
+      state.prev[state.kind] = clone(cur()); applyAI(d); renderAll(); save(); toast('Diagram added. Check every figure, then make any changes.');
+    } catch (e) { toast(e.message); }
+  });
+  function modelPrompt() {
+    const t = cur();
+    return 'Write a model answer for this IELTS Academic Writing Task 1.\n\nTask:\n' + t.task + '\nWrite at least ' + t.minWords + ' words.\n\nThe diagram shows this information:\n' + dataText(t) +
+      '\n\nWrite about ' + (t.minWords + 20) + '–' + (t.minWords + 40) + ' words at Band 8–9 level, in four paragraphs:\n1. Say what the diagram shows, in your own words (do not copy the task).\n2. An overview of the main features, with no figures.\n3 and 4. The key details, with accurate figures and comparisons' + (t.kind === 'process' ? ', describing every stage in order with sequencing words' : '') + '.\n\nUse only the information given. Do not give opinions or reasons, and do not write a conclusion with opinions. Use Australian spelling. Reply with the answer only, as plain text.';
+  }
+  $('btnMPrompt').addEventListener('click', () => copyText(modelPrompt(), 'Prompt copied. Paste it into your AI assistant.'));
+  $('btnMPaste').addEventListener('click', async () => { const txt = await readClipboard(); if (!txt) return; cur().model = txt.trim(); renderTaskFields(); save(); toast('Model answer added. Check every figure against the diagram.'); });
+
+  // ---------- task fields ----------
+  function renderTaskFields(onlyTask) {
+    const t = cur();
+    if (document.activeElement !== $('task')) $('task').value = t.task;
+    if (onlyTask) return;
+    $('about').value = t.about || ''; $('minWords').value = t.minWords; $('mins').value = t.mins; $('model').value = t.model || '';
+    $('modelWc').textContent = t.model ? wc(t.model) + ' words' : '';
+    $('about').placeholder = t.kind === 'process' ? 'e.g. how coffee is produced (leave empty to use the title)' : 'e.g. the percentage of households with internet access in four countries between 2000 and 2025';
+    $('langOpts').innerHTML = langFor(t.kind).map(g => '<label class="chk"><input type="checkbox" data-lang="' + g.id + '"' + (state.langOff.includes(g.id) ? '' : ' checked') + '> ' + esc(g.name) + '</label>').join('');
+  }
+  $('about').addEventListener('input', () => { const t = cur(); t.about = $('about').value; refreshTask(t); renderTaskFields(true); save(); });
+  $('task').addEventListener('input', () => { const t = cur(); t.task = $('task').value; t.taskEdited = t.task.trim() !== standardTask(t).trim(); save(); });
+  $('btnStd').addEventListener('click', () => { const t = cur(); t.taskEdited = false; refreshTask(t); $('task').value = t.task; save(); });
+  $('minWords').addEventListener('input', () => { cur().minWords = Math.max(50, Math.min(400, +$('minWords').value || 150)); save(); });
+  $('mins').addEventListener('input', () => { cur().mins = Math.max(5, Math.min(90, +$('mins').value || 20)); resetTimer(); save(); });
+  $('model').addEventListener('input', () => { cur().model = $('model').value; $('modelWc').textContent = $('model').value.trim() ? wc($('model').value) + ' words' : ''; save(); });
+  $('langOpts').addEventListener('change', e => { const id = e.target.dataset.lang; if (!id) return; state.langOff = state.langOff.filter(x => x !== id); if (!e.target.checked) state.langOff.push(id); save(); });
+
+  // ---------- preview ----------
+  function renderPreview() {
+    const t = cur();
+    $('preview').innerHTML = renderTask(t, viewOpts());
+    const fs = features(t), ck = checks(t);
+    $('feats').innerHTML = fs.length ? fs.map(s => '<li>' + esc(s) + '</li>').join('') : '<li>Add some figures to see the key features.</li>';
+    $('checks').innerHTML = ck.map(s => '<li>' + esc(s) + '</li>').join('');
+    $('labelsWrap').hidden = t.kind === 'process' || (t.kind !== 'combo' && ['pie', 'table'].includes(t.kind));
+  }
+  $('bw').addEventListener('change', () => { state.bw = $('bw').checked; renderPreview(); save(); });
+  $('labels').addEventListener('change', () => { state.labels = $('labels').checked; renderPreview(); save(); });
+
+  // ---------- printing ----------
+  function examBox(t) {
+    return '<div class="exam"><p class="ex-h">WRITING TASK 1</p><p class="ex-t">You should spend about ' + (+t.mins || 20) + ' minutes on this task.</p><div class="ex-q">' + paras(t.task).map(p => '<p>' + esc(p) + '</p>').join('') + '</div><p class="ex-t">Write at least ' + (+t.minWords || 150) + ' words.</p></div>';
+  }
+  function psTop(t, sub) { return '<div class="ps-top"><div class="ps-title"><p class="ps-eyebrow">Modern English Australia · IELTS-style Academic Writing</p><h1>Writing Task 1</h1><p class="ps-meta">' + esc(sub) + '</p></div><div class="ps-name"><span>Name ______________________</span><span>Date ______________</span></div></div>'; }
+  function doPrint(html) { $('printArea').innerHTML = html; setTimeout(() => window.print(), 60); }
+  function printTask() {
+    const t = cur(), kindName = KIND_LABEL[t.kind].replace(/s$/, '').replace('Processes and cycle', 'Process or cycle').replace('Combination', 'Combination of two charts');
+    let h = '<div class="psheet">' + psTop(t, kindName) + examBox(t) + '<div class="ps-diag">' + renderTask(t, viewOpts()) + '</div>';
+    if (state.print.lines) h += '<div class="ps-break"></div><p class="ps-h">Your answer</p>' + '<div class="ps-line"></div>'.repeat(26) + '<p class="ps-wc">Number of words: ________</p>';
+    if (state.print.lang) { const l = langHTML(t.kind, state.langOff); if (l) h += '<div class="ps-break"></div><p class="ps-h">Useful language</p>' + l; }
+    if (state.print.teacher) {
+      h += '<div class="ps-break"></div><p class="ps-h">Teacher’s page: key features</p><ul class="feats">' + features(t).map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>';
+      if (str(t.model)) h += '<p class="ps-h">Model answer (' + wc(t.model) + ' words)</p><p class="model">' + esc(t.model) + '</p>';
+    }
+    h += '<p class="ps-foot">Made with Bespoke Describe Charts and Graphs · modernenglish.au · IELTS-style practice, not connected with the IELTS partners.</p></div>';
+    doPrint(h);
+  }
+  $('btnPrint').addEventListener('click', printTask);
+  ['pLines', 'pLang', 'pTeacher'].forEach(id => $(id).addEventListener('change', () => { state.print = { lines: $('pLines').checked, lang: $('pLang').checked, teacher: $('pTeacher').checked }; save(); }));
+
+  // ---------- timer (bar and board) ----------
+  let tick = null, left = 1200, endAt = 0;
+  const minsNow = () => +(FROM_LINK ? shared.t.mins : cur().mins) || 20;
+  function showClock() {
+    const s = Math.max(0, Math.ceil(left)), m = Math.floor(s / 60), txt = String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    $('bdClock').textContent = txt; $('bdClock').className = 'clock' + (left <= 0 ? ' done' : left <= 300 ? ' low' : '');
+    $('clock').textContent = txt; $('clock').className = left <= 0 ? 'done' : left <= 300 ? 'low' : '';
+    const lbl = tick ? '❚❚ Pause' : left > 0 && left < minsNow() * 60 ? '▶ Resume' : '▶ Start'; $('bdTime').textContent = $('btnTime').textContent = lbl;
+  }
+  function beep() { try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(d => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(.0001, ctx.currentTime + d); g.gain.exponentialRampToValueAtTime(.25, ctx.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + d + .25); o.start(ctx.currentTime + d); o.stop(ctx.currentTime + d + .3); }); } catch (e) {} }
+  function startTimer() { if (left <= 0) return; endAt = Date.now() + left * 1000; tick = setInterval(() => { left = (endAt - Date.now()) / 1000; if (left <= 0) { left = 0; stopTimer(); beep(); toast('Time is up'); } showClock(); }, 250); showClock(); }
+  function stopTimer() { clearInterval(tick); tick = null; showClock(); }
+  function resetTimer() { stopTimer(); left = minsNow() * 60; showClock(); }
+  const toggleTimer = () => tick ? stopTimer() : startTimer();
+  $('btnTime').addEventListener('click', toggleTimer); $('btnReset').addEventListener('click', resetTimer);
+
+  // ---------- board ----------
+  const board = $('board');
+  const BD_TABS = [['task', 'Task'], ['feat', 'Key features'], ['lang', 'Useful language'], ['model', 'Model answer']];
+  let bdTab = 'task', bdScale = 1;
+  try { bdScale = +(localStorage.getItem('bespoke-charts.bdscale') || 1) || 1; } catch (e) {}
+  function renderBoard() {
+    const t = cur(); board.style.setProperty('--bd', bdScale);
+    $('bdTabs').innerHTML = BD_TABS.map(([k, n]) => '<button type="button" role="tab" data-tab="' + k + '" class="' + (k === bdTab ? 'on' : '') + '" aria-selected="' + (k === bdTab) + '">' + n + '</button>').join('');
+    $('bdDiag').innerHTML = renderTask(t, viewOpts());
+    let side = '';
+    if (bdTab === 'task') side = examBox(t);
+    else if (bdTab === 'feat') { const f = features(t); side = '<h2 style="font-size:1.3em;margin:0 0 .6em">Key features</h2>' + (f.length ? '<ul class="feats">' + f.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '<p class="empty">Add figures to see the key features.</p>'); }
+    else if (bdTab === 'lang') side = '<h2 style="font-size:1.3em;margin:0 0 .6em">Useful language</h2>' + (langHTML(t.kind, state.langOff) || '<p class="empty">No language sections chosen.</p>');
+    else side = '<h2 style="font-size:1.3em;margin:0 0 .6em">Model answer</h2>' + (str(t.model) ? '<p class="model">' + esc(t.model) + '</p>' : '<p class="empty">No model answer yet. Add one in step 3.</p>');
+    $('bdSide').innerHTML = side;
+  }
+  function openBoard() { bdTab = 'task'; board.hidden = false; renderBoard(); resetTimer(); try { const p = board.requestFullscreen && board.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+  function closeBoard() { board.hidden = true; if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} } }
+  function bdSize(d) { bdScale = Math.min(2, Math.max(.6, Math.round((bdScale + d) * 10) / 10)); try { localStorage.setItem('bespoke-charts.bdscale', bdScale); } catch (e) {} renderBoard(); }
+  $('btnBoard').addEventListener('click', openBoard);
+  $('bdBack').addEventListener('click', closeBoard);
+  $('bdTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { bdTab = b.dataset.tab; renderBoard(); } });
+  $('bdTime').addEventListener('click', toggleTimer); $('bdReset').addEventListener('click', resetTimer);
+  $('bdBigger').addEventListener('click', () => bdSize(.1)); $('bdSmaller').addEventListener('click', () => bdSize(-.1));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !board.hidden) board.hidden = true; });
+  document.addEventListener('keydown', e => {
+    if (board.hidden || !$('qrFull').hidden) return;
+    const k = e.key.toLowerCase();
+    if (e.key === 'Escape') closeBoard();
+    else if (['1', '2', '3', '4'].includes(e.key)) { bdTab = BD_TABS[+e.key - 1][0]; renderBoard(); }
+    else if (e.key === ' ') { e.preventDefault(); toggleTimer(); }
+    else if (k === 'q') showQR();
+    else if (k === 'r') resetTimer();
+    else if (e.key === '+' || e.key === '=') bdSize(.1);
+    else if (e.key === '-') bdSize(-.1);
+  });
+
+  // ---------- sharing with students (same as the IELTS Reading Test Maker) ----------
+  const DEFAULT_BASE = 'https://modernenglish.au/teachertools/bespoke-describe-charts-and-graphs.html';
+  const MODEKEY = 'bespoke-charts.mode';
+  const isWeb = /^https?:$/.test(location.protocol);
+  let FROM_LINK = false, shared = null;
+  const b64url = bytes => { let s = ''; bytes.forEach(b => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unb64url = s => { const t = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(t, c => c.charCodeAt(0)); };
+  async function pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
+  async function encodeShare(obj) { const bytes = new TextEncoder().encode(JSON.stringify(obj)); if (window.CompressionStream) { try { return 'z' + b64url(await pipe(bytes, new CompressionStream('deflate-raw'))); } catch (e) {} } return 'j' + b64url(bytes); }
+  async function decodeShare(s) { const bytes = unb64url(s.slice(1)); return JSON.parse(new TextDecoder().decode(s[0] === 'z' ? await pipe(bytes, new DecompressionStream('deflate-raw')) : bytes)); }
+  function shareData() {
+    const t = clone(cur()), after = $('shAfter').checked; delete t.from; delete t.taskEdited;
+    if (!after) t.model = '';
+    return { v: 1, t, bw: state.bw ? 1 : 0, lb: state.labels ? 1 : 0, l: $('shLang').checked ? 1 : 0, f: after ? 1 : 0, off: state.langOff };
+  }
+  const baseURL = () => isWeb ? location.href.split('#')[0] : DEFAULT_BASE;
+  let qrReady = null, shareURL = '', shareQR = null;
+  const loadQR = () => qrReady || (qrReady = loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'));
+  function qrSvg(text, margin) { try { const q = qrcode(0, 'L'); q.addData(text); q.make(); return { svg: q.createSvgTag({ cellSize: 4, margin: margin || 0, scalable: true }), size: q.getModuleCount() }; } catch (e) { return null; } }
+  async function buildShare() { shareURL = baseURL() + '#t=' + await encodeShare(shareData()); try { await loadQR(); } catch (e) { shareQR = null; return; } shareQR = shareURL.length <= 2900 ? qrSvg(shareURL) : null; }
+  async function openShare() {
+    $('shareWrap').hidden = false; $('shFull').focus();
+    await buildShare();
+    $('shLink').value = shareURL; $('shOpen').href = shareURL;
+    const note = $('shNote'); note.hidden = true;
+    if (!shareQR) { note.hidden = false; note.textContent = window.qrcode ? 'This task is too long for a QR code (usually because of a long model answer or a big table). Copy the link and send it instead, or untick the model answer option.' : 'The QR code could not be made (no internet connection). You can still copy the link.'; }
+    else if (shareQR.size > 100) { note.hidden = false; note.textContent = 'The code is quite detailed. Show it large on the board so phones can scan it.'; }
+    $('shFull').disabled = $('shDownload').disabled = !shareQR;
+  }
+  async function showQR() {
+    if (!shareQR) await buildShare();
+    if (!shareQR) { openShare(); return; }
+    $('shareWrap').hidden = true; $('qrBig').innerHTML = shareQR.svg; $('qrCaption').textContent = 'Scan to write: Writing Task 1';
+    $('qrFull').hidden = false;
+    if (board.hidden) { try { const p = $('qrFull').requestFullscreen && $('qrFull').requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+  }
+  function closeQRFull() { $('qrFull').hidden = true; if (document.fullscreenElement === $('qrFull')) { try { document.exitFullscreen(); } catch (e) {} } }
+  $('btnShare').addEventListener('click', openShare);
+  $('shClose').addEventListener('click', () => { $('shareWrap').hidden = true; });
+  $('shareWrap').addEventListener('mousedown', e => { if (e.target === $('shareWrap')) $('shareWrap').hidden = true; });
+  $('shLang').addEventListener('change', openShare); $('shAfter').addEventListener('change', openShare);
+  $('shFull').addEventListener('click', showQR);
+  $('bdQR').addEventListener('click', () => { $('qrFull').hidden ? showQR() : closeQRFull(); });
+  $('qrClose').addEventListener('click', closeQRFull);
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && board.hidden) $('qrFull').hidden = true; });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('qrFull').hidden) { e.stopImmediatePropagation(); closeQRFull(); }
+    else if (!$('shareWrap').hidden) $('shareWrap').hidden = true;
+    else if (!$('pasteWrap').hidden) $('paClose').click();
+  }, true);
+  $('shCopy').addEventListener('click', () => copyText(shareURL, 'Link copied'));
+  $('shDownload').addEventListener('click', () => {
+    const q = shareURL && qrSvg(shareURL, 4); if (!q) return;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([q.svg], { type: 'image/svg+xml' }));
+    a.download = 'Writing Task 1 QR code.svg'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+
+  // ---------- student mode ----------
+  const stu = () => FROM_LINK ? shared : { t: cur(), bw: state.bw, lb: state.labels, l: 1, f: 1, off: state.langOff };
+  const STUKEY = () => 'bespoke-charts.student.' + (FROM_LINK ? [...location.hash].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(36) : 'preview');
+  function saveStudent() { try { localStorage.setItem(STUKEY(), JSON.stringify({ text: $('svText').value, name: $('stuName').value, cls: $('stuClass').value })); } catch (e) {} }
+  function loadStudent() { try { const s = JSON.parse(localStorage.getItem(STUKEY()) || 'null'); if (s) { $('svText').value = s.text || ''; $('stuName').value = s.name || ''; $('stuClass').value = s.cls || ''; } else $('svText').value = ''; } catch (e) {} }
+  function renderStudent() {
+    const S = stu(), t = S.t;
+    $('svTask').innerHTML = examBox(t) + renderTask(t, { bw: !!S.bw, labels: !!S.lb });
+    $('svMeta').textContent = 'Spend about ' + (+t.mins || 20) + ' minutes. Write at least ' + (+t.minWords || 150) + ' words.';
+    const l = S.l ? langHTML(t.kind, S.off) : ''; $('svLangWrap').hidden = !l; $('svLang').innerHTML = l;
+    $('svFeedback').innerHTML = ''; $('svAfter').hidden = true; loadStudent(); updateWc();
+  }
+  function updateWc() {
+    const t = stu().t, n = wc($('svText').value), need = +t.minWords || 150;
+    $('svWc').textContent = n; $('svWc').className = n >= need ? 'ok' : '';
+    $('svWcNeed').textContent = n >= need ? '✓ at least ' + need : (need - n) + ' more to reach ' + need;
+  }
+  $('svText').addEventListener('input', () => { updateWc(); saveStudent(); });
+  $('stuName').addEventListener('input', saveStudent); $('stuClass').addEventListener('input', saveStudent);
+  function longestShared(a, b) {
+    const A = a.toLowerCase().match(/[a-z0-9']+/g) || [], B = b.toLowerCase().match(/[a-z0-9']+/g) || []; let best = 0;
+    for (let i = 0; i < A.length; i++) for (let j = 0; j < B.length; j++) { let k = 0; while (A[i + k] && A[i + k] === B[j + k]) k++; if (k > best) best = k; }
+    return best;
+  }
+  function checkWriting() {
+    const S = stu(), t = S.t, txt = $('svText').value.trim(), out = [], need = +t.minWords || 150;
+    const add = (ok, s) => out.push({ ok, s });
+    if (!txt) { $('svFeedback').innerHTML = '<p class="err">Write your answer first.</p>'; return; }
+    const n = wc(txt); add(n >= need, n >= need ? 'Length: ' + n + ' words. Good.' : 'Length: ' + n + ' words. Write at least ' + need + '.');
+    const ps = txt.split(/\n\s*\n/).filter(p => p.trim()).length, lines = txt.split(/\n/).filter(p => p.trim()).length, pc = Math.max(ps, lines);
+    add(pc >= 3 && pc <= 5, pc >= 3 && pc <= 5 ? 'Paragraphs: ' + pc + '. Clear organisation.' : 'Paragraphs: ' + pc + '. Try 3 or 4: an introduction, an overview and one or two paragraphs of details.');
+    const ov = /\b(overall|in general|generally speaking|it is (clear|evident|noticeable)|the (most|main) (striking|noticeable|significant|obvious) (feature|point|trend)|in summary|to summari[sz]e)\b/i.test(txt);
+    add(ov, ov ? 'Overview: found. Make sure it gives the big picture without figures.' : 'Overview: not found. Add a sentence that starts with “Overall, …” and gives the main features.');
+    const first = txt.split(/(?<=[.!?])\s/)[0] || '', copy = longestShared(first, paras(t.task)[0] || '');
+    if (copy >= 7) add(false, 'Your first sentence copies ' + copy + ' words in a row from the task. Say it in your own words.');
+    else add(true, 'First sentence: in your own words. Good.');
+    if (t.kind === 'process') {
+      const seq = (txt.match(/\b(first(ly)?|to begin( with)?|next|then|after (that|this)|afterwards|following (this|that)|subsequently|once|finally|lastly|eventually|meanwhile|at the (same time|first stage|next stage|final stage|last stage)|in the (final|last|next) (step|stage))\b/gi) || []).length;
+      add(seq >= 4, 'Sequencing words: ' + seq + (seq >= 4 ? '. Good.' : '. Use more: first, next, after that, once, finally.'));
+      const pas = (txt.match(/\b(is|are|was|were|be|been|being)\s+(\w+ly\s+)?(\w+ed|made|built|put|cut|sent|sold|kept|left|held|brought|taken|done|set|fed|dug|ground|shut|spread|split|laid|grown|known|shown|given|thrown|drawn|chosen|frozen|broken|stolen|worn|torn|bought|caught|taught|found|got|won|spun|hung)\b/gi) || []).length;
+      const manMade = (t.proc.steps || []).filter(s => /\b(is|are)\s+\w+/i.test(s.label)).length >= (t.proc.steps || []).length / 2;
+      if (manMade) add(pas >= 3, 'Passive voice: ' + pas + (pas >= 3 ? '. Good for a man-made process.' : '. Use the passive for man-made processes: “The beans are roasted.”'));
+      const st = (t.proc.steps || []).filter(s => str(s.label)); const mentioned = st.filter(s => (s.label.toLowerCase().match(/[a-z]{4,}/g) || []).some(w => !/^(that|this|with|from|into|they|them|then|there|which|where|after|about)$/.test(w) && txt.toLowerCase().includes(w.slice(0, Math.max(4, w.length - 2))))).length;
+      add(mentioned >= st.length - 1, 'Stages covered: about ' + mentioned + ' of ' + st.length + (mentioned >= st.length - 1 ? '. Good.' : '. Describe every stage.'));
+    } else {
+      const charts = t.charts.slice(0, t.kind === 'combo' ? 2 : 1), years = new Set(), dataNums = [];
+      charts.forEach(c => { c.cats.forEach(k => { if (/^\d{4}$/.test(k.trim())) years.add(+k); (k.match(/\d+(\.\d+)?/g) || []).forEach(x => years.add(+x)); }); c.series.forEach(s => { (String(s.name).match(/\d+(\.\d+)?/g) || []).forEach(x => years.add(+x)); const v = s.values.filter(isNum); v.forEach(a => { dataNums.push(a); v.forEach(b => { if (a !== b) dataNums.push(Math.abs(a - b)); }); }); });
+        charts.forEach(c2 => c2.cats.forEach((_, i) => { const col = c2.series.map(s => s.values[i]).filter(isNum); col.forEach(a => col.forEach(b => { if (a !== b) dataNums.push(Math.abs(a - b)); })); })); });
+      const got = (txt.replace(/(\d),(\d{3})/g, '$1$2').match(/\d+(\.\d+)?/g) || []).map(Number).filter(x => !years.has(x));
+      const near = x => dataNums.some(d => Math.abs(d - x) <= Math.max(.6, Math.abs(d) * .03)) || dataNums.some(d => d > 0 && x > 0 && Math.abs(d / 1000 - x) <= Math.max(.06, d / 1000 * .03));
+      const good = got.filter(near), bad = got.filter(x => !near(x) && x > 4);
+      add(good.length >= 4, 'Figures from the diagram: ' + good.length + (good.length >= 4 ? '. Good: you support your points with data.' : '. Support your points with more figures from the diagram.'));
+      if (bad.length) add(false, 'Check these numbers against the diagram: ' + [...new Set(bad)].slice(0, 6).map(num).join(', ') + '.');
+      const cmp = (txt.match(/\b(than|compared|whereas|while|by contrast|in contrast|similarly|likewise|twice|three times|half|the (highest|lowest|largest|smallest|most|least)|higher|lower|more|less|fewer)\b/gi) || []).length;
+      add(cmp >= 4, 'Comparison language: ' + cmp + (cmp >= 4 ? '. Good.' : '. Make more comparisons: higher than, whereas, twice as many as.'));
+      const time = charts.some(c => c.type === 'line' || c.cats.every(k => /^\s*\d{4}\s*$/.test(k)));
+      if (time) { const tr = (txt.match(/\b(ris(e|es|ing)|rose|risen|increas\w*|gr(ew|ow|own|owth|owing)|climb\w*|f(ell|all|alls|allen|alling)|decreas\w*|declin\w*|drop\w*|dip\w*|peak\w*|plateau\w*|fluctuat\w*|stable|steady|steadily|remain\w*|level\w* off|doubl\w*|halv\w*)\b/gi) || []).length; add(tr >= 4, 'Language of change: ' + tr + (tr >= 4 ? '. Good.' : '. Describe the changes: rose sharply, fell slightly, peaked at.')); }
+    }
+    if (/\b(i think|i believe|in my opinion|i feel|personally|we should|this is (good|bad))\b/i.test(txt)) add(false, 'Task 1 doesn’t need your opinion. Report only what the diagram shows.');
+    if (/\b\w+n't\b|\b(it's|they're|there's|that's)\b/i.test(txt)) add(false, 'Use full forms in academic writing: “did not”, not “didn’t”.');
+    $('svFeedback').innerHTML = '<div class="box"><h3>Your checklist</h3><ul class="fbl">' + out.map(x => '<li class="' + (x.ok ? 'good' : 'tip') + '"><b>' + (x.ok ? '✓' : '!') + '</b><span>' + esc(x.s) + '</span></li>').join('') + '</ul><p class="hint">This checklist looks for common features of a good answer. It is not a band score: your teacher’s feedback matters most.</p></div>';
+    if (S.f) {
+      const f = features(t); let h = '';
+      if (f.length) h += '<div class="box"><h3>Key features</h3><p class="hint">Did your overview and details include these?</p><ul class="feats">' + f.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>';
+      if (str(t.model)) h += '<details class="more box"><summary>Show the model answer (' + wc(t.model) + ' words)</summary><p class="model">' + esc(t.model) + '</p></details>';
+      $('svAfter').innerHTML = h; $('svAfter').hidden = !h;
+    }
+    $('svFeedback').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('svCheck').addEventListener('click', checkWriting);
+  $('svClear').addEventListener('click', () => { if ($('svText').value.trim() && !window.confirm('Clear your answer? This can’t be undone.')) return; $('svText').value = ''; $('svFeedback').innerHTML = ''; $('svAfter').hidden = true; updateWc(); saveStudent(); });
+  $('svPrint').addEventListener('click', () => {
+    const S = stu(), t = S.t, txt = $('svText').value.trim(), name = $('stuName').value.trim(), cls = $('stuClass').value.trim();
+    doPrint('<div class="psheet"><div class="ps-top"><div class="ps-title"><p class="ps-eyebrow">Modern English Australia · IELTS-style Academic Writing</p><h1>Writing Task 1</h1><p class="ps-meta">' + esc(new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })) + '</p></div><div class="ps-name"><span>' + esc(name || 'Name ____________________') + '</span><span>' + esc(cls) + '</span></div></div>' +
+      examBox(t) + '<div class="ps-diag">' + renderTask(t, { bw: !!S.bw, labels: !!S.lb }) + '</div><div class="ps-break"></div><p class="ps-h">My answer (' + wc(txt) + ' words)</p><p class="model">' + esc(txt || '') + '</p>' + ($('svFeedback').innerHTML ? '<p class="ps-h">Checklist</p>' + $('svFeedback').innerHTML : '') + '</div>');
+  });
+
+  // ---------- teacher / student switch ----------
+  function setMode(m, quiet) {
+    m = m === 'student' ? 'student' : 'teacher';
+    document.body.classList.toggle('mode-teacher', m === 'teacher'); document.body.classList.toggle('mode-student', m === 'student');
+    document.querySelectorAll('input[name=mode]').forEach(r => { r.checked = r.value === m; });
+    if (!FROM_LINK) { try { localStorage.setItem(MODEKEY, m); } catch (e) {} }
+    if (m === 'student') { renderStudent(); resetTimer(); }
+    setBarH();
+    if (!quiet) toast(m === 'teacher' ? 'Teacher mode: build, print and project the task' : 'Student mode: this is what students see when they open your link');
+  }
+  document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => setMode(r.value)));
+  function validTask(x) {
+    if (!x || !KINDS.includes(x.kind)) return null;
+    const t = makeTask(x.kind); Object.assign(t, { about: str(x.about), task: str(x.task), model: str(x.model), minWords: Math.max(50, Math.min(400, +x.minWords || 150)), mins: Math.max(5, Math.min(90, +x.mins || 20)) });
+    if (x.kind === 'process') t.proc = { title: str((x.proc || {}).title), layout: (x.proc || {}).layout === 'cycle' ? 'cycle' : 'linear', steps: ((x.proc || {}).steps || []).slice(0, 14).map(s => ({ label: str(s.label), note: str(s.note) })) };
+    else t.charts = (x.charts || []).slice(0, 2).map(c => { const o = { type: CTYPES.includes(c.type) ? c.type : 'bar', title: str(c.title), unit: str(c.unit), xLabel: str(c.xLabel), yLabel: str(c.yLabel), source: str(c.source), cats: (c.cats || []).map(String), series: (c.series || []).map(s => ({ name: str(s.name), values: (s.values || []).map(v => isNum(v) ? v : null) })) }; fitChart(o); return o; });
+    if (x.kind !== 'process' && !t.charts.length) return null;
+    if (x.kind === 'combo' && t.charts.length < 2) t.charts.push(blankChart('pie'));
+    if (!t.task) t.task = standardTask(t);
+    return t;
+  }
+  async function openFromLink() {
+    const m = location.hash.match(/^#t=([zj][A-Za-z0-9_-]+)$/); if (!m) return false;
+    let d; try { d = await decodeShare(m[1]); } catch (e) { toast('This link could not be opened. Ask your teacher for a new one.'); return false; }
+    const t = validTask(d.t); if (!t) { toast('This link could not be opened. Ask your teacher for a new one.'); return false; }
+    FROM_LINK = true; shared = { t, bw: !!d.bw, lb: !!d.lb, l: !!d.l, f: !!d.f, off: Array.isArray(d.off) ? d.off : [] };
+    $('modeSeg').hidden = true; setMode('student', true); resetTimer();
+    document.title = 'Writing Task 1 · IELTS-style practice';
+    return true;
+  }
+  window.addEventListener('hashchange', () => { if (/^#t=/.test(location.hash)) location.reload(); });
+
+  // ---------- layout ----------
+  const bar = $('bar');
+  function setBarH() { document.documentElement.style.setProperty('--barh', (getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0) + 'px'); }
+  window.addEventListener('resize', setBarH);
+
+  // ---------- start up ----------
+  function renderAll() {
+    cur(); renderTabs(); renderGallery(); renderEditor(); renderPreview(); renderTaskFields();
+    $('bw').checked = !!state.bw; $('labels').checked = !!state.labels;
+    $('pLines').checked = state.print.lines !== false; $('pLang').checked = state.print.lang !== false; $('pTeacher').checked = !!state.print.teacher;
+    resetTimer();
+  }
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && s.work) {
+      const d = DEFAULTS(); state = Object.assign(d, s, { print: Object.assign(d.print, s.print), work: {}, prev: {} });
+      if (!KINDS.includes(state.kind)) state.kind = 'line';
+      KINDS.forEach(k => { const t = s.work[k] && validTask(s.work[k]); if (t) { t.taskEdited = !!s.work[k].taskEdited; t.from = s.work[k].from || ''; if (!t.taskEdited) t.task = standardTask(t); state.work[k] = t; } });
+      if (!Array.isArray(state.langOff)) state.langOff = [];
+    }
+  } catch (e) {}
+  renderAll(); setBarH();
+  openFromLink().then(opened => {
+    if (opened) return;
+    let m = 'teacher'; try { m = localStorage.getItem(MODEKEY) || 'teacher'; } catch (e) {}
+    setMode(/^#mode=student/.test(location.hash) ? 'student' : m, true);
+  });
+})();
+</script>
+
+<!-- me-site-footer: shared site links -->
+<style>footer.me-site-footer{display:block!important;text-align:center!important;box-sizing:border-box;width:100%;margin:0;padding:18px 16px 22px;font:14px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1d2433;border-top:1px solid rgba(0,0,0,.14)}footer.me-site-footer nav{margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}.me-site-footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}footer.me-site-footer p{margin:6px auto 0!important;font-size:12.5px;opacity:.75}@media print{.me-site-footer{display:none}}</style>
+<footer class="me-site-footer">
+  <nav aria-label="Site links"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></nav>
+  <p>&#169; Modern English Australia &#183; Koala Spies Sydney</p>
+</footer>
+</body>
+</html>
