@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://modernenglish.au/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://modernenglish.au/about.html</loc>
@@ -22,7 +22,11 @@
   </url>
   <url>
     <loc>https://modernenglish.au/blog.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://modernenglish.au/blog/i-dont-subscribe.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://modernenglish.au/blog/welcome-to-the-reel-world.html</loc>
