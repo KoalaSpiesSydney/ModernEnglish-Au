@@ -59,8 +59,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,700;8..60,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,700;8..60,800&display=swap"></noscript>
   <!-- Fonts used only by the themed game cards -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Cinzel:wght@700&family=Fredoka:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&family=Special+Elite&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Cinzel:wght@700&family=Fredoka:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&family=Special+Elite&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bitter:ital,wght@0,400;1,400&family=Bricolage+Grotesque:wght@700&family=Bungee&family=Cabin+Sketch:wght@700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Karla:ital,wght@0,400;0,700;1,400&family=Limelight&family=Lobster&family=Nunito:ital,wght@0,500;0,700;1,500&family=Orbitron:wght@700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@600;700&family=Space+Grotesk:wght@400;700&family=Special+Elite&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bitter:ital,wght@0,400;1,400&family=Bricolage+Grotesque:wght@700&family=Bungee&family=Cabin+Sketch:wght@700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400;700&family=Karla:ital,wght@0,400;0,700;1,400&family=Limelight&family=Lobster&family=Nunito:ital,wght@0,500;0,700;1,500&family=Orbitron:wght@700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@600;700&family=Space+Grotesk:wght@400;700&family=Special+Elite&display=swap"></noscript>
   <style>
     :root {
       --bg: #fffce6;
@@ -384,6 +384,7 @@
       font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.3rem);
       color: var(--ink); line-height: 1.25;
       overflow-wrap: break-word;
+      text-align: center; text-wrap: balance;
     }
     .game-card-desc {
       font-size: 0.92rem; color: var(--muted); line-height: 1.6; margin: 0;
@@ -396,7 +397,7 @@
     .game-card:hover .game-card-arrow { gap: 8px; }
 
     /* IN THE SANDBOX badge: the game is playable, but still being tested */
-    .game-card.is-sandbox .game-card-label { padding-right: 118px; letter-spacing: 1.5px; }
+    .game-card.is-sandbox .game-card-label { padding-right: 118px; letter-spacing: 1.2px; }
     .sandbox-badge {
       position: absolute; top: 16px; right: 16px; z-index: 2;
       font-family: var(--sans); font-size: 0.63rem; font-weight: 800;
@@ -406,6 +407,12 @@
       padding: 4px 11px; border-radius: 4px;
     }
     .sandbox-note { max-width: 760px; margin: 12px 0 0; font-size: 1rem; line-height: 1.65; color: var(--muted); }
+    /* the two groups of games */
+    .group-links { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 10px; }
+    .group-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+    .game-group { margin-top: 26px; scroll-margin-top: 20px; }
+    .game-group h2 { margin-bottom: 4px; }
+    .group-intro { max-width: 760px; margin: 0; font-size: 1rem; line-height: 1.65; color: var(--muted); }
     .sandbox-note strong { color: #7c2d12; }
 
     /* COMING SOON cards — not clickable until the game page is live */
@@ -522,62 +529,100 @@
     .game-card[class*="theme-"] .game-card-links a:hover { color: var(--t-ink, var(--ink)); }
     .game-card[class*="theme-"]:hover { border-color: var(--t-accent); }
 
-    /* ----- one theme per grammar game ----- */
-    /* The Great Conjugator: an airmail letter to Aunty Mavis */
-    .theme-post { --t-bg: repeating-linear-gradient(135deg, #c8102e 0 12px, #ffffff 12px 24px, #1d4f91 24px 36px, #ffffff 36px 48px) top / 100% 8px no-repeat, #fdf8ee;
-      --t-border: #d9c9a8; --t-accent: #9b1c1c; --t-ink: #1d2b4f; --t-muted: #4a4a55; --t-font: "Special Elite", var(--serif); }
-    .theme-post .game-card-title { font-weight: 400; }
-    .theme-post .game-card-label { font-family: "Special Elite", monospace; letter-spacing: 1px; font-weight: 400; }
+    /* ----- one theme per game: each tile copies its game's own fonts, colours and background ----- */
 
-    /* History Edition: a scroll in a bottle */
-    .theme-history { --t-bg: radial-gradient(circle at 18% 8%, #fdf4dc 0%, #f3e3ba 55%, #e8d09a 100%);
-      --t-border: #c9a96a; --t-accent: #7a4b12; --t-ink: #3b2410; --t-muted: #5a4632; --t-font: "Newsreader", var(--serif); }
-    .theme-history .game-card-title { font-style: italic; }
-    .theme-history .game-card-desc em { color: #3b2410; }
+    /* GRAMMAR AUCTIONS */
+    /* To Be and Not to Being: a black-and-white Shakespearean playbill */
+    .theme-state { --t-bg: radial-gradient(ellipse at 50% 30%, #f6f5f1 0%, #ebe9e3 60%, #dcd9d1 100%);
+      --t-border: #262626; --t-accent: #161616; --t-ink: #161616; --t-muted: #3a3833; --t-rule: #262626;
+      --t-font: "IM Fell English SC", Georgia, serif; --t-sub: "IM Fell English", Georgia, serif; --t-body: "IM Fell English", Georgia, serif; --t-size: 1.62rem; }
+    .theme-state .game-sub { font-style: italic; color: #5c5a54; }
+    .theme-state .game-card-desc { font-size: 1.04rem; line-height: 1.5; }
+    /* Homophones: a 1920s cinema title card in aged paper, amber and typewriter red */
+    .theme-homophones { --t-bg: radial-gradient(ellipse at 50% 0%, #fbf3e2 0%, #f0e3c8 60%, #e6d9bd 100%);
+      --t-border: #c8781f; --t-accent: #a8412b; --t-ink: #33302c; --t-muted: #4a3f30; --t-rule: #c8781f;
+      --t-font: "Limelight", Georgia, serif; --t-sub: "Special Elite", monospace; --t-body: "Bitter", Georgia, serif; --t-label: "Special Elite", monospace; --t-size: 1.5rem; }
+    .theme-homophones .game-sub { color: #a8412b; letter-spacing: 1px; }
+    .theme-homophones .game-card-desc { font-size: .88rem; }
+    /* Absolutely Champion: sky blue and confetti, a blue and gold ribbon */
+    .theme-champion { --t-bg:
+        linear-gradient(90deg, #0b2e6b, #0077c8) top / 100% 9px no-repeat, linear-gradient(#ffc72c, #ffc72c) 0 9px / 100% 3px no-repeat,
+        radial-gradient(circle at 20px 44px, #f5b83d 3px, transparent 3.6px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 48px 14px, #2eb872 3px, transparent 3.6px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 74px 40px, #e84a6a 3px, transparent 3.6px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 98px 10px, #8a63d2 3px, transparent 3.6px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 122px 34px, #0077c8 3px, transparent 3.6px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 146px 12px, #f5b83d 3px, transparent 3.6px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 140px 54px, #2eb872 3px, transparent 3.6px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 100px 58px, #ff7a1a 3px, transparent 3.6px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 52px 62px, #8a63d2 3px, transparent 3.6px) right 14px bottom 12px / 164px 72px no-repeat,
+        linear-gradient(180deg, #e6f3ff 0%, #f5f9ff 100%);
+      --t-border: #9cc3ea; --t-accent: #0067b3; --t-ink: #0b2e6b; --t-muted: #2c3a5c;
+      --t-font: "Bungee", Impact, sans-serif; --t-sub: "Oswald", sans-serif; --t-body: "Nunito", sans-serif; --t-label: "Oswald", sans-serif; --t-size: 1.32rem; }
+    .theme-champion .game-sub { color: #c73d08; text-transform: uppercase; letter-spacing: 1.2px; }
+    /* Absolutely Genius: chalk on a professor's blackboard */
+    .theme-genius { --t-bg: radial-gradient(ellipse at 28% 12%, rgba(255,255,255,.09), transparent 45%), radial-gradient(ellipse at 82% 84%, rgba(255,255,255,.06), transparent 42%), linear-gradient(160deg, #2a3933 0%, #1f2b27 70%);
+      --t-border: #f1efe6; --t-accent: #f4d35e; --t-ink: #f1efe6; --t-muted: #d5ddd8;
+      --t-font: "Cabin Sketch", cursive; --t-sub: "Kalam", cursive; --t-body: "Kalam", cursive; --t-label: "Kalam", cursive; --t-size: 1.72rem; }
+    .theme-genius .game-card-title a { color: #f4d35e; }
+    .theme-genius .game-sub { color: #f1efe6; }
 
-    /* Future Tenses: black and charcoal */
-    .theme-future { --t-bg: radial-gradient(circle at 85% 0%, #3d3d3d 0%, #222222 45%, #0b0b0b 100%);
-      --t-border: #3a3a3a; --t-accent: #d6d6d6; --t-ink: #ffffff; --t-muted: #cfcfcf; --t-font: "Fredoka", var(--sans); }
-    .theme-future .game-card-title { font-weight: 600; }
-    .theme-future .game-card-desc em { color: #ffffff; }
+    /* VERB CONJUGATORS */
+    /* The Great Conjugator (past tense): retro game show, mint sunburst, hot pink script, airmail edge */
+    .theme-post { --t-bg:
+        repeating-linear-gradient(135deg, #ec2f7b 0 12px, #fffdf4 12px 24px, #12a8a2 24px 36px, #fffdf4 36px 48px) top / 100% 9px no-repeat,
+        radial-gradient(ellipse at 50% 55%, rgba(255,253,244,.94) 25%, rgba(255,253,244,.5) 75%, transparent 100%),
+        repeating-conic-gradient(from 0deg at 50% 0%, #d3efe4 0 12deg, #fffbe9 12deg 24deg);
+      --t-border: #17a9a3; --t-accent: #0b7d79; --t-ink: #0f3b48; --t-muted: #24444e;
+      --t-font: "Lobster", cursive; --t-body: "Karla", sans-serif; --t-label: "Karla", sans-serif; --t-size: 1.95rem; }
+    .theme-post .game-card-title a { color: #e0226d; text-shadow: 1px 1px 0 #fffdf4, 2.5px 2.5px 0 #17a9a3; }
+    /* Jobs Edition: night-shift black and safety yellow */
+    .theme-jobs { --t-bg: radial-gradient(circle at 88% 0%, rgba(255,212,0,.20) 0%, transparent 46%), linear-gradient(160deg, #1a1c20 0%, #0d0f11 65%);
+      --t-border: #6b5a10; --t-accent: #ffd400; --t-ink: #ffffff; --t-muted: #d3d4d6;
+      --t-font: "Oswald", sans-serif; --t-label: "Oswald", sans-serif; --t-size: 1.62rem; }
+    .theme-jobs .game-card-title a { color: #ffd400; text-shadow: 0 0 16px rgba(255,212,0,.35); }
+    /* Job Interview Edition: crisp office white, sky and rose, navy type */
+    .theme-interview { --t-bg: radial-gradient(circle at 100% 0%, #dbe9fb 0%, transparent 55%), radial-gradient(circle at 0% 100%, #f7e3ea 0%, transparent 50%), #fbfdff;
+      --t-border: #b3cbe6; --t-accent: #0069a8; --t-ink: #0b2545; --t-muted: #34506f;
+      --t-font: "Poppins", sans-serif; --t-label: "Poppins", sans-serif; --t-size: 1.3rem; }
+    .theme-interview .game-card-desc strong { color: #d3143d; }
+    /* History Edition: an engraved black-and-white print */
+    .theme-history { --t-bg:
+        radial-gradient(ellipse at 50% 55%, rgba(250,250,250,.95) 30%, rgba(250,250,250,.55) 80%, transparent 100%),
+        repeating-conic-gradient(from 0deg at 50% 0%, #d2d2d2 0 12deg, #f6f6f6 12deg 24deg);
+      --t-border: #1a1a1a; --t-accent: #1a1a1a; --t-ink: #111111; --t-muted: #333333; --t-rule: #1a1a1a;
+      --t-font: "Abril Fatface", Georgia, serif; --t-sub: "Playfair Display", Georgia, serif; --t-body: "Karla", sans-serif; --t-label: "Karla", sans-serif; --t-size: 1.62rem; }
+    .theme-history .game-card-title a { text-shadow: 1px 1px 0 #f6f6f6, 2px 2px 0 #8a8a8a; }
+    .theme-history .game-sub { font-style: italic; text-shadow: none; }
+    /* Advanced Future: a dark cockpit, amber display type */
+    .theme-future { --t-bg: radial-gradient(circle at 14px 40px, rgba(255,255,255,.75) 1.2px, transparent 1.8px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 38px 12px, rgba(255,255,255,.75) 0.9px, transparent 1.5px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 66px 50px, rgba(255,255,255,.75) 1px, transparent 1.6px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 88px 22px, rgba(255,255,255,.75) 1.5px, transparent 2.1px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 112px 56px, rgba(255,255,255,.75) 0.9px, transparent 1.5px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 128px 14px, rgba(255,255,255,.75) 1px, transparent 1.6px) right 14px bottom 12px / 164px 72px no-repeat, radial-gradient(circle at 152px 38px, rgba(255,255,255,.75) 1.3px, transparent 1.9px) right 14px bottom 12px / 164px 72px no-repeat,
+        radial-gradient(circle at 88% 0%, rgba(227,166,70,.22) 0%, transparent 48%), linear-gradient(160deg, #1b1d22 0%, #0c0e11 65%);
+      --t-border: #5d4a27; --t-accent: #e3a646; --t-ink: #ffffff; --t-muted: #d3d4d6;
+      --t-font: "Orbitron", sans-serif; --t-sub: "Orbitron", sans-serif; --t-body: "Space Grotesk", sans-serif; --t-label: "Space Grotesk", sans-serif; --t-size: 1.2rem; }
+    .theme-future .game-card-title a { color: #e3a646; text-shadow: 0 0 16px rgba(227,166,70,.35); }
+    /* Mystery Edition: fog and lamplight, gold storybook serif */
+    .theme-mystery { --t-bg: radial-gradient(ellipse at 50% 108%, rgba(180,180,170,.20) 0%, transparent 52%), radial-gradient(circle at 12% 0%, rgba(227,166,70,.26) 0%, transparent 42%), linear-gradient(160deg, #17181a 0%, #0b0c0e 70%);
+      --t-border: #5d4a27; --t-accent: #e3a646; --t-ink: #f4ead6; --t-muted: #d6cfc0;
+      --t-font: "Playfair Display", Georgia, serif; --t-label: "Playfair Display", Georgia, serif; --t-size: 1.52rem; }
+    .theme-mystery .game-card-title a { color: #e3a646; }
+    /* Love Stories Edition: blush paper, plum type */
+    .theme-love { --t-bg: radial-gradient(circle at 100% 0%, #f9dbe6 0%, transparent 58%), radial-gradient(circle at 0% 100%, #fbe9e0 0%, transparent 52%), #fff7fa;
+      --t-border: #eab4c8; --t-accent: #9d174d; --t-ink: #3b0a2a; --t-muted: #5b3349;
+      --t-font: "Playfair Display", Georgia, serif; --t-label: "Playfair Display", Georgia, serif; --t-size: 1.52rem; }
+    .theme-love .game-card-desc strong { color: #cf1240; }
 
-    /* Gradable adjectives: very cold to absolutely boiling */
-    .theme-grade { --t-bg: linear-gradient(90deg, #4dabf7, #ffd43b 50%, #ff6b6b) top / 100% 7px no-repeat, #ffffff;
-      --t-border: #e3e6ee; --t-accent: #b42318; --t-ink: #1b1d33; --t-muted: #4b5563; }
-
-    /* Relative clauses: joining ideas */
-    .theme-relative { --t-bg: #eefaf3; --t-border: #a8d8bd; --t-accent: #1f6e46; --t-ink: #173b2a; --t-muted: #44574c; --t-font: "Newsreader", var(--serif); }
-
-    /* Jobs Edition: glacier blue */
-    .theme-jobs { --t-bg: linear-gradient(90deg, #0284c7, #059669 33%, #db2777 66%, #ea580c) top / 100% 7px no-repeat, #f4f7fb;
-      --t-border: #cfdbe9; --t-accent: #026aa7; --t-ink: #0b2545; --t-muted: #5a718c; --t-font: "Fredoka", var(--sans); }
-    .theme-jobs .game-card-title { font-weight: 600; }
-
-    /* Job Interview Edition: glacier blue */
-    .theme-interview { --t-bg: #e9eff7; --t-border: #b9cbe2; --t-accent: #e11d48; --t-ink: #0b2545; --t-muted: #4f6680; --t-font: "Fredoka", var(--sans); }
-    .theme-interview .game-card-title { font-weight: 600; }
-
-    /* Mystery Edition: black and gold */
-    .theme-mystery { --t-bg: radial-gradient(circle at 15% 0%, #2a2620 0%, #15140f 50%, #0b0c0e 100%);
-      --t-border: #4a4232; --t-accent: #e3a646; --t-ink: #f4ead6; --t-muted: #cfc4ae; --t-font: "Newsreader", var(--serif); }
-    .theme-mystery .game-card-title { font-style: italic; }
-    .theme-mystery .game-card-desc em { color: #f4ead6; }
-    .theme-mystery .game-card-links a { color: #e3a646; }
-
-    /* Love Stories Edition: rose pink, a page from a book */
-    .theme-love { --t-bg: radial-gradient(circle at 85% 0%, #ffffff 0%, #fdecf1 55%, #f9dbe5 100%);
-      --t-border: #f0bfd0; --t-accent: #9d174d; --t-ink: #3b0a2a; --t-muted: #6e4a5e; --t-font: "Newsreader", var(--serif); }
-    .theme-love .game-card-title { font-style: italic; }
-
-    /* More grammar games */
-    .theme-more { --t-bg: #fbf5ff; --t-border: #dcc6ef; --t-accent: #6f3596; --t-ink: #33204a; --t-muted: #574a66; }
+    /* the parts every theme shares */
+    .game-card[class*="theme-"] .game-card-title { font-size: var(--t-size, 1.4rem); font-weight: 700; line-height: 1.12; }
+    .theme-post .game-card-title, .theme-history .game-card-title, .theme-homophones .game-card-title, .theme-champion .game-card-title, .theme-state .game-card-title { font-weight: 400 !important; }
+    .game-card[class*="theme-"] .game-card-desc { font-family: var(--t-body, var(--sans)); }
+    .game-card[class*="theme-"] .game-card-label, .game-card[class*="theme-"] .game-card-links a { font-family: var(--t-label, var(--t-body, var(--sans))); }
+    .game-sub { display: block; margin-top: 5px; font-family: var(--t-sub, var(--t-font)); font-size: .62em; font-weight: 600; line-height: 1.25; letter-spacing: .4px; color: var(--t-ink); text-shadow: none; }
+    .colon { display: none; }
+    /* printed inner border, on the games that have one */
+    .game-card:is(.theme-state, .theme-history, .theme-homophones)::before,
+    .game-card:is(.theme-state, .theme-history, .theme-homophones):hover::before {
+      opacity: 1; width: auto; top: 5px; right: 5px; bottom: 5px; left: 5px;
+      background: none; border: 3px double var(--t-rule); border-radius: 2px; pointer-events: none;
+    }
 
     @media (hover: none) {
       .game-card[class*="theme-"]:hover { border-color: var(--t-border, var(--line)); }
     }
     /* ===== BOARD-GAME BOX LOOK =====
        Each card is drawn as the lid of a game box: a solid side edge
-       underneath (the box depth), a printed inner frame, and a soft
+       underneath (the box depth) and a soft
        shadow so it lifts off the page. Hover lifts the lid a little. */
     .game-card {
       --box-side: rgba(15,23,42,.28);                    /* fallback edge colour */
@@ -585,8 +630,6 @@
       border-radius: 7px;
       border-width: 2px !important;
       box-shadow:
-        inset 0 0 0 6px rgba(255,255,255,.45),           /* printed frame */
-        inset 0 0 0 7px rgba(0,0,0,.07),
         0 7px 0 var(--box-side),                         /* box side / depth */
         0 9px 0 rgba(0,0,0,.10),
         0 18px 26px -6px rgba(15,23,42,.30),             /* drop shadow */
@@ -597,26 +640,20 @@
     .game-card:hover {
       transform: translateY(-4px) rotate(-.4deg);
       box-shadow:
-        inset 0 0 0 6px rgba(255,255,255,.45),
-        inset 0 0 0 7px rgba(0,0,0,.07),
         0 9px 0 var(--box-side),
         0 11px 0 rgba(0,0,0,.10),
         0 28px 34px -8px rgba(15,23,42,.34),
         0 6px 14px rgba(15,23,42,.12);
     }
     .game-card:hover::before { opacity: 0; }
-    /* dark boxes: dimmer frame so it doesn't glare */
-    .theme-future, .theme-mystery, .theme-auction {
+    /* dark boxes: a black side edge */
+    .theme-future, .theme-mystery, .theme-jobs, .theme-genius {
       box-shadow:
-        inset 0 0 0 6px rgba(255,255,255,.07),
-        inset 0 0 0 7px rgba(255,255,255,.14),
         0 7px 0 #0c0608, 0 9px 0 rgba(0,0,0,.15),
         0 18px 26px -6px rgba(15,23,42,.40), 0 4px 10px rgba(15,23,42,.12);
     }
-    .game-card.theme-future:hover, .game-card.theme-mystery:hover, .game-card.theme-auction:hover {
+    .game-card.theme-future:hover, .game-card.theme-mystery:hover, .game-card.theme-jobs:hover, .game-card.theme-genius:hover {
       box-shadow:
-        inset 0 0 0 6px rgba(255,255,255,.07),
-        inset 0 0 0 7px rgba(255,255,255,.14),
         0 9px 0 #0c0608, 0 11px 0 rgba(0,0,0,.15),
         0 28px 34px -8px rgba(15,23,42,.45), 0 6px 14px rgba(15,23,42,.14);
     }
@@ -647,46 +684,16 @@
       .game-card:hover, .game-card[class*="theme-"]:hover { transform: none; }
     }
 
-    /* ===== GRAMMAR AUCTIONS =====
-       All auction cards are polished brown wood, like the furniture in a saleroom: the same
-       grain, shine, title font and fine inlaid border. Each lot sets only its wood
-       (light, middle, dark), its accent colour and its inlay:
-         <article class="game-card theme-auction lot-..."> */
-    .theme-auction {
-      --t-bg:
-        linear-gradient(112deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.05) 24%, transparent 42%, rgba(255,255,255,.07) 68%, transparent 84%),
-        repeating-linear-gradient(91.5deg, rgba(0,0,0,.13) 0 1px, transparent 1px 6px, rgba(0,0,0,.06) 6px 8px, transparent 8px 15px),
-        repeating-linear-gradient(88.7deg, rgba(255,214,160,.06) 0 2px, transparent 2px 19px, rgba(0,0,0,.10) 19px 21px, transparent 21px 37px),
-        linear-gradient(96deg, var(--wood-2) 0%, var(--wood-1) 22%, var(--wood-2) 46%, var(--wood-3) 64%, var(--wood-2) 82%, var(--wood-3) 100%);
-      --t-border: var(--wood-3); --t-ink: #fff7e8; --t-muted: #f1e3cc; --t-font: "Cinzel", var(--serif);
-    }
-    .game-card.theme-auction .game-card-title { font-weight: 700; font-size: 1.16rem; line-height: 1.32; letter-spacing: .3px; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
-    .game-card.theme-auction .game-card-desc em { color: var(--t-ink); }
-    .game-card.theme-auction::before {
-      opacity: 1; width: auto; top: 11px; right: 11px; bottom: 11px; left: 11px;
-      background: none; border: 1px solid var(--lot-inlay); border-radius: 2px; pointer-events: none;
-    }
-    /* State verbs, To Be and Not to Being: dark walnut, bone inlay */
-    .lot-state { --wood-1: #5a4030; --wood-2: #463124; --wood-3: #33231a; --t-accent: #f3ead8; --lot-inlay: rgba(243,234,216,.50); }
-    /* Homophones: red-brown mahogany, copper inlay */
-    .lot-homophones { --wood-1: #6f3520; --wood-2: #5b2a18; --wood-3: #431d10; --t-accent: #ffd3b3; --lot-inlay: rgba(255,201,161,.50); }
-    /* Absolutely Champion: golden-brown teak, medal-gold inlay */
-    .lot-champion { --wood-1: #6f4419; --wood-2: #5d3813; --wood-3: #45290d; --t-accent: #ffd968; --lot-inlay: rgba(255,217,104,.60); }
-    /* Absolutely Genius: brown oak from a professor's study, chalk-green inlay */
-    .lot-genius { --wood-1: #65492a; --wood-2: #513a20; --wood-3: #3b2915; --t-accent: #d3ebc4; --lot-inlay: rgba(211,235,196,.50); }
-
     /* Coming-soon cards wear their theme too, but stay flat: no lift on hover. */
     .game-card.is-soon, .game-card.is-soon[class*="theme-"] { border-style: dashed; cursor: default; }
     .game-card.is-soon:hover, .game-card.is-soon[class*="theme-"]:hover {
       transform: none; border-color: var(--t-border, rgba(14,40,97,.28));
       box-shadow:
-        inset 0 0 0 6px rgba(255,255,255,.45), inset 0 0 0 7px rgba(0,0,0,.07),
         0 7px 0 var(--box-side), 0 9px 0 rgba(0,0,0,.10),
         0 18px 26px -6px rgba(15,23,42,.30), 0 4px 10px rgba(15,23,42,.10);
     }
     .game-card.is-soon.theme-future:hover {
       box-shadow:
-        inset 0 0 0 6px rgba(255,255,255,.07), inset 0 0 0 7px rgba(255,255,255,.14),
         0 7px 0 #050505, 0 9px 0 rgba(0,0,0,.15),
         0 18px 26px -6px rgba(15,23,42,.40), 0 4px 10px rgba(15,23,42,.12);
     }
@@ -825,80 +832,33 @@
         </div>
       </figure>
 
-      <!-- GRAMMAR GAMES — first, so people find them straight away.
-           To add a game: copy an <article class="game-card"> block below, change the links, label, title
-           and description, give it a theme class (theme-… — the themes are in the <style> block, under
-           "one theme per grammar game"; for an auction use "theme-auction" plus a "lot-…" class), and add it to the ItemList at the bottom of the page.
-           Keep the cards in order of difficulty (A2 at the top, C1 at the bottom). -->
       <h2 id="games" class="games-h">Free Online Grammar Games for English Class</h2>
       </div>
       <p class="sandbox-note"><strong>In the sandbox:</strong> games with this label are still being tested. You can play them now, but you may come across a mistake. If you do, please <a href="contact.html">let me know</a>.</p>
-      <div class="game-grid">
-        <!-- Cards run in order of difficulty: elementary at the top, advanced at the bottom.
-             Live games are <article> blocks; COMING SOON cards are <div class="game-card is-soon …"> blocks.
-             To make a coming-soon card live: change it to an <article class="game-card theme-…"> block like
-             The Great Conjugator below (copy one and change its text and links), delete the soon-badge line,
-             and add it to the ItemList at the bottom of the page.
-             To flag a game that is still being tested, add "is-sandbox" to its class and
-             <span class="sandbox-badge">In the sandbox</span> as its first line. Remove both when testing is finished. -->
-
-        <!-- A2 · Elementary -->
-        <article class="game-card theme-post">
-          <span class="game-card-label">Team Game · A2</span>
-          <h3 class="game-card-title"><a href="grammargames/great-conjugator-past-tense.html">The Great Conjugator</a></h3>
-          <p class="game-card-desc">Elementary past verbs. Teams choose a letter from the post office box, post its verb back to the past, then fill in the postcard to Aunty Mavis with the past simple, past participle and -ing form. Get one wrong and another team can take over.</p>
-          <div class="game-card-links">
-            <a href="grammargames/great-conjugator-past-tense.html">Play <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="game-card is-sandbox theme-auction lot-state">
+      <nav class="group-links" aria-label="Types of game"><a href="#grammar-auctions">Grammar Auctions</a><a href="#verb-conjugators">Verb Conjugators</a></nav>
+      <!-- Two groups: Grammar Auctions, then Verb Conjugators. Cards run from easiest to hardest in each.
+           To add a game, copy an <article class="game-card"> block into the right group, change its links and
+           text, give it a theme class, and add it to the ItemList at the bottom of the page.
+           Still being tested? Add "is-sandbox" to its class and
+           <span class="sandbox-badge">In the sandbox</span> as its first line. Remove both when testing is finished. -->
+      <section class="game-group" aria-labelledby="grammar-auctions">
+        <h2 id="grammar-auctions">Grammar Auctions</h2>
+        <p class="group-intro">Teams bid on sentences they think are correct, and watch out for the forgeries.</p>
+        <div class="game-grid">
+        <article class="game-card is-sandbox theme-state">
           <span class="sandbox-badge">In the sandbox</span>
           <span class="game-card-label">State Verbs · A1–A2</span>
-          <h3 class="game-card-title"><a href="grammargames/stateverbauction.html">To Be and Not to Being: State Verbs Auction</a></h3>
+          <h3 class="game-card-title"><a href="grammargames/stateverbauction.html">To Be and Not to Being<span class="colon">:</span> <span class="game-sub">State Verbs Auction</span></a></h3>
           <p class="game-card-desc">Elementary state verbs. Teams become wealthy families and bid on sentences they think are correct, but some are forgeries with a state verb mistake: <em>I know</em>, not <em>I am knowing</em>; <em>this bag belongs to me</em>, not <em>is belonging</em>. Fix a forgery in the redemption round for double points.</p>
           <div class="game-card-links">
             <a href="grammargames/stateverbauction.html">Play <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
-        <article class="game-card is-sandbox theme-jobs">
-          <span class="sandbox-badge">In the sandbox</span>
-          <span class="game-card-label">Modal Verbs · A2</span>
-          <h3 class="game-card-title"><a href="grammargames/great-conjugator-jobs.html">The Great Conjugator: Jobs Edition</a></h3>
-          <p class="game-card-desc">For elementary (A2) classes, on the theme of jobs and professions. Teams choose a job, from firefighter and nurse to pilot and astronaut, and complete its profile with modal verbs for ability, permission and requests: <em>A vet <strong>can</strong> look after sick animals. <strong>Could you</strong> help me, please?</em></p>
-          <div class="game-card-links">
-            <a href="grammargames/great-conjugator-jobs.html">Play <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <!-- A2–B1 · Pre-intermediate -->
-        <article class="game-card is-sandbox theme-interview">
-          <span class="sandbox-badge">In the sandbox</span>
-          <span class="game-card-label">Team Game · A2–B1</span>
-          <h3 class="game-card-title"><a href="grammargames/great-conjugator-job-interview.html">The Great Conjugator: Job Interview Edition</a></h3>
-          <p class="game-card-desc">For pre-intermediate (A2–B1) classes, on the theme of job interviews. Teams choose a job, from barista to zookeeper, and complete the interview notes with the present perfect simple and continuous: <em>I <strong>have worked</strong> in a café for two years. How long <strong>have you been studying</strong> English?</em></p>
-          <div class="game-card-links">
-            <a href="grammargames/great-conjugator-job-interview.html">Play <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <!-- B1–B2 · Intermediate -->
-        <article class="game-card is-sandbox theme-auction lot-champion">
-          <span class="sandbox-badge">In the sandbox</span>
-          <span class="game-card-label">Adjectives · B1–B2</span>
-          <h3 class="game-card-title"><a href="grammargames/championauction.html">Absolutely Champion: Gradable Adjectives Auction</a></h3>
-          <p class="game-card-desc">For intermediate (B1–B2) classes, on the theme of international championships: the Olympics, Miss Universe, the World Cup and the world’s happiest country. Teams bid on sentences with gradable and extreme adjectives, but some are forgeries: <em>absolutely boiling</em>, not <em>very boiling</em>; <em>very cold</em>, not <em>absolutely cold</em>.</p>
-          <div class="game-card-links">
-            <a href="grammargames/championauction.html">Play <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <!-- All levels -->
-        <article class="game-card is-sandbox theme-auction lot-homophones">
+        <article class="game-card is-sandbox theme-homophones">
           <span class="sandbox-badge">In the sandbox</span>
           <span class="game-card-label">Homophones · A1–C1</span>
-          <h3 class="game-card-title"><a href="grammargames/homophone-grammar-auction.html">Grammar Auction: Homophones</a></h3>
+          <h3 class="game-card-title"><a href="grammargames/homophone-grammar-auction.html">Grammar Auction<span class="colon">:</span> <span class="game-sub">Homophones</span></a></h3>
           <p class="game-card-desc">Every sentence is for sale, but some are forgeries. Teams bid on the sentences they think are correct, then the reveal shows who bought a fake: <em>their</em> or <em>there</em>, <em>it&rsquo;s</em> or <em>its</em>, <em>principal</em> or <em>principle</em>. Beginner, intermediate and advanced levels.</p>
           <div class="game-card-links">
             <a href="grammargames/homophone-grammar-auction.html">Play <span aria-hidden="true">→</span></a>
@@ -906,62 +866,20 @@
           
         </article>
 
-        <!-- B2 · Upper intermediate -->
-        <article class="game-card theme-history">
-          <span class="game-card-label">Team Game · B2</span>
-          <h3 class="game-card-title"><a href="grammargames/great-conjugator-history.html">The Great Conjugator: History Edition</a></h3>
-          <p class="game-card-desc">
-            Past simple, present perfect or past perfect? Teams open a bottle, read the scroll about a famous explorer,
-            inventor, writer, painter, ruler or civilisation, and fill in each gap with the right form of the verb:
-            <em>Darwin <strong>sailed</strong> around the world. Before the voyage, he <strong>had studied</strong> at Cambridge.
-            Scientists <strong>have discussed</strong> his ideas ever since.</em>
-          </p>
-          <div class="game-card-links">
-            <a href="grammargames/great-conjugator-history.html">Play <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <!-- B2–C1 · Upper intermediate to advanced -->
-        <article class="game-card is-sandbox theme-future">
+        <article class="game-card is-sandbox theme-champion">
           <span class="sandbox-badge">In the sandbox</span>
-          <span class="game-card-label">Team Game · B2–C1</span>
-          <h3 class="game-card-title"><a href="grammargames/great-conjugator-advanced-future.html">The Great Conjugator: Advanced Future</a></h3>
-          <p class="game-card-desc">
-            Future continuous, future perfect or future perfect continuous? Teams choose a floating science-fiction film
-            and complete the transmission to Captain Nova:
-            <em>In WALL-E, the film predicts that in the year 2805, humans <strong>will be living</strong> on a giant spaceship. By then, a little robot
-            <strong>will have cleaned</strong> the rubbish from whole cities.</em>
-          </p>
+          <span class="game-card-label">Adjectives · B1–B2</span>
+          <h3 class="game-card-title"><a href="grammargames/championauction.html">Absolutely&nbsp;Champion<span class="colon">:</span> <span class="game-sub">Gradable Adjectives Auction</span></a></h3>
+          <p class="game-card-desc">For intermediate (B1–B2) classes, on the theme of international championships: the Olympics, Miss Universe, the World Cup and the world’s happiest country. Teams bid on sentences with gradable and extreme adjectives, but some are forgeries: <em>absolutely boiling</em>, not <em>very boiling</em>; <em>very cold</em>, not <em>absolutely cold</em>.</p>
           <div class="game-card-links">
-            <a href="grammargames/great-conjugator-advanced-future.html">Play <span aria-hidden="true">→</span></a>
+            <a href="grammargames/championauction.html">Play <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
-        <article class="game-card is-sandbox theme-mystery">
-          <span class="sandbox-badge">In the sandbox</span>
-          <span class="game-card-label">Modals of Deduction · B2–C1</span>
-          <h3 class="game-card-title"><a href="grammargames/great-conjugator-mystery.html">The Great Conjugator: Mystery Edition</a></h3>
-          <p class="game-card-desc">For upper-intermediate to advanced (B2–C1) classes, on the theme of real, fictional and mythical mysteries, from the Mary Celeste and Amelia Earhart to Sherlock Holmes and the Loch Ness Monster. Teams solve each case with modal verbs of deduction and speculation: <em>it <strong>must have been</strong></em>, <em>it <strong>might be</strong></em>, <em>it <strong>can’t have been</strong></em>.</p>
-          <div class="game-card-links">
-            <a href="grammargames/great-conjugator-mystery.html">Play <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="game-card is-sandbox theme-love">
-          <span class="sandbox-badge">In the sandbox</span>
-          <span class="game-card-label">Team Game · B2–C1</span>
-          <h3 class="game-card-title"><a href="grammargames/great-conjugator-love-stories.html">The Great Conjugator: Love Stories Edition</a></h3>
-          <p class="game-card-desc">For upper-intermediate to advanced (B2–C1) classes, on the theme of how famous couples met, in films, books, real life and myth, from Romeo and Juliet to Frida Kahlo and Diego Rivera. Teams tell each love story with the perfect and continuous tenses: <em>Jane Eyre first met Mr Rochester while she <strong>was walking</strong> to the village. She <strong>had never seen</strong> her employer before.</em></p>
-          <div class="game-card-links">
-            <a href="grammargames/great-conjugator-love-stories.html">Play <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <!-- C1 · Advanced -->
-        <article class="game-card is-sandbox theme-auction lot-genius">
+        <article class="game-card is-sandbox theme-genius">
           <span class="sandbox-badge">In the sandbox</span>
           <span class="game-card-label">Adjectives · C1 · IELTS &amp; PTE</span>
-          <h3 class="game-card-title"><a href="grammargames/gradableauction.html">Absolutely Genius: Gradable Adjectives Auction</a></h3>
+          <h3 class="game-card-title"><a href="grammargames/gradableauction.html">Absolutely&nbsp;Genius<span class="colon">:</span> <span class="game-sub">Gradable Adjectives Auction</span></a></h3>
           <p class="game-card-desc">For advanced (C1) classes and IELTS or PTE preparation, on the theme of great minds: teams become families of genius, from the Curies to the Einsteins, and bid on sentences about famous scientists, inventors and artists. The grammar is gradable and extreme adjectives, and some sentences are forgeries: <em>absolutely astonishing</em> is right, but <em>very unique</em> and <em>absolutely interesting</em> are not.</p>
           <div class="game-card-links">
             <a href="grammargames/gradableauction.html">Play <span aria-hidden="true">→</span></a>
@@ -979,8 +897,92 @@
             <a class="tt-ad-link" href="teachertools/TeacherToolDirectory.html">See all teacher tools →</a>
           </div>
         </aside>
+        </div>
+      </section>
 
-      </div>
+      <section class="game-group" aria-labelledby="verb-conjugators">
+        <h2 id="verb-conjugators">Verb Conjugators</h2>
+        <p class="group-intro">The Great Conjugator series: teams complete each story, letter or case with the right form of the verb.</p>
+        <div class="game-grid">
+        <article class="game-card theme-post">
+          <span class="game-card-label">Team Game · A2</span>
+          <h3 class="game-card-title"><a href="grammargames/great-conjugator-past-tense.html">The Great Conjugator</a></h3>
+          <p class="game-card-desc">Elementary past verbs. Teams choose a letter from the post office box, post its verb back to the past, then fill in the postcard to Aunty Mavis with the past simple, past participle and -ing form. Get one wrong and another team can take over.</p>
+          <div class="game-card-links">
+            <a href="grammargames/great-conjugator-past-tense.html">Play <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="game-card is-sandbox theme-jobs">
+          <span class="sandbox-badge">In the sandbox</span>
+          <span class="game-card-label">Modal Verbs · A2</span>
+          <h3 class="game-card-title"><a href="grammargames/great-conjugator-jobs.html">The Great Conjugator<span class="colon">:</span> <span class="game-sub">Jobs Edition</span></a></h3>
+          <p class="game-card-desc">For elementary (A2) classes, on the theme of jobs and professions. Teams choose a job, from firefighter and nurse to pilot and astronaut, and complete its profile with modal verbs for ability, permission and requests: <em>A vet <strong>can</strong> look after sick animals. <strong>Could you</strong> help me, please?</em></p>
+          <div class="game-card-links">
+            <a href="grammargames/great-conjugator-jobs.html">Play <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="game-card is-sandbox theme-interview">
+          <span class="sandbox-badge">In the sandbox</span>
+          <span class="game-card-label">Team Game · A2–B1</span>
+          <h3 class="game-card-title"><a href="grammargames/great-conjugator-job-interview.html">The Great Conjugator<span class="colon">:</span> <span class="game-sub">Job Interview Edition</span></a></h3>
+          <p class="game-card-desc">For pre-intermediate (A2–B1) classes, on the theme of job interviews. Teams choose a job, from barista to zookeeper, and complete the interview notes with the present perfect simple and continuous: <em>I <strong>have worked</strong> in a café for two years. How long <strong>have you been studying</strong> English?</em></p>
+          <div class="game-card-links">
+            <a href="grammargames/great-conjugator-job-interview.html">Play <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="game-card theme-history">
+          <span class="game-card-label">Team Game · B2</span>
+          <h3 class="game-card-title"><a href="grammargames/great-conjugator-history.html">The Great Conjugator<span class="colon">:</span> <span class="game-sub">History Edition</span></a></h3>
+          <p class="game-card-desc">
+            Past simple, present perfect or past perfect? Teams open a bottle, read the scroll about a famous explorer,
+            inventor, writer, painter, ruler or civilisation, and fill in each gap with the right form of the verb:
+            <em>Darwin <strong>sailed</strong> around the world. Before the voyage, he <strong>had studied</strong> at Cambridge.
+            Scientists <strong>have discussed</strong> his ideas ever since.</em>
+          </p>
+          <div class="game-card-links">
+            <a href="grammargames/great-conjugator-history.html">Play <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="game-card is-sandbox theme-future">
+          <span class="sandbox-badge">In the sandbox</span>
+          <span class="game-card-label">Team Game · B2–C1</span>
+          <h3 class="game-card-title"><a href="grammargames/great-conjugator-advanced-future.html">The Great Conjugator<span class="colon">:</span> <span class="game-sub">Advanced Future</span></a></h3>
+          <p class="game-card-desc">
+            Future continuous, future perfect or future perfect continuous? Teams choose a floating science-fiction film
+            and complete the transmission to Captain Nova:
+            <em>In WALL-E, the film predicts that in the year 2805, humans <strong>will be living</strong> on a giant spaceship. By then, a little robot
+            <strong>will have cleaned</strong> the rubbish from whole cities.</em>
+          </p>
+          <div class="game-card-links">
+            <a href="grammargames/great-conjugator-advanced-future.html">Play <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="game-card is-sandbox theme-mystery">
+          <span class="sandbox-badge">In the sandbox</span>
+          <span class="game-card-label">Modals of Deduction · B2–C1</span>
+          <h3 class="game-card-title"><a href="grammargames/great-conjugator-mystery.html">The Great Conjugator<span class="colon">:</span> <span class="game-sub">Mystery Edition</span></a></h3>
+          <p class="game-card-desc">For upper-intermediate to advanced (B2–C1) classes, on the theme of real, fictional and mythical mysteries, from the Mary Celeste and Amelia Earhart to Sherlock Holmes and the Loch Ness Monster. Teams solve each case with modal verbs of deduction and speculation: <em>it <strong>must have been</strong></em>, <em>it <strong>might be</strong></em>, <em>it <strong>can’t have been</strong></em>.</p>
+          <div class="game-card-links">
+            <a href="grammargames/great-conjugator-mystery.html">Play <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="game-card is-sandbox theme-love">
+          <span class="sandbox-badge">In the sandbox</span>
+          <span class="game-card-label">Team Game · B2–C1</span>
+          <h3 class="game-card-title"><a href="grammargames/great-conjugator-love-stories.html">The Great Conjugator<span class="colon">:</span> <span class="game-sub">Love Stories Edition</span></a></h3>
+          <p class="game-card-desc">For upper-intermediate to advanced (B2–C1) classes, on the theme of how famous couples met, in films, books, real life and myth, from Romeo and Juliet to Frida Kahlo and Diego Rivera. Teams tell each love story with the perfect and continuous tenses: <em>Jane Eyre first met Mr Rochester while she <strong>was walking</strong> to the village. She <strong>had never seen</strong> her employer before.</em></p>
+          <div class="game-card-links">
+            <a href="grammargames/great-conjugator-love-stories.html">Play <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        </div>
+      </section>
 
       <hr class="divider">
 
@@ -1092,18 +1094,18 @@
       "@type": "ItemList",
       "name": "Grammar games",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "The Great Conjugator: elementary past verbs (A2)", "url": "https://modernenglish.au/grammargames/great-conjugator-past-tense.html" },
-        { "@type": "ListItem", "position": 2, "name": "To Be and Not to Being: state verbs grammar auction (A1–A2)", "url": "https://modernenglish.au/grammargames/stateverbauction.html" },
-        { "@type": "ListItem", "position": 3, "name": "The Great Conjugator: Jobs Edition, modal verbs for ability, permission and requests (A2)", "url": "https://modernenglish.au/grammargames/great-conjugator-jobs.html" },
-        { "@type": "ListItem", "position": 4, "name": "The Great Conjugator: Job Interview Edition, present perfect simple and continuous (A2–B1)", "url": "https://modernenglish.au/grammargames/great-conjugator-job-interview.html" },
-        { "@type": "ListItem", "position": 5, "name": "Absolutely Champion: gradable adjectives grammar auction (B1–B2)", "url": "https://modernenglish.au/grammargames/championauction.html" },
-        { "@type": "ListItem", "position": 6, "name": "Grammar Auction: Homophones, their or there, it's or its (all levels)", "url": "https://modernenglish.au/grammargames/homophone-grammar-auction.html" },
-        { "@type": "ListItem", "position": 7, "name": "The Great Conjugator: History Edition, past simple, present perfect and past perfect (B2)", "url": "https://modernenglish.au/grammargames/great-conjugator-history.html" },
-        { "@type": "ListItem", "position": 8, "name": "The Great Conjugator: Advanced Future, future continuous, future perfect and future perfect continuous (B2–C1)", "url": "https://modernenglish.au/grammargames/great-conjugator-advanced-future.html" },
-        { "@type": "ListItem", "position": 9, "name": "The Great Conjugator: Mystery Edition, modal verbs of deduction and speculation (B2–C1)", "url": "https://modernenglish.au/grammargames/great-conjugator-mystery.html" },
-        { "@type": "ListItem", "position": 10, "name": "The Great Conjugator: Love Stories Edition, perfect and continuous tenses (B2–C1)", "url": "https://modernenglish.au/grammargames/great-conjugator-love-stories.html" },
-        { "@type": "ListItem", "position": 11, "name": "Absolutely Genius: gradable adjectives grammar auction (C1, IELTS)", "url": "https://modernenglish.au/grammargames/gradableauction.html" },
-        { "@type": "ListItem", "position": 12, "name": "Make Your Own Grammar Auction (teacher tool)", "url": "https://modernenglish.au/teachertools/bespoke-grammar-auction-maker.html" }
+        { "@type": "ListItem", "position": 1, "name": "To Be and Not to Being: state verbs grammar auction (A1–A2)", "url": "https://modernenglish.au/grammargames/stateverbauction.html" },
+        { "@type": "ListItem", "position": 2, "name": "Grammar Auction: Homophones, their or there, it's or its (all levels)", "url": "https://modernenglish.au/grammargames/homophone-grammar-auction.html" },
+        { "@type": "ListItem", "position": 3, "name": "Absolutely Champion: gradable adjectives grammar auction (B1–B2)", "url": "https://modernenglish.au/grammargames/championauction.html" },
+        { "@type": "ListItem", "position": 4, "name": "Absolutely Genius: gradable adjectives grammar auction (C1, IELTS)", "url": "https://modernenglish.au/grammargames/gradableauction.html" },
+        { "@type": "ListItem", "position": 5, "name": "Make Your Own Grammar Auction (teacher tool)", "url": "https://modernenglish.au/teachertools/bespoke-grammar-auction-maker.html" },
+        { "@type": "ListItem", "position": 6, "name": "The Great Conjugator: elementary past verbs (A2)", "url": "https://modernenglish.au/grammargames/great-conjugator-past-tense.html" },
+        { "@type": "ListItem", "position": 7, "name": "The Great Conjugator: Jobs Edition, modal verbs for ability, permission and requests (A2)", "url": "https://modernenglish.au/grammargames/great-conjugator-jobs.html" },
+        { "@type": "ListItem", "position": 8, "name": "The Great Conjugator: Job Interview Edition, present perfect simple and continuous (A2–B1)", "url": "https://modernenglish.au/grammargames/great-conjugator-job-interview.html" },
+        { "@type": "ListItem", "position": 9, "name": "The Great Conjugator: History Edition, past simple, present perfect and past perfect (B2)", "url": "https://modernenglish.au/grammargames/great-conjugator-history.html" },
+        { "@type": "ListItem", "position": 10, "name": "The Great Conjugator: Advanced Future, future continuous, future perfect and future perfect continuous (B2–C1)", "url": "https://modernenglish.au/grammargames/great-conjugator-advanced-future.html" },
+        { "@type": "ListItem", "position": 11, "name": "The Great Conjugator: Mystery Edition, modal verbs of deduction and speculation (B2–C1)", "url": "https://modernenglish.au/grammargames/great-conjugator-mystery.html" },
+        { "@type": "ListItem", "position": 12, "name": "The Great Conjugator: Love Stories Edition, perfect and continuous tenses (B2–C1)", "url": "https://modernenglish.au/grammargames/great-conjugator-love-stories.html" }
       ]
     }
   ]
