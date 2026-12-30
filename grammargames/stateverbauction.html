@@ -1,12 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-AU">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="renderer" content="webkit" />
-<meta name="format-detection" content="telephone=no" />
-<meta name="theme-color" content="#111111" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="yiFsKK4r7ZLeRZV6S8tbLCaE0a-AOniFhLknWu3308w" />
+<meta name="format-detection" content="telephone=no">
 
 <!-- Consent Mode v2: ad and analytics cookies start "denied" for visitors in the EEA, UK and Switzerland
      until they accept in Google's consent message (AdSense › Privacy & messaging). -->
@@ -28,25 +26,23 @@
   gtag('config', 'G-HCH5CJD2ZS');
 </script>
 
-<meta name="google-site-verification" content="yiFsKK4r7ZLeRZV6S8tbLCaE0a-AOniFhLknWu3308w" />
-
 <title>State Verbs Grammar Auction (A1–A2): To Be and Not to Being</title>
-<meta name="description" content="Free ESL state verbs game for A1–A2 classes. Teams bid on sentences, then spot forgeries like &ldquo;I am knowing&rdquo;. Works on any classroom screen." />
-<meta property="og:title" content="State Verbs Grammar Auction (A1–A2): To Be and Not to Being" />
-<meta property="og:description" content="Every sentence is for sale. Some are forgeries. A team auction game on know, like, want, have and other state verbs." />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Modern English Australia" />
-<meta property="og:locale" content="en_AU" />
-<!-- ▶ To use a screenshot of this game instead, upload a 1200×630 image and change this address -->
-<meta property="og:image" content="https://modernenglish.au/og-image.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The state verbs grammar auction game on a classroom screen" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://modernenglish.au/og-image.jpg" />
-<!-- ▶ Change these two lines if you upload the page somewhere else -->
-<meta property="og:url" content="https://modernenglish.au/grammargames/stateverbauction.html" />
-<link rel="canonical" href="https://modernenglish.au/grammargames/stateverbauction.html" />
+<meta name="description" content="Free ESL state verbs game for A1–A2 classes. Teams bid on sentences, then spot forgeries like “I am knowing”. Works on any classroom screen.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://modernenglish.au/grammargames/stateverbauction.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://modernenglish.au/grammargames/stateverbauction.html">
+<meta property="og:site_name" content="Modern English Australia">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="State Verbs Grammar Auction (A1–A2): To Be and Not to Being">
+<meta property="og:description" content="Every sentence is for sale. Some are forgeries. A team auction game on know, like, want, have and other state verbs.">
+<meta property="og:image" content="https://modernenglish.au/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The state verbs grammar auction game on a classroom screen">
+<meta name="twitter:image" content="https://modernenglish.au/og-image.jpg">
+<meta name="theme-color" content="#111111">
+<meta name="twitter:card" content="summary_large_image">
 
 <script type="application/ld+json">
 {
@@ -113,6 +109,7 @@
 }
 </script>
 
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Silent-film type: Limelight = 1920s title cards · Special Elite = typewriter intertitle · Bitter = readable slab body -->
@@ -147,6 +144,11 @@
     --body-font:'Bitter',Georgia,'Times New Roman',serif;                    /* everything you actually read */
     --headline:#33302c;    /* charcoal for headings & labels */
     --brand-orange:#ff7a1a;/* Modern English Australia brand orange (header) */
+    --title-spacing:2px;   /* letter spacing of the big title */
+    --label-spacing:3px;   /* letter spacing of small labels */
+    --pick:var(--h2);      /* chosen level, hovered links */
+    --field:#fffdf7;       /* team name boxes */
+    --start-shadow:0 3px 6px rgba(0,0,0,.45), 0 12px 28px rgba(0,0,0,.6);   /* "Open the catalogue" */
     color-scheme:light;
   }
   *{ box-sizing:border-box; }
@@ -157,7 +159,7 @@
     opacity:0.5;           /* ← turn this up/down to taste (0 = invisible, 1 = full) */
     z-index:0; pointer-events:none; }
   header, main, footer{ position:relative; z-index:1; }
-  html{ height:100%; background:var(--bg); }
+  html{ height:100%; background:var(--bg); font-size:clamp(100%, min(2.1vh, 2vw), 137%); }   /* everything grows a little on big screens */
   body{ margin:0; font-family:var(--body-font); background:var(--bg); color:var(--ink); display:flex; flex-direction:column; min-height:100%; -webkit-text-size-adjust:100%; text-size-adjust:100%; line-height:1.5; }
   button{ font:inherit; cursor:pointer; }
   h1,h2,h3{ text-wrap:balance; }
@@ -184,18 +186,19 @@
     .qr-wrap{ top:8px; left:8px; flex-direction:column; }
   }
 
-  /* ===== Main ===== */
-  main{ flex:1; text-align:center; width:100%; max-width:1200px; margin:0 auto; padding-block:2rem 3rem;
+  /* ===== Page body: title line, info line, then the game ===== */
+  main{ flex:1; display:flex; flex-direction:column; text-align:center; width:100%; max-width:75rem; margin:0 auto; padding-block:1rem .6rem;
     padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
-  h1{ font-family:var(--display-font); font-weight:400; color:var(--headline); letter-spacing:2px; margin:1rem 0 0; font-size:clamp(1.5rem,3vw,2.2rem); }
-  .tagline{ max-width:700px; margin:.5rem auto .8rem; opacity:.9; }
+  h1{ font-family:var(--display-font); font-weight:400; color:var(--headline); letter-spacing:var(--title-spacing); margin:0; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.2; }
+  h1 .sub{ display:inline-block; margin-left:.6em; font-size:.6em; letter-spacing:.5px; }
+  .infobar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 .8rem; margin:.2rem 0 .6rem; font-size:.95rem; }
+  .tagline{ margin:0; opacity:.9; }
   .help-link{ font-family:var(--accent-font); background:none; border:none; color:var(--headline); text-decoration:underline; text-underline-offset:4px; font-weight:700; padding:0; }
-  .controls{ margin:0 0 1rem; }
   .btn-sound{ appearance:none; background:none; border:none; color:var(--headline); padding:.4rem .6rem; font-family:var(--brand-font); font-size:.78rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; opacity:.8; }
   .btn-sound[aria-pressed="false"]{ opacity:.5; }
   :focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
 
-  .topbar{ display:flex; justify-content:flex-end; margin:0 auto 1rem; }
+  .topbar{ display:flex; justify-content:flex-end; margin:0 0 .5rem; }
   .reset{ font-family:var(--accent-font); font-size:.8rem; background:none; border:1px solid var(--edge); color:var(--grey); padding:.3rem .7rem; border-radius:5px; }
   .reset.warn{ border-color:var(--h2); color:var(--h2); }
 
@@ -211,44 +214,51 @@
   .kicker{ font-family:var(--accent-font); color:var(--h2); font-size:.8rem; letter-spacing:3px; text-transform:uppercase; margin:0 0 .4rem; }
   h2.sec{ font-family:var(--display-font); font-weight:400; color:var(--headline); letter-spacing:1px; font-size:clamp(1.4rem,3.5vw,1.9rem); margin:0; }
   .lede{ max-width:62ch; margin:.6rem auto 0; }
-  .label{ font-family:var(--accent-font); color:var(--h2); font-size:.85rem; letter-spacing:3px; text-transform:uppercase; margin:2rem 0 .9rem; font-weight:400; }
   .note{ color:var(--grey); font-size:.92rem; margin:0; }
   .gap{ height:1.6rem; }
 
-  /* ===== Setup ===== */
-  /* level buttons + the drop-down details pill */
-  .levels{ display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; }
-  .lvl{ font-family:var(--accent-font); font-size:1.02rem; background:var(--paper); color:var(--headline); border:2px solid var(--accent); border-radius:999px; padding:.65rem 1.4rem; display:inline-flex; align-items:center; gap:.6rem; transition:all .25s ease; }
+  /* ===== Setup: one line for level + number of teams, then the team names ===== */
+  #app:has(> .setup), .setup{ flex:1; display:flex; flex-direction:column; }
+  .setupbar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.3rem .8rem; padding:.35rem 0; }
+  .label{ font-family:var(--accent-font); color:var(--h2); font-size:.85rem; letter-spacing:var(--label-spacing); text-transform:uppercase; font-weight:400; margin:0; }
+  .levels{ display:flex; flex-wrap:wrap; justify-content:center; gap:0 .8rem; margin-right:1.2rem; }
+  /* levels are clickable text; the chosen one is bold with a thick underline */
+  .lvl{ appearance:none; background:none; border:0; padding:.65rem .7rem; display:inline-flex; align-items:center; gap:.6rem; font-family:var(--accent-font); font-size:1.15rem; color:var(--grey); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; }
+  .lvl[aria-pressed="true"]{ color:var(--pick); font-weight:700; text-decoration-thickness:3px; }
+  @media (hover:hover){ .lvl:hover{ color:var(--pick); } }
   .lvl .chev{ font-size:.75rem; transition:transform .25s ease; }
-  .lvl[aria-pressed="true"]{ background:var(--accent); color:var(--paper); box-shadow:0 2px 6px rgba(0,0,0,.25); }
   .lvl[aria-expanded="true"] .chev{ transform:rotate(180deg); }
-  @media (hover:hover){ .lvl[aria-pressed="false"]:hover{ background:var(--tint); } }
-  .lvlpill{ max-width:720px; margin:1rem auto 0; background:var(--paper); border:2px solid var(--accent); border-radius:28px; padding:1.1rem 1.6rem 1.2rem; text-align:left; box-shadow:0 10px 24px rgba(0,0,0,.12); animation:drop .28s ease-out; }
+  .stepper{ display:flex; align-items:center; gap:6px; }
+  .stepper button{ width:2.5rem; height:2.5rem; border-radius:50%; border:2px solid var(--accent); background:var(--paper); color:var(--headline); font-size:1.2rem; line-height:1; }
+  .stepper .n{ font-family:var(--display-font); font-size:1.5rem; min-width:1.4em; text-align:center; color:var(--headline); }
+  /* names + start button sit centred in whatever height is left */
+  .teams{ display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(8px,1.8vh,20px) clamp(20px,2.4vw,40px); margin-top:auto; padding-top:14px; }
+  .trow{ display:grid; grid-template-columns:auto auto; gap:10px; align-items:center; }
+  .paddle{ width:2.5rem; height:2.5rem; border-radius:50%; background:var(--felt); color:var(--accent-2); border:2px solid var(--accent); display:grid; place-items:center; font-family:'Bevan',Georgia,serif; font-size:1.1rem; flex:none; }
+  .trow select{ width:auto; field-sizing:content; max-width:100%; padding:8px 10px; background:var(--field); color:var(--ink); border:1px solid var(--edge); border-radius:8px; font-family:var(--body-font); font-size:1.05rem; }
+  .setup .note{ margin-top:clamp(.6rem,1.8vh,1.4rem); }
+  .start{ align-self:center; margin:clamp(.8rem,3.2vh,2.2rem) 0 auto; font-size:1.15rem; box-shadow:var(--start-shadow); }
+  @media (max-width:600px){ .levels{ margin-right:0; } }
+  .lvlpill{ width:100%; max-width:45rem; margin:.6rem auto 0; background:var(--paper); border:2px solid var(--accent); border-radius:28px; padding:1.1rem 1.6rem 1.2rem; text-align:left; box-shadow:0 10px 24px rgba(0,0,0,.12); animation:drop .28s ease-out; }
   @keyframes drop{ from{ transform:translateY(-10px); opacity:.2; } to{ transform:none; opacity:1; } }
   .lvlpill .band{ font-family:var(--accent-font); font-size:.78rem; letter-spacing:2px; text-transform:uppercase; color:var(--h2); }
   .lvlpill h4{ font-family:var(--display-font); font-weight:400; font-size:1.35rem; color:var(--headline); letter-spacing:1px; margin:.1rem 0 .4rem; }
   .lvlpill p{ margin:0 0 .5rem; }
   .lvlpill ul{ margin:.2rem 0 0; padding-left:1.1em; display:grid; gap:4px; }
   .lvlpill .terms{ font-family:var(--accent-font); color:var(--grey); font-size:.9rem; }
-  .lvlhint{ margin:.8rem 0 0; color:var(--grey); font-size:.9rem; font-style:italic; }
-  .stepper{ display:flex; align-items:center; gap:12px; }
-  .stepper button{ width:40px; height:40px; border-radius:50%; border:2px solid var(--accent); background:var(--paper); color:var(--headline); font-size:1.2rem; line-height:1; }
-  .stepper .n{ font-family:var(--display-font); font-size:2rem; min-width:1.4em; text-align:center; color:var(--headline); }
-  .teams{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin-top:14px; text-align:left; }
-  .trow{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; align-items:center; background:var(--paper); border:1px solid var(--edge); border-radius:14px; padding:10px 12px; }
-  .paddle{ width:42px; height:42px; border-radius:50%; background:var(--felt); color:var(--accent-2); border:2px solid var(--accent); display:grid; place-items:center; font-family:'Bevan',Georgia,serif; font-size:1.1rem; flex:none; }
-  select, input[type=text]{ width:100%; background:#fffdf7; color:var(--ink); border:1px solid var(--edge); border-radius:8px; padding:10px 12px; font-family:var(--body-font); font-size:16px; }
-  .blurb{ grid-column:2 / -1; font-size:.84rem; color:var(--grey); margin:0; font-style:italic; }
 
   /* ===== Catalogue ===== */
+  .catbar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.2rem .9rem; padding:.45rem 0; }
+  .catbar h2.sec{ font-size:1.35rem; line-height:1.2; }
+  .catbar .kicker, .catbar .lede{ margin:0; }
+  .catbar .kicker{ letter-spacing:1px; }
+  .catbar .lede{ max-width:none; font-size:.94rem; }
   .rules{ display:grid; gap:6px; margin:1rem auto 0; padding-left:1.1em; max-width:62ch; text-align:left; }
-  .catalogue{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:26px 20px; margin-top:1.6rem; text-align:left; }
-  .mini .lotno{ font-family:var(--accent-font); color:var(--h2); font-size:.82rem; letter-spacing:2px; text-transform:uppercase; }
-  .mini p{ margin:0; }
+  .catalogue{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:26px 20px; margin-top:1rem; text-align:left; }
 
   /* ===== Auction stage ===== */
   .stage{ display:grid; grid-template-columns:minmax(0,1fr); gap:28px; max-width:960px; margin:0 auto; text-align:left; }
-  @media (max-width:900px){ .stage{ grid-template-columns:minmax(0,1fr); } }
+  .stage:has(> .play){ max-width:none; }
   /* ===== Fine-art picture frames: gilt moulding · bead ring · corner rosettes · shadowed lip · linen mat · gold fillet · brass plaque ===== */
   .frame-wrap{ padding-top:calc(var(--fw) * .3);  margin:0; --fw:46px; --bead:10px; --lip:9px; --matp:clamp(16px,3vw,30px); --ros:12px; }
   .frame-wrap.lg{ width:100%; max-width:780px; margin-inline:auto; }
@@ -282,26 +292,23 @@
   @media (max-width:520px){ .frame-wrap{ --fw:30px; --bead:6px; --lip:6px; --ros:8px; } }
 
   /* ===== Auction paddles: the families bid by raising them ===== */
-  .paddles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,170px)); justify-content:center; gap:18px 14px; margin-top:1.4rem; padding-top:24px; justify-items:center; }
-  .pslot{ display:grid; justify-items:center; gap:8px; width:100%; max-width:170px; }
+  .paddles{ display:grid; justify-content:center; justify-items:center; --cols:4; --area:100cqw; --share:23cqh; --gap:clamp(6px,1.4cqw,18px); --col:calc((var(--area) - var(--gap) * (var(--cols) - 1)) / var(--cols)); --ph:min(var(--share), var(--col) * .95); grid-template-columns:repeat(var(--cols),minmax(0,min(var(--col), var(--ph) * 1.35))); gap:8px var(--gap); margin:0; padding-top:calc(var(--ph) * .1); }
+  .pslot{ display:grid; justify-items:center; width:100%; max-width:none; gap:2px; grid-template-columns:minmax(0,1fr); }
   .paddle-btn{ appearance:none; background:none; border:0; padding:0; display:grid; justify-items:center; width:100%; transition:transform .2s ease; transform-origin:50% 100%; }
-  .paddle-head{ position:relative; width:100%; aspect-ratio:1 / 1.08; border-radius:50% / 46%; background:var(--paper); border:5px solid var(--card);
-    box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 5px var(--accent), 0 6px 14px rgba(0,0,0,.25); display:grid; align-content:center; justify-items:center; gap:2px; padding:12px; }
-  .pnum{ font-family:'Bevan',Georgia,serif; font-size:clamp(2rem,5vw,2.6rem); line-height:1; color:var(--ink); }
-  .pname{ font-family:var(--display-font); font-size:.95rem; letter-spacing:1px; color:var(--headline); line-height:1.1; text-align:center; overflow-wrap:anywhere; }
-  .pbid{ font-family:var(--accent-font); font-size:.85rem; background:var(--accent); color:var(--paper); padding:.15rem .6rem; border-radius:999px; margin-top:4px; white-space:nowrap; }
-  .paddle-handle{ width:22px; height:62px; margin-top:-3px; border-radius:2px 2px 10px 10px; background:linear-gradient(90deg,#4a2e14,#8a5a2e 35%,#c08a50 55%,#6e4520 100%); box-shadow:0 4px 8px rgba(0,0,0,.25); }
+  .paddle-head{ position:relative; border-radius:50% / 46%; background:var(--paper); border:5px solid var(--card); box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 5px var(--accent), 0 6px 14px rgba(0,0,0,.25); display:grid; align-content:center; justify-items:center; aspect-ratio:auto; height:var(--ph); width:100%; max-width:calc(var(--ph) * 1.35); padding:0 6px; gap:clamp(0px,.4cqh,4px); border-width:clamp(3px,.6cqh,5px); }
+  .pnum{ font-family:'Bevan',Georgia,serif; line-height:1; color:var(--ink); font-size:calc(var(--ph) * .3); }
+  .pname{ color:var(--headline); text-align:center; font-family:var(--display-font); font-size:clamp(.69rem,calc(var(--ph) * .115),1.2rem); letter-spacing:0; line-height:1.1; overflow-wrap:normal; }
+  .pbid{ font-family:var(--accent-font); background:var(--accent); color:var(--paper); border-radius:999px; white-space:nowrap; font-size:clamp(.69rem,calc(var(--ph) * .105),1.05rem); padding:.08rem .5rem; margin-top:0; line-height:1.35; }
+  .paddle-handle{ margin-top:-3px; border-radius:2px 2px 10px 10px; background:linear-gradient(90deg,#4a2e14,#8a5a2e 35%,#c08a50 55%,#6e4520 100%); box-shadow:0 4px 8px rgba(0,0,0,.25); width:clamp(12px,calc(var(--ph) * .13),22px); height:calc(var(--ph) * .2); }
   @media (hover:hover){ .paddle-btn:not(:disabled):hover{ transform:translateY(-6px) rotate(-3deg); } }
   .paddle-btn:disabled{ cursor:not-allowed; }
   .paddle-btn:disabled .paddle-head{ opacity:.55; }
   .paddle-btn:disabled .pbid{ background:var(--grey); }
-  .pslot.high .paddle-btn{ transform:translateY(-20px) rotate(-6deg); }
+  .pslot.high .paddle-btn{ transform:translateY(calc(var(--ph) * -.08)) rotate(-4deg); }
   .pslot.high .paddle-btn:disabled .paddle-head{ opacity:1; background:var(--accent-2); }
   .pslot.high .pbid{ background:var(--card); color:var(--accent-2); }
-  .pslot .pstats{ width:100%; display:flex; justify-content:center; gap:.4rem; font-family:var(--accent-font); font-size:.88rem; color:var(--grey); }
+  .pstats{ width:100%; color:var(--grey); display:flex; font-family:var(--accent-font); font-size:clamp(.72rem,1.9cqh,.95rem); line-height:1.3; gap:.3rem; white-space:nowrap; justify-content:center; }
   @media (prefers-reduced-motion: reduce){ .paddle-btn{ transition:none; } .pslot.high .paddle-btn{ transform:none; } }
-  .lotmeta{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--edge); padding-bottom:.6rem; margin-bottom:1.1rem; font-family:var(--accent-font); font-size:.82rem; letter-spacing:2px; text-transform:uppercase; color:var(--grey); }
-  .lotmeta .lotno{ font-family:var(--display-font); font-size:1.5rem; letter-spacing:1px; text-transform:none; color:var(--headline); }
   .sentence{ font-family:var(--body-font); font-weight:600; font-size:clamp(1.35rem,3.2vw,2.1rem); line-height:1.35; margin:0; color:var(--ink); }
   .sentence mark{ background:none; color:inherit; padding:0 .1em; border-bottom:3px solid; border-radius:2px; }
   .sentence mark.ok{ border-color:var(--success); background:var(--success-soft); }
@@ -319,27 +326,15 @@
   .vote{ margin:1rem 0 0; font-style:italic; color:var(--grey); }
 
   .stage .row.left{ justify-content:center; }
-  .bidline{ text-align:center; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:1.4rem 0 1rem; }
-  .bidline > div{ display:grid; gap:2px; min-width:0; }
-  .k{ font-family:var(--accent-font); font-size:.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--grey); }
+  .bidline{ text-align:center; display:grid; height:clamp(42px,10cqh,84px); margin:0; align-content:center; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr); gap:8px; }
+  .bidline > div{ display:grid; gap:2px; min-width:0; align-content:center; }
+  .k{ font-family:var(--accent-font); text-transform:uppercase; color:var(--grey); font-size:clamp(.66rem,1.8cqh,.8rem); letter-spacing:.5px; white-space:nowrap; line-height:1.2; }
   .money{ font-family:var(--accent-font); }
-  .big{ font-size:clamp(1.8rem,4.5vw,2.6rem); color:var(--h2); line-height:1.1; }
-  .holder{ font-family:var(--display-font); font-size:clamp(1.1rem,2.6vw,1.5rem); color:var(--headline); overflow-wrap:anywhere; letter-spacing:1px; }
-  .nextbid{ font-size:1.35rem; }
-  @media (max-width:520px){ .bidline{ grid-template-columns:1fr 1fr; } .bidline > div:first-child{ grid-column:1 / -1; } }
-  .soldline{ text-align:center; font-family:var(--accent-font); font-size:1.15rem; margin:0 0 .8rem; color:var(--h2); }
+  .big{ color:var(--h2); font-size:clamp(1.15rem,4.4cqh,2.4rem); line-height:1.1; }
+  .holder{ font-family:var(--display-font); color:var(--headline); overflow-wrap:anywhere; font-size:clamp(.85rem,3cqh,1.6rem); letter-spacing:0; line-height:1.1; }
+  .nextbid{ font-size:clamp(1.15rem,4.4cqh,2.4rem); line-height:1.1; }
+  .soldline{ text-align:center; font-family:var(--accent-font); color:var(--h2); height:clamp(42px,10cqh,84px); margin:0; align-content:center; display:grid; font-size:clamp(1rem,3.4cqh,1.7rem); line-height:1.2; }
 
-  .pcard{ background:var(--felt); color:var(--paper); border:2px solid var(--accent); border-radius:16px; padding:12px; display:grid; gap:8px; box-shadow:0 3px 6px rgba(0,0,0,.15); transition:background .25s, transform .2s; }
-  .pcard.high{ background:var(--accent-2); color:var(--ink); transform:scale(1.03); }
-  .phead{ display:flex; gap:10px; align-items:center; min-width:0; }
-  .phead .paddle{ width:34px; height:34px; font-size:.95rem; }
-  .pcard.high .paddle{ background:var(--paper); color:var(--ink); }
-  .pname{ font-family:var(--display-font); font-size:1.08rem; line-height:1.15; letter-spacing:1px; overflow-wrap:anywhere; }
-  .pmotto{ font-size:.8rem; color:var(--muted); font-style:italic; margin:0; overflow-wrap:anywhere; }
-  .pcard.high .pmotto{ color:var(--line); }
-  .pstats{ display:flex; justify-content:space-between; font-family:var(--accent-font); font-size:.9rem; }
-  .pcard .btn{ padding:.55rem .6rem; width:100%; font-size:.92rem; }
-  .pcard.high .btn{ background:var(--card); color:var(--accent-2); opacity:1; }
 
   .side{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px 28px; align-items:start; }
   .panel{ background:var(--paper); border:1px solid var(--edge); border-radius:14px; padding:14px 16px; }
@@ -385,12 +380,12 @@
   .fam small{ display:block; font-family:var(--body-font); font-style:italic; font-size:.84rem; color:var(--grey); letter-spacing:0; }
   .crown{ font-family:var(--accent-font); font-size:.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--ink); background:var(--accent-2); padding:2px 8px; border-radius:3px; margin-left:8px; vertical-align:middle; }
 
-  /* ===== Links ===== */
-  .links{ display:flex; justify-content:center; flex-wrap:wrap; gap:.75rem; margin-top:2.6rem; }
-  a.linkbtn{ display:inline-block; font-family:var(--brand-font); background:rgba(255,255,255,.75); color:var(--card); font-size:.8rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; text-decoration:none; padding:.75rem 1.4rem; border:1.5px solid var(--card); border-radius:4px; transition:background .2s ease, color .2s ease; }
-  a.linkbtn .arrow{ display:inline-block; margin-left:.4rem; color:#b8470b; transition:transform .2s ease, color .2s ease; }
-  @media (hover:hover){ a.linkbtn:hover{ background:var(--card); color:var(--brand-orange); } a.linkbtn:hover .arrow{ color:var(--brand-orange); transform:translateX(3px); } }
-  @media (max-width:600px){ .links{ flex-direction:column; align-items:center; } a.linkbtn{ width:100%; max-width:320px; text-align:center; } }
+  /* ===== Links under the game: clickable text ===== */
+  .links{ display:flex; justify-content:center; flex-wrap:wrap; gap:0 1.8rem; margin-top:1rem; }
+  .links a{ padding:.7rem .3rem; font-family:var(--brand-font); font-size:.8rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--headline); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; }
+  .links .arrow{ display:inline-block; margin-left:.4rem; }
+  @media (hover:hover){ .links a:hover{ color:var(--pick); text-decoration-thickness:3px; } }
+  @media (max-width:600px){ .links{ gap:0 1.2rem; margin-top:.8rem; } .links a{ letter-spacing:1px; padding:.6rem .2rem; } }
 
   /* ===== How-to-play pop-up ===== */
   .overlay{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(14,10,6,.55); z-index:50; }
@@ -403,16 +398,54 @@
   @media (max-width:600px){ .dialog{ padding:1.3rem 1.1rem 1.1rem; } }
 
   /* ===== Footer ===== */
+  .footlinks{ margin-top:.3rem; }
+  .footlinks a{ display:inline-block; padding:.3rem .2rem; color:inherit; text-underline-offset:4px; }
   footer{ width:100%; text-align:center; background:var(--card); color:var(--muted); padding-block:1rem; border-top:1px solid var(--line); font-size:.9rem;
     padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
 
-  @media (prefers-reduced-motion: reduce){ .btn, .pcard, a.linkbtn{ transition:none; } .stamp{ animation:none; } .pcard.high{ transform:none; } tr.win{ animation:none; } }
+  /* ===== One-screen bidding: from the framed sentence to the paddles, sized to fit computer, tablet or phone.
+     "--ph" is the height of a paddle head. ===== */
+  .play{ container-type:size; height:100vh; height:100svh; min-height:300px; display:flex; flex-direction:column; gap:clamp(6px,1.2vh,14px);
+    padding:calc(8px + env(safe-area-inset-top,0px)) 0 calc(8px + env(safe-area-inset-bottom,0px)); }
+  .play button{ touch-action:manipulation; }
+  .play > *{ flex:none; }
+  /* the frame takes whatever height is left; the script sizes the sentence to fill it */
+  .play .frame-wrap.lg{ --fw:clamp(16px,5cqh,42px); --matp:clamp(4px,1.6cqh,18px); flex:1 1 0; min-height:0; max-width:1100px; display:flex; flex-direction:column; }
+  .play .frame{ flex:1 1 0; min-height:0; display:flex; }
+  .play .frame::before{ display:none; }
+  .play .frame-mat{ flex:1; min-width:0; min-height:0; display:flex; }
+  .play .frame-canvas{ flex:1; min-width:0; min-height:0; overflow:visible; display:grid; align-content:center; padding:2px 6px 6px !important; }
+  .play .sentence{ line-height:1.25; }
+  .play .plaque{ z-index:2; margin:calc(var(--fw) * -.75) auto 0; padding:.15rem 1.4rem; font-size:clamp(.72rem,2.2cqh,1rem); }
+  .play .frame-canvas .stamp{ bottom:calc((var(--fw) + var(--matp)) * -.9); right:0; font-size:clamp(.85rem,3cqh,1.5rem); z-index:3; }
+  .play.flash .bidline{ display:none; }
+  .play .row.left{ flex-wrap:nowrap; gap:10px; }
+  .play .btn{ min-height:44px; padding:.4rem clamp(.7rem,2cqw,1.6rem); font-size:clamp(.9rem,2.4cqh,1.15rem); white-space:nowrap; }
+  /* paddles: one row on wide screens, two rows on upright ones */
+  .play.n2 .paddles{ --cols:2; } .play.n3 .paddles{ --cols:3; } .play.n5 .paddles{ --cols:5; } .play.n6 .paddles{ --cols:6; }
+  @media (orientation:portrait), (max-width:600px){
+    .play .paddles{ --cols:3; --share:15cqh; }
+    .play.n2 .paddles{ --cols:2; } .play.n4 .paddles{ --cols:2; } .play.n5 .paddles, .play.n6 .paddles{ --cols:3; }
+  }
+  @media (max-width:480px){ .play .frame-canvas .stamp{ letter-spacing:1px; padding:0 .4rem; right:-10px; } }
+  @media (max-width:350px){ .play .btn{ font-size:.8rem; padding:.4rem .5rem; } .play .row.left{ gap:6px; } }
+  /* a phone on its side: sentence on the left, paddles on the right */
+  @media (orientation:landscape) and (max-height:520px){
+    .play{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto auto; column-gap:16px; }
+    .play .frame-wrap.lg{ grid-column:1; grid-row:1; }
+    .play .bidline, .play .soldline{ grid-column:1; grid-row:2; }
+    .play .row.left{ grid-column:1; grid-row:3; }
+    .play .paddles{ --area:calc(50cqw - 8px); --share:27cqh; grid-column:2; grid-row:1 / -1; align-self:center; }
+    .play.n4 .paddles{ --cols:2; } .play.n5 .paddles, .play.n6 .paddles{ --cols:3; }
+  }
+
+  @media (prefers-reduced-motion: reduce){ .btn{ transition:none; } .stamp{ animation:none; } tr.win{ animation:none; } }
 
   /* ===== No cards behind the text: labels, panels and lists sit straight on the background ===== */
-  .panel, .wall-label, .trow, .tablewrap, .empty{ background:none; border:0; box-shadow:none; }
-  .panel, .wall-label, .trow{ padding-left:0; padding-right:0; }
+  .panel, .wall-label, .tablewrap, .empty{ background:none; border:0; box-shadow:none; }
+  .panel, .wall-label{ padding-left:0; padding-right:0; }
   .tablewrap{ padding:0; }
-  .panel, .wall-label, .trow, .tablewrap, .empty, .rules, .lede, .bidline{ text-shadow:0 1px 1px rgba(251,243,226,.7); }
+  .panel, .wall-label, .tablewrap, .empty, .rules, .lede, .bidline{ text-shadow:0 1px 1px rgba(251,243,226,.7); }
 
 /* ═══ BLACK-AND-WHITE SHAKESPEAREAN LOOK — an Elizabethan playhouse in ink and bone ═══
    This block comes last, so it overrides the colours above. */
@@ -424,19 +457,17 @@
   --display-font:'IM Fell English SC','IM Fell English',Georgia,serif;
   --accent-font:'IM Fell English',Georgia,serif;
   --body-font:'IM Fell English',Georgia,'Times New Roman',serif;
+  --title-spacing:1px; --label-spacing:2px; --pick:var(--ink);
   --headline:#111111; --brand-orange:#f4f3ef;
 }
 body{ background:radial-gradient(ellipse at 50% 30%, #f6f5f1 0%, var(--bg) 60%, #dcd9d1 100%) fixed; }
 .bg-video{ filter:grayscale(1) contrast(1.05); }
-h1{ font-size:clamp(1.9rem,4.5vw,3rem); letter-spacing:1px; }
-h1 .sub{ display:block; font-family:var(--body-font); font-style:italic; font-size:.5em; letter-spacing:.5px; color:var(--grey); margin-top:.3rem; }
-h1::after{ content:"❦"; display:block; font-size:1.4rem; color:var(--ink); margin-top:.3rem; }
-.kicker, .label, .k, .panel h3, th, .lotmeta, .mini .lotno{ font-family:var(--display-font); letter-spacing:2px; }
+h1 .sub{ font-family:var(--body-font); font-style:italic; color:var(--grey); }
+.kicker, .label, .panel h3, th{ font-family:var(--display-font); letter-spacing:2px; }
 .money, .big, .pstats, td.num{ font-family:var(--body-font); font-variant-numeric:lining-nums; }
 .btn{ border-radius:2px; letter-spacing:.5px; }
 .btn.ghost{ border-color:var(--ink); }
 .qr-make{ color:#fff; }
-.lvl{ border-color:var(--ink); }
 .lvlpill{ border-color:var(--ink); border-radius:6px; }
 .epigraph{ text-align:center; font-style:italic; margin:0 0 .3rem; }
 .epigraph-cite{ text-align:center; font-family:var(--display-font); letter-spacing:2px; font-size:.85rem; color:var(--grey); margin:0 0 1rem; }
@@ -452,49 +483,37 @@ h1::after{ content:"❦"; display:block; font-size:1.4rem; color:var(--ink); mar
 .overlay{ background:rgba(10,10,10,.6); }
 .paddle-btn:disabled .pbid{ background:#8a8883; }
 /* the rest of the stage */
-a.linkbtn .arrow{ color:#111; }
-@media (hover:hover){ a.linkbtn:hover{ color:#fff; } a.linkbtn:hover .arrow{ color:#fff; } }
 .crown{ background:#161616; color:#fbfaf6; }
 @keyframes winGlow{ 0%,100%{ box-shadow:none; } 50%{ box-shadow:0 0 0 3px #161616, 0 0 30px 6px rgba(0,0,0,.25); } }
 .stamp{ background:rgba(251,250,246,.94); }
 .stamp.forgery{ text-decoration:line-through; text-decoration-thickness:2px; }
 .panel, .wall-label, .trow, .tablewrap, .empty, .rules, .lede, .bidline{ text-shadow:0 1px 1px rgba(251,250,246,.8); }
 header .sub{ color:#a9a7a0; }
+.k{ font-family:var(--display-font); }
+.paddle{ color:var(--paper); }
 
-  /* ===== About this game (teacher notes + SEO text) ===== */
-  .about{ max-width:760px; margin:3rem auto 0; text-align:left; }
-  .about h2{ margin-bottom:.8rem; }
-  .about h3{ font-family:var(--accent-font); color:var(--h2); font-size:.8rem; letter-spacing:3px; text-transform:uppercase; font-weight:400; margin:1.6rem 0 .6rem; }
-  .about p{ margin:0 0 .8rem; }
-  .about strong{ font-weight:700; }
-  .pills{ list-style:none; margin:.4rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.45rem; }
-  .pill{ font-family:var(--accent-font); font-size:.85rem; color:var(--ink); background:var(--paper); border:1px solid var(--edge); border-radius:999px; padding:.3rem .85rem; line-height:1.3; }
-  .faq{ display:flex; flex-direction:column; gap:.5rem; }
-  .faq details{ background:var(--paper); border:1px solid var(--edge); border-radius:18px; padding:.15rem 1rem; }
-  .faq summary{ cursor:pointer; font-weight:700; padding:.55rem 0; list-style-position:inside; }
-  .faq details[open] summary{ border-bottom:1px solid var(--edge); margin-bottom:.6rem; }
-  .faq details p{ margin:0 0 .7rem; }
-  /* ===== Pre-lesson and auction vocabulary ===== */
-  .about table{ width:100%; border-collapse:collapse; margin:.4rem 0 1rem; font-size:.95rem; }
-  .about th, .about td{ text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--edge); vertical-align:top; }
-  .about th{ font-family:var(--accent-font); font-weight:400; color:var(--h2); font-size:.8rem; letter-spacing:1px; text-transform:uppercase; }
-  .about .tbl{ overflow-x:auto; }
-  .about ol.steps{ padding-left:1.3rem; margin:.2rem 0 1rem; }
-  .about ol.steps li{ margin-bottom:.45rem; }
-  .about ol.check{ padding-left:1.3rem; margin:.2rem 0 .6rem; }
-  .about ol.check li{ margin-bottom:.3rem; }
-  .about .say{ list-style:none; padding:0; margin:.2rem 0 1rem; display:grid; gap:.35rem; }
-  .about .say li{ background:var(--paper); border:1px solid var(--edge); border-radius:12px; padding:.4rem .8rem; }
-  .about .say b{ font-family:var(--accent-font); font-weight:400; color:var(--h2); margin-right:.4rem; }
-  .prelesson-link{ font-family:var(--accent-font); color:var(--headline); text-decoration:underline; text-underline-offset:4px; font-weight:700; }
-  html{ scroll-behavior:smooth; }
-  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
-
-  .foot-links{ display:block; margin-top:.35rem; font-size:.85rem; }
-  .foot-links a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+/* ===== Pre-lesson, vocabulary and teacher notes ===== */
+.about{ width:100%; max-width:760px; margin:2.6rem auto 0; text-align:left; }
+.about h2{ font-family:var(--display-font); font-weight:400; color:var(--headline); letter-spacing:1px; font-size:clamp(1.4rem,3.5vw,1.9rem); margin:0 0 .8rem; }
+.about h3{ font-family:var(--display-font); color:var(--h2); font-size:1.1rem; letter-spacing:1.5px; font-weight:400; margin:1.6rem 0 .5rem; }
+.about p{ margin:0 0 .8rem; }
+.about strong{ font-weight:700; }
+.about table{ width:100%; min-width:0; border-collapse:collapse; margin:.4rem 0 1rem; }
+.about th, .about td, .about tr:last-child td{ text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--edge); vertical-align:top; }
+.about th{ color:var(--h2); font-size:.95rem; letter-spacing:1px; text-transform:none; }
+.about .tbl{ overflow-x:auto; }
+.about ol{ padding-left:1.3rem; margin:.2rem 0 1rem; }
+.about ol li{ margin-bottom:.4rem; }
+.about .say{ list-style:none; padding:0; margin:.2rem 0 1rem; display:grid; gap:.35rem; }
+.about .say li, .faq details{ background:var(--paper); border:1px solid var(--edge); border-radius:6px; padding:.4rem .9rem; }
+.about .say b{ font-family:var(--display-font); font-weight:400; color:var(--h2); margin-right:.5rem; }
+.pills{ list-style:none; margin:.4rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.45rem; }
+.pill{ background:var(--paper); border:1px solid var(--edge); border-radius:6px; padding:.25rem .8rem; line-height:1.3; }
+.faq{ display:grid; gap:.5rem; }
+.faq summary{ cursor:pointer; font-weight:700; padding:.4rem 0; list-style-position:inside; }
+.faq details p{ margin:.3rem 0 .5rem; }
+.prelesson-link{ color:var(--headline); font-weight:700; text-underline-offset:4px; }
 </style>
-
-<!-- Google tag (gtag.js) -->
 </head>
 <body>
 <!-- ══════════════════════════════════════════════════════════════════════
@@ -507,10 +526,10 @@ header .sub{ color:#a9a7a0; }
      To remove a video, delete its <video> block. Brightness: ".bg-video { opacity }".
      Sound settings for each film are in FILM SETTINGS in the script below.
      ══════════════════════════════════════════════════════════════════════ -->
-<video class="bg-video" id="filmAuction" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1" hidden>
+<video class="bg-video" id="filmAuction" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1" hidden>
   <source src="auctionbg.mp4" type="video/mp4">
 </video>
-<video class="bg-video" id="filmWinner" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1" hidden>
+<video class="bg-video" id="filmWinner" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1" hidden>
   <source src="auctionceleb.mp4" type="video/mp4">
 </video>
 
@@ -532,17 +551,30 @@ header .sub{ color:#a9a7a0; }
   <span class="sub">KOALA SPIES SYDNEY</span>
 </header>
 
+<!-- BACKGROUND MUSIC: keep auctionmusic.mp3 in the SAME FOLDER as this page.
+     Volume is MUSIC_VOLUME in the script below. -->
+<audio id="gameMusic" src="auctionmusic.mp3" loop preload="none"></audio>
+
 <!-- ===== Game Section ===== -->
 <main>
-  <h1>To Be and Not to Being: State Verbs Auction<span class="sub">A grammar auction game for ESL classes</span></h1>
+  <h1>To Be and Not to Being<span class="sub">A State Verb Grammar Auction</span></h1>
+  <div class="infobar">
   <p class="tagline">Elementary · A1–A2 · every sentence for sale ·
     <button type="button" class="help-link" id="helpOpen">How to play</button> ·
     <a class="prelesson-link" href="#prelesson">Pre-lesson &amp; vocab</a></p>
   <div class="controls">
     <button type="button" class="btn-sound" id="soundBtn" aria-pressed="true">🔊 Sound on</button>
+    <button type="button" class="btn-sound" id="musicBtn" aria-pressed="true">♪ Music on</button>
+  </div>
   </div>
 
   <div id="app"></div>
+
+  <div class="links">
+    <a href="https://modernenglish.au/grammargames.html" target="_blank" rel="noopener">More Grammar Games<span class="arrow" aria-hidden="true">→</span></a>
+    <a href="https://modernenglish.au/vocabularygames.html" target="_blank" rel="noopener">Vocabulary Games<span class="arrow" aria-hidden="true">→</span></a>
+    <a href="https://modernenglish.au/" target="_blank" rel="noopener">Home<span class="arrow" aria-hidden="true">→</span></a>
+  </div>
 
   <!-- ===== Pre-lesson and auction vocabulary: teach this before you play ===== -->
   <section class="about" id="prelesson" aria-labelledby="preTitle">
@@ -643,15 +675,12 @@ header .sub{ color:#a9a7a0; }
 
     <h3>Questions teachers ask</h3>
     <div class="faq">
-      <details><summary>What are state verbs?</summary><p>State verbs (also called stative verbs) describe thoughts, feelings, senses and owning, not actions. Common examples are know, like, love, want, need, believe, understand, belong and have when it means own.</p></details><details><summary>Why is &ldquo;I am knowing&rdquo; wrong?</summary><p>Know is a state verb. It happens in your head, not as an action you can see, so it is not normally used in the present continuous. The correct sentence is &ldquo;I know.&rdquo;</p></details><details><summary>Can state verbs ever take -ing?</summary><p>Yes, when the verb has an action meaning. &ldquo;I have a car&rdquo; is a state (own), but &ldquo;I am having lunch&rdquo; is an action (eat). &ldquo;I think English is easy&rdquo; is an opinion, but &ldquo;I am thinking about my holiday&rdquo; is an action.</p></details><details><summary>What level is this game for?</summary><p>It is designed for elementary learners at CEFR A1–A2 who already know the present simple and are starting to use the present continuous.</p></details>
+      <details><summary>What are state verbs?</summary><p>State verbs (also called stative verbs) describe thoughts, feelings, senses and owning, not actions. Common examples are know, like, love, want, need, believe, understand, belong and have when it means own.</p></details>
+      <details><summary>Why is &ldquo;I am knowing&rdquo; wrong?</summary><p>Know is a state verb. It happens in your head, not as an action you can see, so it is not normally used in the present continuous. The correct sentence is &ldquo;I know.&rdquo;</p></details>
+      <details><summary>Can state verbs ever take -ing?</summary><p>Yes, when the verb has an action meaning. &ldquo;I have a car&rdquo; is a state (own), but &ldquo;I am having lunch&rdquo; is an action (eat). &ldquo;I think English is easy&rdquo; is an opinion, but &ldquo;I am thinking about my holiday&rdquo; is an action.</p></details>
+      <details><summary>What level is this game for?</summary><p>It is designed for elementary learners at CEFR A1–A2 who already know the present simple and are starting to use the present continuous.</p></details>
     </div>
   </section>
-
-  <div class="links">
-    <a href="https://modernenglish.au/grammargames.html" class="linkbtn">More Grammar Games<span class="arrow" aria-hidden="true">→</span></a>
-    <a href="https://modernenglish.au/vocabularygames.html" class="linkbtn" target="_blank" rel="noopener">Vocabulary Games<span class="arrow" aria-hidden="true">→</span></a>
-    <a href="https://modernenglish.au/" class="linkbtn" target="_blank" rel="noopener">Home<span class="arrow" aria-hidden="true">→</span></a>
-  </div>
 </main>
 
 <!-- ══════════════════════════════════════════════════════════════════════
@@ -678,14 +707,15 @@ header .sub{ color:#a9a7a0; }
 
 <!-- ===== Footer ===== -->
 <footer>© Koala Spies Sydney · Modern English Australia · All Rights Reserved
-  <span class="foot-links"><a href="https://modernenglish.au/grammargames.html">Grammar games</a> · <a href="https://modernenglish.au/about.html">About</a> · <a href="https://modernenglish.au/contact.html">Contact</a> · <a href="https://modernenglish.au/privacy.html">Privacy policy</a></span></footer>
+  <nav class="footlinks" aria-label="Site"><a href="https://modernenglish.au/grammargames.html">Grammar games</a> · <a href="https://modernenglish.au/about.html">About</a> · <a href="https://modernenglish.au/contact.html">Contact</a> · <a href="https://modernenglish.au/privacy.html">Privacy policy</a></nav>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 
 <script>
 /* ══════════════════════════════════════════════════════════════════════
    ▶▶▶  AUCTION SOUND EFFECTS — made in the browser, no audio files
-   Paddle tick (bid) · gavel (sold) · chime (genuine) · slide (forgery)
+   Paddle tick (bid) · gavel and bell (sold) · chime (genuine) · slide (forgery)
    · applause (Rich List). Volumes are the numbers in each section.
    ══════════════════════════════════════════════════════════════════════ */
 var AuctionSFX = (function(){
@@ -742,6 +772,11 @@ var AuctionSFX = (function(){
       tone(c, at, 150, 0.16, 0.25, "sine");
     }
   }
+  /* ── Sold: a bell rings straight after the gavel ── */
+  function bell(){
+    var c = ac(); if(!c) return; var t = c.currentTime + 0.42;
+    [[1318.5, 1.8, 0.30], [2637, 1.2, 0.12], [3560, 0.7, 0.07], [5400, 0.35, 0.04]].forEach(function(p){ tone(c, t, p[0], p[1], p[2], "sine"); });
+  }
   /* ── Genuine: a happy music-hall chime ── */
   function genuine(){
     var c = ac(); if(!c) return; var t = c.currentTime;
@@ -772,7 +807,7 @@ var AuctionSFX = (function(){
     tone(c, t0, 523.25, 0.5, 0.1); tone(c, t0 + 0.12, 659.25, 0.5, 0.1); tone(c, t0 + 0.24, 783.99, 0.9, 0.12);
   }
   function setOn(v){ on = v; try{ localStorage.setItem("auctionSfx", v ? "on" : "off"); }catch(e){} if(v) bid(); }
-  return { bid:bid, gavel:gavel, genuine:genuine, forgery:forgery, applause:applause, setOn:setOn, isOn:function(){ return on; } };
+  return { bid:bid, gavel:gavel, bell:bell, genuine:genuine, forgery:forgery, applause:applause, setOn:setOn, isOn:function(){ return on; } };
 })();
 </script>
 
@@ -860,24 +895,24 @@ function load(){ try{ const v = JSON.parse(localStorage.getItem(KEY)); return v 
 
 /* ---------- views ---------- */
 function stepbar(){
-  if(S.screen === "setup") return "";
-  return `<div class="topbar"><button class="reset ${S.confirmReset?"warn":""}" data-action="reset">${S.confirmReset?"Click again to start over":"Start over"}</button></div>`;
+  if(S.screen === "setup" || S.screen === "preview") return "";   /* the catalogue has the button in its own heading line */
+  return `<div class="topbar">${resetBtn()}</div>`;
+}
+function resetBtn(){
+  return `<button class="reset ${S.confirmReset?"warn":""}" data-action="reset">${S.confirmReset?"Click again to start over":"Start over"}</button>`;
 }
 
 function vSetup(){
   const used = S.setup.teams.slice(0, S.setup.count).map(t => t.name);
-  return `<section>
-
-    <h3 class="label">Choose the level</h3>
+  return `<section class="setup">
+    <div class="setupbar">
+    <h3 class="label">Level</h3>
     <div class="levels">${Object.entries(LEVELS).map(([k,v]) => `
       <button class="lvl" data-action="level" data-v="${k}" aria-pressed="${S.level===k}" aria-expanded="${S.level===k && !!S.lvlOpen}" aria-controls="lvl-details">${v.label}<span class="chev" aria-hidden="true">▼</span></button>`).join("")}</div>
-    ${S.lvlOpen ? levelPill() : `<p class="lvlhint">${L().label} selected. Press a level to see its details and instructions.</p>`}
-
-    <h3 class="label">Dramatis personae: pick your families</h3>
-    <div class="row">
+    <h3 class="label">Pick your families</h3>
       <div class="stepper"><button data-action="count" data-v="-1" aria-label="Fewer teams">−</button><span class="n">${S.setup.count}</span><button data-action="count" data-v="1" aria-label="More teams">+</button></div>
-      <p class="note">Four to six teams works best, with 3–4 students each. For beginners, try four.</p>
     </div>
+    ${S.lvlOpen ? levelPill() : ""}
     <div class="teams">${S.setup.teams.slice(0, S.setup.count).map((t,i) => {
       return `<div class="trow">
         <span class="paddle" aria-hidden="true">${i+1}</span>
@@ -885,8 +920,8 @@ function vSetup(){
           ${[...new Set(POOL.map(x => x.g))].map(g => `<optgroup label="${g}">${POOL.filter(x => x.g===g).map(x => `<option value="${x.n}" ${x.n===t.name?"selected":""} ${x.n!==t.name && used.includes(x.n)?"disabled":""}>The ${x.n}</option>`).join("")}</optgroup>`).join("")}
         </select>
       </div>`; }).join("")}</div>
-    <div class="gap"></div>
-    <button class="btn" data-action="start">Open the catalogue →</button>
+    <p class="note">Four to six teams works best, with 3–4 students each. For beginners, try four.</p>
+    <button class="btn start" data-action="start">Open the catalogue →</button>
   </section>`;
 }
 
@@ -910,9 +945,12 @@ const framed = (inner, size, plaque) => `<figure class="frame-wrap ${size}"><div
 function vPreview(){
   const lv = L();
   return `<section>
-    <p class="kicker">${lv.label} · ${lv.band} · ${lv.lots.length} lots</p>
-    <h2 class="sec">Catalogue Preview</h2>
-    <p class="lede">Read every lot with your team. Which are genuine, and which are forgeries?</p>
+    <div class="catbar">
+      <h2 class="sec">Catalogue Preview</h2>
+      <p class="kicker">${lv.lots.length} lots</p>
+      <p class="lede">Read every lot with your team. Pick the genuinely correct, and reject the bad grammar forgeries.</p>
+      ${resetBtn()}
+    </div>
     <div class="catalogue">${lv.lots.map((l,i) => `${framed(`<p class="mini-s">${esc(plain(l.s))}</p>`, "sm", `Lot ${i+1}`)}`).join("")}</div>
     <div class="gap"></div>
     <button class="btn" data-action="open">Open the bidding →</button>
@@ -944,7 +982,7 @@ function vAuction(){
     ? `<p class="soldline">${sale ? `Sold to ${fam(team(sale.team))} for ${fmt(sale.price)}` : "No sale. The lot is withdrawn."}</p>
        <div class="row left"><button class="btn" data-action="next">${last ? "Go to the reveal →" : "Next lot →"}</button><button class="btn ghost" data-action="reopen">Reopen bidding</button></div>`
     : `<div class="row left"><button class="btn" data-action="sold">${!high ? "No sale" : (S.going||0) === 0 ? "Going once…" : S.going === 1 ? "Going twice…" : `Sold for ${fmt(high.amount)}!`}</button><button class="btn ghost" data-action="undo" ${S.bids.length ? "" : "disabled"}>Undo last bid</button></div>`;
-  return `<div class="stage"><section>
+  return `<div class="stage"><section class="play n${S.teams.length}${S.flash ? " flash" : ""}">
     ${framed(`<p class="sentence">${esc(plain(lot.s))}</p>${S.flash && sale ? `<span class="stamp sold">Sold</span>` : ""}`, "lg", `Lot ${S.lot+1} <span>of ${all.length}</span>`)}
     <div class="bidline">
       <div><span class="k">Current bid</span><span class="money big">${high ? fmt(high.amount) : "—"}</span></div>
@@ -1057,10 +1095,34 @@ function vResults(){
 function render(){
   const v = {setup:vSetup, preview:vPreview, auction:vAuction, reveal:vReveal, redeem:vRedeem, results:vResults}[S.screen] || vSetup;
   $app.innerHTML = stepbar() + v();
+  fitPlay();
   try{ Film.sync(S.screen, userAction); }catch(e){}   /* a missing film never stops the game */
   save();
 }
 function go(screen){ S.screen = screen; render(); const top = $app.getBoundingClientRect().top + window.scrollY - 12; if(window.scrollY > top) window.scrollTo({top, behavior:"auto"}); }
+
+/* ---------- one-screen bidding ---------- */
+/* makes the sentence as large as the frame allows */
+function fitPlay(){
+  const p = $app.querySelector(".play .sentence"); if(!p) return;
+  const box = p.parentElement, cs = getComputedStyle(box);
+  const room = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  let lo = 11, hi = 60;
+  while(hi - lo > .5){
+    const mid = (lo + hi) / 2; p.style.fontSize = mid + "px";
+    if(p.offsetHeight <= room && p.scrollWidth <= p.clientWidth) lo = mid; else hi = mid;
+  }
+  p.style.fontSize = lo + "px";
+}
+/* clicks the screen into place: frame at the top, paddles at the bottom */
+let snapped = false;
+function snapPlay(){
+  const el = $app.querySelector(".play"); if(!el){ snapped = false; return; }
+  window.scrollTo({top:el.getBoundingClientRect().top + window.scrollY, behavior:"auto"}); snapped = true;
+}
+window.addEventListener("scroll", () => { const el = $app.querySelector(".play"); if(el && Math.abs(el.getBoundingClientRect().top) > 60) snapped = false; }, {passive:true});
+window.addEventListener("resize", () => { const again = snapped; fitPlay(); if(again) snapPlay(); });   /* also when a phone or tablet is turned */
+if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fitPlay);
 
 /* ---------- actions ---------- */
 function act(a, d){
@@ -1080,7 +1142,7 @@ function act(a, d){
       const high = S.bids[S.bids.length-1];
       if(high && (S.going||0) < 2){ S.going = (S.going||0) + 1; AuctionSFX.gavel(1); render(); break; }
       S.going = 0;
-      if(high){ S.sold[S.lot] = {team:high.team, price:high.amount}; team(high.team).cash -= high.amount; AuctionSFX.gavel(2); }
+      if(high){ S.sold[S.lot] = {team:high.team, price:high.amount}; team(high.team).cash -= high.amount; AuctionSFX.gavel(2); AuctionSFX.bell(); }
       else { S.sold[S.lot] = null; AuctionSFX.gavel(1); }
       S.flash = true; render(); break; }
     case "reopen":{
@@ -1113,7 +1175,7 @@ function fixDupes(){
   });
 }
 
-$app.addEventListener("click", e => { const b = e.target.closest("[data-action]"); if(b && !b.disabled){ userAction = true; act(b.dataset.action, b.dataset); userAction = false; } });
+$app.addEventListener("click", e => { const b = e.target.closest("[data-action]"); if(b && !b.disabled){ userAction = true; act(b.dataset.action, b.dataset); userAction = false; if(S.screen === "auction" && b.dataset.action !== "reset") snapPlay(); } });
 $app.addEventListener("change", e => { const el = e.target; if(el.matches("select[data-team]")){ S.setup.teams[Number(el.dataset.team)].name = el.value; render(); } });
 $app.addEventListener("input", e => { const el = e.target; if(el.matches("input[data-motto]")){ S.setup.teams[Number(el.dataset.motto)].motto = el.value; save(); } });
 
@@ -1134,6 +1196,29 @@ helpOverlay.addEventListener("click", e => { if(e.target === helpOverlay) closeH
     btn.setAttribute("aria-pressed", on ? "true" : "false");
   }
   btn.addEventListener("click", () => { AuctionSFX.setOn(!AuctionSFX.isOn()); if(!AuctionSFX.isOn()) Film.silence(); paint(); });
+  paint();
+})();
+
+/* ===== Background music =====
+   Starts on the first click (browsers block it before that) and loops.
+   "Music" turns off the music only; "Sound" turns off everything. */
+/* 0 to 1. iPhones and iPads ignore both numbers and use the device volume */
+const MUSIC_VOLUME = 0.6;        /* on the setup screen */
+const MUSIC_VOLUME_GAME = 0.15;  /* from the catalogue to the Rich List, so the sound effects stand out */
+(function(){
+  const a = document.getElementById("gameMusic"), btn = document.getElementById("musicBtn");
+  let on = true, resume = false;
+  try{ on = localStorage.getItem("auctionMusic") !== "off"; }catch(e){}
+  a.volume = MUSIC_VOLUME;
+  function paint(){ btn.textContent = on ? "♪ Music on" : "♪ Music off"; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+  function sync(){
+    a.volume = S.screen === "setup" ? MUSIC_VOLUME : MUSIC_VOLUME_GAME;
+    if(on && AuctionSFX.isOn()){ if(a.paused){ const p = a.play(); if(p && p.catch) p.catch(() => {}); } }   /* a missing file never stops the game */
+    else a.pause();
+  }
+  btn.addEventListener("click", () => { on = !on; try{ localStorage.setItem("auctionMusic", on ? "on" : "off"); }catch(e){} paint(); });
+  document.addEventListener("click", sync);
+  document.addEventListener("visibilitychange", () => { if(document.hidden){ resume = !a.paused; a.pause(); } else if(resume) sync(); });
   paint();
 })();
 
@@ -1170,8 +1255,8 @@ document.addEventListener("keydown", e => {
    volume: 0 to 1
    ══════════════════════════════════════════════════════════════════════ */
 const FILMS = [
-  { id:"filmAuction", screen:"auction", soundSeconds:15, volume:0.8 },
-  { id:"filmWinner",  screen:"results", soundSeconds:20, volume:0.9 }
+  { id:"filmAuction", screen:"auction", soundSeconds:0, volume:0.8 },
+  { id:"filmWinner",  screen:"results", soundSeconds:0, volume:0.9 }
 ];
 const Film = (function(){
   const timers = {};
@@ -1208,16 +1293,14 @@ const Film = (function(){
 })();
 
 /* ===== Start ===== */
-window.claude?.hot?.snapshot?.(() => S);
-function start(data){
-  if(data && data.screen){ S = data; render(); return; }   /* live update inside the Claude preview only */
+function start(){
   const saved = load();
   S = fresh();
   if(saved && saved.setup){ if(LEVELS[saved.level]) S.level = saved.level; S.setup = saved.setup; }   /* remember last level + families */
   render();
   openHelp();   /* the pop-up greets every visitor */
 }
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+start();
 </script>
-</body>
-</html>
+
+</body></html>
